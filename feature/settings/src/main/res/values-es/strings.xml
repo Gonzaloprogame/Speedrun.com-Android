@@ -46,4 +46,5 @@
     <string name="set_no_ai">Los datos de leaderboards obtenidos por esta app no se usan para entrenar modelos de IA.</string>
     <string name="set_license_link">Ver la licencia CC BY-NC 4.0</string>
     <string name="set_api_docs">Documentación de la API de speedrun.com</string>
+    <string name="set_show_intro">Ver la introducción de nuevo</string>
 </resources>

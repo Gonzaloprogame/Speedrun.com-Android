@@ -1,5 +1,8 @@
 package com.speedrunmobile.app
 
+import android.content.ActivityNotFoundException
+import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -16,6 +19,7 @@ import com.speedrunmobile.app.ui.SpeedrunAppUi
 import com.speedrunmobile.core.designsystem.theme.SpeedrunTheme
 import com.speedrunmobile.core.model.AppLanguage
 import com.speedrunmobile.core.model.ThemeMode
+import com.speedrunmobile.feature.onboarding.OnboardingScreen
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -39,8 +43,23 @@ class MainActivity : AppCompatActivity() {
                 prefs?.language?.let(::applyLanguage)
             }
             SpeedrunTheme(darkTheme = dark) {
-                SpeedrunAppUi()
+                when {
+                    prefs == null -> Unit // splash screen still visible
+                    !prefs.onboardingCompleted -> OnboardingScreen(onOpenUrl = ::openWebLink)
+                    else -> SpeedrunAppUi()
+                }
             }
+        }
+    }
+
+    /** Opens only https links in the browser (used by the introduction). */
+    private fun openWebLink(url: String) {
+        val uri = Uri.parse(url)
+        if (uri.scheme != "https") return
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, uri))
+        } catch (_: ActivityNotFoundException) {
+            // No browser available.
         }
     }
 

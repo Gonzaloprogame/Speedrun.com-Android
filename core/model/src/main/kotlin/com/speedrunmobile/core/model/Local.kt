@@ -60,6 +60,8 @@ data class UserPreferences(
     val wifiOnlySync: Boolean = false,
     val linkedUserId: String? = null,
     val linkedUserName: String? = null,
+    /** False until the first-launch introduction has been completed or skipped. */
+    val onboardingCompleted: Boolean = false,
 )
 
 /**

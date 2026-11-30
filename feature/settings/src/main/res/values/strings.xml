@@ -46,4 +46,5 @@
     <string name="set_no_ai">Leaderboard data obtained by this app is not used to train AI models.</string>
     <string name="set_license_link">View CC BY-NC 4.0 license</string>
     <string name="set_api_docs">speedrun.com API documentation</string>
+    <string name="set_show_intro">Show the introduction again</string>
 </resources>

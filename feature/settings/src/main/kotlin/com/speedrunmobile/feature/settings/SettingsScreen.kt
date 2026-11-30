@@ -218,6 +218,7 @@ fun SettingsScreen(navigator: AppNavigator, viewModel: SettingsViewModel = hiltV
             item {
                 Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(stringResource(R.string.set_version, version), style = MaterialTheme.typography.bodyMedium)
+                    OutlinedButton(onClick = viewModel::replayIntroduction) { Text(stringResource(R.string.set_show_intro)) }
                     Text(stringResource(R.string.set_attribution), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(stringResource(R.string.set_no_ai), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     TextButton(onClick = { navigator.openExternal(LICENSE_URL) }) { Text(stringResource(R.string.set_license_link)) }

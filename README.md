@@ -15,9 +15,18 @@ para practicar (cronómetro con splits, estadísticas, retos y carreras locales)
 |---|---|---|---|
 | ![Leaderboard](docs/screenshots/leaderboard_podium.png) | ![Run](docs/screenshots/run_detail.png) | ![Timer](docs/screenshots/timer.png) | ![Perfil](docs/screenshots/profile.png) |
 
+| Introducción: idioma | Introducción: inicio de sesión |
+|---|---|
+| ![Bienvenida](docs/screenshots/onboarding_welcome.png) | ![Login](docs/screenshots/onboarding_login.png) |
+
 *Capturas generadas por los tests de UI (Compose + Robolectric) con datos de prueba ficticios; sin imágenes de red se muestran los placeholders con iniciales.*
 
 ## Funcionalidades
+
+**Introducción en el primer arranque**: elección de idioma (sistema / español / inglés, aplicado al
+instante), cómo funciona la app (datos oficiales vs. toolkit local) y cómo iniciar sesión con la
+API Key de speedrun.com, con opción de vincularla ahí mismo o más tarde. Se puede volver a ver
+desde *Ajustes → Acerca de*.
 
 **Datos oficiales (API v1 de speedrun.com)**
 - **Inicio**: buscador global (juegos + corredores), juegos activos ahora, juegos añadidos

@@ -85,6 +85,7 @@ dependencies {
     implementation(projects.feature.competitions)
     implementation(projects.feature.notifications)
     implementation(projects.feature.settings)
+    implementation(projects.feature.onboarding)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)

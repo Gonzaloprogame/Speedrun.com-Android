@@ -73,5 +73,8 @@ class SettingsViewModel @Inject constructor(
     fun clearCache() = viewModelScope.launch { cache.clearCache(); refreshCacheCount() }
     fun clearHistory() = viewModelScope.launch { history.clear() }
 
+    /** The introduction is shown again immediately (MainActivity observes this flag). */
+    fun replayIntroduction() = viewModelScope.launch { prefs.setOnboardingCompleted(false) }
+
     private fun refreshCacheCount() = viewModelScope.launch { _cacheCount.value = cache.entryCount() }
 }

@@ -33,6 +33,7 @@ class PreferencesDataSource @Inject constructor(
         val haptics = booleanPreferencesKey("timer_haptics")
         val linkedUserId = stringPreferencesKey("linked_user_id")
         val linkedUserName = stringPreferencesKey("linked_user_name")
+        val onboardingDone = booleanPreferencesKey("onboarding_completed")
     }
 
     val preferences: Flow<UserPreferences> = dataStore.data
@@ -50,6 +51,7 @@ class PreferencesDataSource @Inject constructor(
                 wifiOnlySync = p[Keys.wifiOnly] ?: defaults.wifiOnlySync,
                 linkedUserId = p[Keys.linkedUserId],
                 linkedUserName = p[Keys.linkedUserName],
+                onboardingCompleted = p[Keys.onboardingDone] ?: defaults.onboardingCompleted,
             )
         }
 
@@ -61,6 +63,7 @@ class PreferencesDataSource @Inject constructor(
     suspend fun setTimerMillis(enabled: Boolean) = dataStore.edit { it[Keys.timerMillis] = enabled }
     suspend fun setKeepScreenOn(enabled: Boolean) = dataStore.edit { it[Keys.keepScreenOn] = enabled }
     suspend fun setHaptics(enabled: Boolean) = dataStore.edit { it[Keys.haptics] = enabled }
+    suspend fun setOnboardingCompleted(done: Boolean) = dataStore.edit { it[Keys.onboardingDone] = done }
     suspend fun setLinkedUser(id: String?, name: String?) = dataStore.edit {
         if (id == null) it.remove(Keys.linkedUserId) else it[Keys.linkedUserId] = id
         if (name == null) it.remove(Keys.linkedUserName) else it[Keys.linkedUserName] = name

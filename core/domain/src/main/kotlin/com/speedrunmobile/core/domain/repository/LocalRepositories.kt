@@ -42,6 +42,7 @@ interface PreferencesRepository {
     suspend fun setTimerKeepScreenOn(enabled: Boolean)
     suspend fun setTimerHaptics(enabled: Boolean)
     suspend fun setLinkedUser(id: String?, name: String?)
+    suspend fun setOnboardingCompleted(done: Boolean)
 }
 
 interface SplitsRepository {
