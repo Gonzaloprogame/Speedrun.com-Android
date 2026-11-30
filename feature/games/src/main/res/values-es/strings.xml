@@ -62,4 +62,5 @@
     <string name="games_stat_levels">Niveles</string>
     <string name="games_stat_platforms">Plataformas</string>
     <string name="games_stat_mods">Moderadores</string>
+    <string name="games_review_pending">Revisar runs pendientes</string>
 </resources>

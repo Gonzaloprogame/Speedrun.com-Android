@@ -48,5 +48,6 @@ include(":feature:competitions")
 include(":feature:notifications")
 include(":feature:settings")
 include(":feature:onboarding")
+include(":feature:moderation")
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")

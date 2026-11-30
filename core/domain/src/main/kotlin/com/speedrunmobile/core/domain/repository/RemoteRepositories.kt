@@ -88,6 +88,26 @@ interface AccountRepository {
     suspend fun getNotifications(offset: Int, forceRefresh: Boolean = false): Resource<Page<SrcNotification>>
 }
 
+/** A game the linked user moderates, with their role ("moderator" or "super-moderator"). */
+data class ModeratedGame(val game: GameSummary, val role: String)
+
+/**
+ * Run verification for game moderators. speedrun.com API v1 assigns moderators per game (no
+ * per-category or "verifier" permissions are exposed); the server is the final authority and
+ * answers 403 when the linked account cannot change a run.
+ */
+interface ModerationRepository {
+    suspend fun getModeratedGames(userId: String, forceRefresh: Boolean = false): Resource<List<ModeratedGame>>
+    /** Runs awaiting verification for a game, oldest submissions first. */
+    suspend fun getPendingRuns(gameId: String, offset: Int, forceRefresh: Boolean = false): Resource<Page<RunDetail>>
+    suspend fun verifyRun(runId: String, gameId: String): Outcome<Unit>
+    suspend fun rejectRun(runId: String, gameId: String, reason: String): Outcome<Unit>
+
+    companion object {
+        const val MAX_REASON_LENGTH = 1000
+    }
+}
+
 interface CacheRepository {
     suspend fun clearCache()
     suspend fun entryCount(): Int

@@ -51,6 +51,7 @@ import com.speedrunmobile.feature.favorites.favoritesGraph
 import com.speedrunmobile.feature.games.gamesGraph
 import com.speedrunmobile.feature.home.homeGraph
 import com.speedrunmobile.feature.leaderboards.leaderboardsGraph
+import com.speedrunmobile.feature.moderation.moderationGraph
 import com.speedrunmobile.feature.notifications.notificationsGraph
 import com.speedrunmobile.feature.profile.profileGraph
 import com.speedrunmobile.feature.runners.runnersGraph
@@ -146,6 +147,7 @@ fun SpeedrunAppUi(navController: NavHostController = rememberNavController()) {
                 splitsGraph(navigator)
                 statisticsGraph(navigator)
                 competitionsGraph(navigator)
+                moderationGraph(navigator)
             }
         }
     }

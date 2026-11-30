@@ -19,6 +19,10 @@ para practicar (cronómetro con splits, estadísticas, retos y carreras locales)
 |---|---|
 | ![Bienvenida](docs/screenshots/onboarding_welcome.png) | ![Login](docs/screenshots/onboarding_login.png) |
 
+| Moderación: cola | Moderación: revisión |
+|---|---|
+| ![Cola](docs/screenshots/moderation_queue.png) | ![Revisión](docs/screenshots/moderation_review.png) |
+
 *Capturas generadas por los tests de UI (Compose + Robolectric) con datos de prueba ficticios; sin imágenes de red se muestran los placeholders con iniciales.*
 
 ## Funcionalidades
@@ -43,6 +47,16 @@ desde *Ajustes → Acerca de*.
   favoritos, seguidos, historial local y accesos al toolkit.
 - **Notificaciones**: seguimiento en segundo plano (WorkManager) de récords mundiales, nuevos PBs,
   cambios de posición, nuevas runs y cambios de verificación; notificaciones oficiales con API Key.
+
+**Moderación (para moderadores de juegos)**
+- Cola de runs pendientes de los juegos que moderas (`GET /games?moderator=`), con filtro por
+  categoría, días de espera y aviso de runs sin vídeo.
+- Revisión completa (vídeos, tiempos, variables, comentario, reglas de la categoría y lista de
+  comprobación) y acciones **Verificar** (con confirmación) o **Rechazar** (motivo obligatorio y
+  motivos rápidos) mediante `PUT /runs/{id}/status` con tu API Key.
+- Accesos desde *Perfil → Moderación* y desde la ficha de los juegos que moderas.
+- La API v1 asigna moderadores por juego: no expone el rol de verificador ni permisos por
+  categoría; speedrun.com es quien autoriza cada cambio (403 si no tienes permiso).
 
 **Speedrun Toolkit (local)**
 - **Timer** de alta precisión basado en `SystemClock.elapsedRealtimeNanos()`: inicio, split,

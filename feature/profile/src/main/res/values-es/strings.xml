@@ -21,4 +21,6 @@
     <string name="profile_clear_history">Borrar</string>
     <string name="profile_history_empty">Aquí aparecerán los juegos, runs y corredores que abras.</string>
     <string name="profile_key_invalid">Tu API Key ya no es válida. Actualízala en Ajustes.</string>
+    <string name="profile_moderation">Moderación</string>
+    <string name="profile_moderation_sub">Verifica las runs enviadas a los juegos que moderas</string>
 </resources>

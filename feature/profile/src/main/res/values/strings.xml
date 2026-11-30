@@ -21,4 +21,6 @@
     <string name="profile_clear_history">Clear</string>
     <string name="profile_history_empty">Games, runs and runners you open will appear here.</string>
     <string name="profile_key_invalid">Your API key is no longer valid. Update it in Settings.</string>
+    <string name="profile_moderation">Moderation</string>
+    <string name="profile_moderation_sub">Verify the runs submitted to games you moderate</string>
 </resources>

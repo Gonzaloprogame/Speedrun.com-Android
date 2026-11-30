@@ -79,6 +79,9 @@ import com.speedrunmobile.core.model.VariableScope
 import com.speedrunmobile.core.navigation.AppNavigator
 import com.speedrunmobile.core.navigation.CategoryRoute
 import com.speedrunmobile.core.navigation.LeaderboardRoute
+import com.speedrunmobile.core.navigation.ModerationRoute
+import com.speedrunmobile.core.designsystem.component.GradientButton
+import androidx.compose.ui.graphics.Brush
 import com.speedrunmobile.core.ui.FavoriteIconButton
 import com.speedrunmobile.core.ui.FreshnessBanner
 import com.speedrunmobile.core.ui.LeaderboardRow
@@ -96,6 +99,7 @@ fun GameDetailScreen(navigator: AppNavigator, viewModel: GameDetailViewModel = h
     val state by viewModel.game.collectAsStateWithLifecycle()
     val favorite by viewModel.favorite.collectAsStateWithLifecycle()
     val records by viewModel.records.collectAsStateWithLifecycle()
+    val canModerate by viewModel.canModerate.collectAsStateWithLifecycle()
     var tab by rememberSaveable { mutableIntStateOf(0) }
     var levelSheet by rememberSaveable { mutableStateOf<String?>(null) }
     val game = (state as? LoadState.Content)?.data
@@ -113,6 +117,15 @@ fun GameDetailScreen(navigator: AppNavigator, viewModel: GameDetailViewModel = h
                 is LoadState.Content -> {
                     val g = s.data
                     item { GameHero(g) }
+                    if (canModerate) {
+                        item {
+                            GradientButton(
+                                stringResource(R.string.games_review_pending), { navigator.navigate(ModerationRoute(g.id)) },
+                                Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), icon = Icons.Rounded.Shield,
+                                brush = Brush.linearGradient(listOf(Color(0xFF16A34A), Brand.Teal)),
+                            )
+                        }
+                    }
                     item { FreshnessBanner(s.freshness, onRefresh = viewModel::refresh) }
                     item {
                         val tabs = listOf(R.string.games_tab_overview, R.string.games_tab_categories, R.string.games_tab_levels, R.string.games_tab_variables, R.string.games_tab_records)

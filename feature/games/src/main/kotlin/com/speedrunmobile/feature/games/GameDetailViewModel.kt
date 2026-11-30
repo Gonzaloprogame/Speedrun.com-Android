@@ -9,6 +9,7 @@ import com.speedrunmobile.core.common.toAppError
 import com.speedrunmobile.core.domain.repository.FavoritesRepository
 import com.speedrunmobile.core.domain.repository.GameRepository
 import com.speedrunmobile.core.domain.repository.HistoryRepository
+import com.speedrunmobile.core.domain.repository.PreferencesRepository
 import com.speedrunmobile.core.model.Favorite
 import com.speedrunmobile.core.model.FavoriteType
 import com.speedrunmobile.core.model.Game
@@ -23,6 +24,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -36,6 +38,7 @@ class GameDetailViewModel @Inject constructor(
     private val favorites: FavoritesRepository,
     private val history: HistoryRepository,
     private val clock: WallClock,
+    preferences: PreferencesRepository,
 ) : ViewModel() {
     val gameId = savedStateHandle.toRoute<GameDetailRoute>().gameId
 
@@ -48,6 +51,12 @@ class GameDetailViewModel @Inject constructor(
     val favorite: StateFlow<Favorite?> = favorites.observeByType(FavoriteType.GAME)
         .map { list -> list.firstOrNull { it.targetId == gameId } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** True when the linked speedrun.com account moderates this game (moderators map of the game). */
+    val canModerate: StateFlow<Boolean> = combine(_game, preferences.preferences) { state, prefs ->
+        val me = prefs.linkedUserId
+        me != null && (state as? LoadState.Content)?.data?.moderators?.containsKey(me) == true
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
     init { load(false) }
 

@@ -34,6 +34,7 @@ Reglas:
 | `core:ui` | Componentes que conocen el modelo: estados de carga, banner de frescura, filas de leaderboard, mensajes de error localizados. |
 | `core:navigation` | Rutas y `NavControllerNavigator` (abre solo enlaces http/https). |
 | `core:testing` | Fakes de repositorios y relojes para tests. |
+| `feature:moderation` | Cola de runs pendientes y revisión (verificar/rechazar) para moderadores, vía `ModerationRepository`. |
 | `feature:onboarding` | Introducción del primer arranque (idioma, funcionamiento, vinculación por API Key); `MainActivity` la muestra mientras `onboardingCompleted` sea falso. |
 | `feature:*` | home, games, categories, leaderboards, runs, runners, profile, favorites, settings, notifications, timer (+multijugador), splits, statistics, competitions. |
 

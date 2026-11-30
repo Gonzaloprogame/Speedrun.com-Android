@@ -28,6 +28,10 @@ import kotlinx.serialization.Serializable
 @Serializable data object SettingsRoute
 @Serializable data object NotificationsRoute
 
+// Moderation (game moderators verify submitted runs)
+@Serializable data class ModerationRoute(val gameId: String? = null)
+@Serializable data class ReviewRunRoute(val runId: String)
+
 // Toolkit
 @Serializable data object SplitsListRoute
 @Serializable data class SplitEditorRoute(val splitSetId: Long = 0L)

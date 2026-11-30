@@ -266,6 +266,13 @@ data class NotificationDto(
     val links: List<LinkDto> = emptyList(),
 )
 
+/** Body of `PUT /runs/{id}/status`: `{"status": {"status": "verified"}}` or rejected + reason. */
+@Serializable
+data class RunStatusUpdateDto(val status: StatusChangeDto)
+
+@Serializable
+data class StatusChangeDto(val status: String, val reason: String? = null)
+
 @Serializable
 data class ApiErrorDto(val status: Int? = null, val message: String? = null, val errors: List<String>? = null)
 

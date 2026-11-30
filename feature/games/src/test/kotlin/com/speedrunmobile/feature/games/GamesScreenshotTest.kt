@@ -36,7 +36,7 @@ class GamesScreenshotTest {
     }
 
     @Test fun detailOverviewAndCategories() {
-        val vm = GameDetailViewModel(SavedStateHandle(mapOf("gameId" to "sm64")), games, FakeFavoritesRepository(), FakeHistoryRepository(), FakeWallClock())
+        val vm = GameDetailViewModel(SavedStateHandle(mapOf("gameId" to "sm64")), games, FakeFavoritesRepository(), FakeHistoryRepository(), FakeWallClock(), FakePreferencesRepository())
         compose.setContent { SpeedrunTheme { GameDetailScreen(Nav(), vm) } }
         compose.waitUntil(5_000) { compose.onAllNodesWithText("Overview").fetchSemanticsNodes().isNotEmpty() }
         capture("game_detail")

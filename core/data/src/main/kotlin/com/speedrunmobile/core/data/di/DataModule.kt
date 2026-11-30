@@ -16,6 +16,7 @@ import com.speedrunmobile.core.data.repository.FavoritesRepositoryImpl
 import com.speedrunmobile.core.data.repository.GameRepositoryImpl
 import com.speedrunmobile.core.data.repository.HistoryRepositoryImpl
 import com.speedrunmobile.core.data.repository.LeaderboardRepositoryImpl
+import com.speedrunmobile.core.data.repository.ModerationRepositoryImpl
 import com.speedrunmobile.core.data.repository.PreferencesRepositoryImpl
 import com.speedrunmobile.core.data.repository.RaceRepositoryImpl
 import com.speedrunmobile.core.data.repository.RunRepositoryImpl
@@ -32,6 +33,7 @@ import com.speedrunmobile.core.domain.repository.FollowTracker
 import com.speedrunmobile.core.domain.repository.GameRepository
 import com.speedrunmobile.core.domain.repository.HistoryRepository
 import com.speedrunmobile.core.domain.repository.LeaderboardRepository
+import com.speedrunmobile.core.domain.repository.ModerationRepository
 import com.speedrunmobile.core.domain.repository.PreferencesRepository
 import com.speedrunmobile.core.domain.repository.RaceRepository
 import com.speedrunmobile.core.domain.repository.RunRepository
@@ -68,6 +70,7 @@ abstract class RepositoryModule {
     @Binds abstract fun races(impl: RaceRepositoryImpl): RaceRepository
     @Binds abstract fun alerts(impl: AlertRepositoryImpl): AlertRepository
     @Binds abstract fun tracker(impl: FollowTrackerImpl): FollowTracker
+    @Binds abstract fun moderation(impl: ModerationRepositoryImpl): ModerationRepository
     @Binds abstract fun apiKeyProvider(impl: ApiKeyHolder): ApiKeyProvider
 }
 

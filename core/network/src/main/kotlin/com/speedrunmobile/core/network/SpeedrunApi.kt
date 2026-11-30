@@ -10,10 +10,15 @@ import com.speedrunmobile.core.network.dto.PersonalBestDto
 import com.speedrunmobile.core.network.dto.PlatformDto
 import com.speedrunmobile.core.network.dto.RegionDto
 import com.speedrunmobile.core.network.dto.RunDto
+import com.speedrunmobile.core.network.dto.RunStatusUpdateDto
 import com.speedrunmobile.core.network.dto.SeriesDto
 import com.speedrunmobile.core.network.dto.UserDto
 import com.speedrunmobile.core.network.dto.VariableDto
+import okhttp3.ResponseBody
+import retrofit2.Response
+import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.PUT
 import retrofit2.http.Header
 import retrofit2.http.Headers
 import retrofit2.http.Path
@@ -97,6 +102,14 @@ interface SpeedrunApi {
     /** Authenticated with an explicit, not-yet-stored key (used to validate a key before saving it). */
     @GET("profile")
     suspend fun profileWithKey(@Header(ApiHeaders.API_KEY) apiKey: String): DataEnvelope<UserDto>
+
+    /**
+     * Moderators only: verifies or rejects a run. Returns the raw response so any 2xx counts as
+     * success; errors (400 validation, 403 not a moderator) are mapped by the repository.
+     */
+    @Headers("${ApiHeaders.REQUIRES_AUTH}: true")
+    @PUT("runs/{id}/status")
+    suspend fun updateRunStatus(@Path("id") id: String, @Body body: RunStatusUpdateDto): Response<ResponseBody>
 
     @Headers("${ApiHeaders.REQUIRES_AUTH}: true")
     @GET("notifications")

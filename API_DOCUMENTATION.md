@@ -29,7 +29,18 @@ Todos los endpoints y modelos se verificaron contra la documentación **y** cont
 | `GET /profile` 🔒 | Validación de API Key y perfil propio | cabecera `X-API-Key` |
 | `GET /notifications` 🔒 | Notificaciones oficiales | `orderby=created`, `direction=desc` |
 
-🔒 = requiere API Key. No se usan los endpoints de escritura (`POST /runs`, `PUT /runs/...`).
+| `GET /games?moderator={userId}` | Juegos que modera el usuario vinculado (rol desde `moderators`) | `max=200` |
+| `GET /runs?game={id}&status=new` | Cola de moderación | `orderby=submitted`, `direction=asc`, embeds |
+| `PUT /runs/{id}/status` 🔒 | Verificar o rechazar una run (solo moderadores) | Cuerpo `{"status":{"status":"verified"}}` o `{"status":{"status":"rejected","reason":"…"}}` |
+
+🔒 = requiere API Key. No se usan `POST /runs`, `PUT /runs/{id}/players` ni `DELETE /runs/{id}`.
+
+**Moderación**: `PUT /runs/{id}/status` nunca se reintenta automáticamente (acción deliberada); el
+motivo de rechazo es obligatorio y se limita a 1000 caracteres; 400 se muestra con el mensaje de la
+API y 403 indica falta de permisos o clave inválida. Tras un cambio se invalida la caché de la run,
+de la cola, de los leaderboards y récords del juego y de los PBs. En la API real solo aparecen los
+roles `moderator` y `super-moderator` (comprobado en ~870 asignaciones); no hay rol de verificador
+ni permisos por categoría.
 
 ### Funcionalidades que la API v1 **no** ofrece (y alternativa)
 

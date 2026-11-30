@@ -34,6 +34,7 @@ import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material.icons.rounded.Notifications
 import androidx.compose.material.icons.rounded.PersonSearch
 import androidx.compose.material.icons.rounded.Settings
+import androidx.compose.material.icons.rounded.Shield
 import androidx.compose.material.icons.rounded.ViewList
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -75,6 +76,7 @@ import com.speedrunmobile.core.model.RankedRun
 import com.speedrunmobile.core.model.User
 import com.speedrunmobile.core.navigation.AppNavigator
 import com.speedrunmobile.core.navigation.CompetitionsRoute
+import com.speedrunmobile.core.navigation.ModerationRoute
 import com.speedrunmobile.core.navigation.FavoritesRoute
 import com.speedrunmobile.core.navigation.GameDetailRoute
 import com.speedrunmobile.core.navigation.LeaderboardRoute
@@ -195,6 +197,13 @@ fun ProfileScreen(navigator: AppNavigator, viewModel: ProfileViewModel = hiltVie
                 }
             }
             item { SectionHeader(stringResource(R.string.profile_shortcuts)) }
+            if (hasKey) {
+                item {
+                    Shortcut(Icons.Rounded.Shield, Brush.linearGradient(listOf(Color(0xFF16A34A), Brand.Teal)), stringResource(R.string.profile_moderation), stringResource(R.string.profile_moderation_sub)) {
+                        navigator.navigate(ModerationRoute())
+                    }
+                }
+            }
             item { Shortcut(Icons.Rounded.Favorite, Brush.linearGradient(listOf(Brand.Pink, Brand.Violet)), stringResource(R.string.profile_favorites), stringResource(R.string.profile_followed, counts.first, counts.second, counts.third)) { navigator.navigate(FavoritesRoute) } }
             item { Shortcut(Icons.Rounded.PersonSearch, Brand.primaryGradient, stringResource(R.string.profile_find_runners), null) { navigator.navigate(UserSearchRoute) } }
             item { Shortcut(Icons.Rounded.ViewList, Brush.linearGradient(listOf(Brand.Teal, Color(0xFF2F80FF))), stringResource(R.string.profile_splits), null) { navigator.navigate(SplitsListRoute) } }
