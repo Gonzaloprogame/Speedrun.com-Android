@@ -18,10 +18,9 @@ import androidx.compose.material.icons.rounded.SportsEsports
 import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationRail
 import androidx.compose.material3.NavigationRailItem
+import androidx.compose.material3.NavigationRailItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -101,17 +100,15 @@ fun SpeedrunAppUi(navController: NavHostController = rememberNavController()) {
         contentWindowInsets = WindowInsets(0),
         bottomBar = {
             if (!wide) {
-                NavigationBar(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
-                    topLevels.forEach { item ->
-                        val selected = destination?.hierarchy?.any { it.hasRoute(item.routeClass) } == true
-                        NavigationBarItem(
-                            selected = selected,
+                FloatingNavBar(
+                    topLevels.map { item ->
+                        NavItem(
+                            label = stringResource(item.label), icon = item.icon, selectedIcon = item.selectedIcon,
+                            selected = destination?.hierarchy?.any { it.hasRoute(item.routeClass) } == true,
                             onClick = { select(item) },
-                            icon = { Icon(if (selected) item.selectedIcon else item.icon, contentDescription = null) },
-                            label = { Text(stringResource(item.label), maxLines = 1) },
                         )
-                    }
-                }
+                    },
+                )
             }
         },
     ) { padding ->
@@ -126,6 +123,10 @@ fun SpeedrunAppUi(navController: NavHostController = rememberNavController()) {
                             onClick = { select(item) },
                             icon = { Icon(if (selected) item.selectedIcon else item.icon, contentDescription = null) },
                             label = { Text(stringResource(item.label)) },
+                            colors = NavigationRailItemDefaults.colors(
+                                selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                            ),
                         )
                     }
                 }

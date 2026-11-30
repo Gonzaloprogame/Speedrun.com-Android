@@ -3,7 +3,7 @@
     <string name="app_name">Speedrun Mobile</string>
     <string name="nav_home">Inicio</string>
     <string name="nav_games">Juegos</string>
-    <string name="nav_leaderboards">Leaderboards</string>
+    <string name="nav_leaderboards">Rankings</string>
     <string name="nav_timer">Timer</string>
     <string name="nav_profile">Perfil</string>
 </resources>

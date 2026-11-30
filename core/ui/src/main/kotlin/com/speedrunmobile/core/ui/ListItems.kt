@@ -46,7 +46,7 @@ private fun rowModifier(onClick: () -> Unit) = Modifier
 @Composable
 fun GameListItem(game: GameSummary, onClick: () -> Unit, trailing: @Composable (() -> Unit)? = null) {
     Row(rowModifier(onClick), verticalAlignment = Alignment.CenterVertically) {
-        RemoteImage(game.coverUrl, contentDescription = null, modifier = Modifier.size(width = 44.dp, height = 58.dp))
+        RemoteImage(game.coverUrl, contentDescription = null, placeholderSeed = game.name, modifier = Modifier.size(width = 46.dp, height = 62.dp), shape = MaterialTheme.shapes.medium)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(game.name, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
@@ -60,11 +60,7 @@ fun GameListItem(game: GameSummary, onClick: () -> Unit, trailing: @Composable (
 @Composable
 fun UserListItem(user: User, onClick: () -> Unit, subtitle: String? = null) {
     Row(rowModifier(onClick), verticalAlignment = Alignment.CenterVertically) {
-        if (user.iconUrl != null) {
-            RemoteImage(user.iconUrl, contentDescription = null, modifier = Modifier.size(40.dp), shape = CircleShape)
-        } else {
-            Icon(Icons.Rounded.Person, contentDescription = null, modifier = Modifier.size(40.dp))
-        }
+        RemoteImage(user.iconUrl ?: user.imageUrl, contentDescription = null, placeholderSeed = user.name, modifier = Modifier.size(44.dp), shape = CircleShape)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             UserNameText(user)
@@ -95,13 +91,19 @@ fun LeaderboardRow(
     subtitle: String?,
     onClick: () -> Unit,
     selected: Boolean = false,
+    avatarUrl: String? = null,
+    showAvatar: Boolean = false,
 ) {
     Row(
-        rowModifier(onClick).then(if (selected) Modifier else Modifier),
+        rowModifier(onClick),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        PlaceBadge(place)
-        Spacer(Modifier.width(12.dp))
+        PlaceBadge(place, size = 30.dp)
+        Spacer(Modifier.width(10.dp))
+        if (showAvatar) {
+            RemoteImage(avatarUrl, contentDescription = null, placeholderSeed = playerNames, modifier = Modifier.size(38.dp), shape = CircleShape)
+            Spacer(Modifier.width(10.dp))
+        }
         Column(Modifier.weight(1f)) {
             Text(
                 playerNames, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis,
@@ -115,7 +117,10 @@ fun LeaderboardRow(
             Icon(Icons.Rounded.Videocam, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(8.dp))
         }
-        Text(run.formattedTime(timing, showMillis), style = TimerTextStyles.Row)
+        Text(
+            run.formattedTime(timing, showMillis), style = TimerTextStyles.Row.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold),
+            color = if (place == 1) com.speedrunmobile.core.designsystem.theme.SpeedrunTheme.colors.podiumGold else MaterialTheme.colorScheme.onSurface,
+        )
     }
 }
 
@@ -123,8 +128,12 @@ fun LeaderboardRow(
 @Composable
 fun RunFeedItem(detail: RunDetail, onClick: () -> Unit) {
     val run = detail.run
-    Row(rowModifier(onClick), verticalAlignment = Alignment.CenterVertically) {
-        RemoteImage(detail.game?.coverUrl, contentDescription = null, modifier = Modifier.size(width = 40.dp, height = 52.dp))
+    com.speedrunmobile.core.designsystem.component.SrCard(
+        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 5.dp), onClick = onClick,
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(10.dp),
+    ) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        RemoteImage(detail.game?.coverUrl, contentDescription = null, placeholderSeed = detail.game?.name ?: run.gameId, modifier = Modifier.size(width = 46.dp, height = 62.dp), shape = MaterialTheme.shapes.medium)
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f)) {
             Text(detail.game?.name ?: run.gameId, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -137,8 +146,10 @@ fun RunFeedItem(detail: RunDetail, onClick: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
+        Spacer(Modifier.width(10.dp))
         Column(horizontalAlignment = Alignment.End) {
-            Text(run.formattedTime(null, detail.gameRuleset?.showMilliseconds ?: false), style = TimerTextStyles.Row)
+            Text(run.formattedTime(null, detail.gameRuleset?.showMilliseconds ?: false), style = TimerTextStyles.Row.copy(fontWeight = androidx.compose.ui.text.font.FontWeight.Bold))
+            Spacer(Modifier.size(4.dp))
             if (run.status.type != RunStatusType.VERIFIED) {
                 Pill(run.status.type.label(), run.status.type.color())
             } else {
@@ -146,17 +157,11 @@ fun RunFeedItem(detail: RunDetail, onClick: () -> Unit) {
             }
         }
     }
+    }
 }
 
 /** Cover card for horizontal carousels. */
 @Composable
-fun GameCoverCard(title: String, coverUrl: String?, onClick: () -> Unit, modifier: Modifier = Modifier, subtitle: String? = null) {
-    Column(
-        modifier.width(112.dp).clickable(role = Role.Button, onClick = onClick).semantics(mergeDescendants = true) {}.padding(4.dp),
-    ) {
-        RemoteImage(coverUrl, contentDescription = null, modifier = Modifier.fillMaxWidth().size(width = 104.dp, height = 140.dp), shape = MaterialTheme.shapes.medium)
-        Spacer(Modifier.size(6.dp))
-        Text(title, style = MaterialTheme.typography.labelLarge, maxLines = 2, overflow = TextOverflow.Ellipsis)
-        if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
+fun GameCoverCard(title: String, coverUrl: String?, onClick: () -> Unit, modifier: Modifier = Modifier, subtitle: String? = null, badge: String? = null) {
+    com.speedrunmobile.core.designsystem.component.CoverCard(title, coverUrl, onClick, modifier.padding(horizontal = 4.dp), width = 124.dp, subtitle = subtitle, badge = badge)
 }

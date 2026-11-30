@@ -139,3 +139,26 @@ class LeaderboardScreenTest {
         }
     }
 }
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [34], qualifiers = "w411dp-h1100dp-xxhdpi")
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+class LeaderboardScreenshotTest {
+    @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
+
+    @Test fun podiumBoard() {
+        val vm = LeaderboardViewModel(
+            SavedStateHandle(mapOf("gameId" to "sm64", "categoryId" to "c70")),
+            com.speedrunmobile.core.testing.FakeGameRepository(mapOf("sm64" to com.speedrunmobile.core.testing.SampleData.game)),
+            FakeLeaderboardRepository { q -> com.speedrunmobile.core.testing.SampleData.leaderboard(q.variableValues) },
+            FakeFavoritesRepository(), FakeHistoryRepository(), FakeWallClock(),
+        )
+        compose.setContent { SpeedrunTheme { LeaderboardScreen(Nav(), vm) } }
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Cheese").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitForIdle()
+        val view = compose.activity.window.decorView
+        val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+        view.draw(android.graphics.Canvas(bitmap))
+        File("build/outputs/screenshots").apply { mkdirs() }.resolve("leaderboard_podium.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+    }
+}

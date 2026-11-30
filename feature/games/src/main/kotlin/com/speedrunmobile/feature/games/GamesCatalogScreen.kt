@@ -1,6 +1,18 @@
 package com.speedrunmobile.feature.games
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.Dp
+import com.speedrunmobile.core.designsystem.component.CoverCard
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -13,7 +25,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
@@ -61,7 +72,6 @@ import com.speedrunmobile.core.navigation.GameDetailRoute
 import com.speedrunmobile.core.ui.FreshnessBanner
 import com.speedrunmobile.core.ui.GameListItem
 import com.speedrunmobile.core.ui.LoadMoreFooter
-import com.speedrunmobile.core.ui.OnReachedEnd
 import com.speedrunmobile.core.ui.message
 import com.speedrunmobile.core.ui.R as UiR
 
@@ -74,13 +84,11 @@ fun GamesCatalogScreen(navigator: AppNavigator, viewModel: GamesCatalogViewModel
     val selectedSeries by viewModel.selectedSeries.collectAsStateWithLifecycle()
     var showFilters by rememberSaveable { mutableStateOf(false) }
     var showSeries by rememberSaveable { mutableStateOf(false) }
-    val listState = rememberLazyListState()
-    listState.OnReachedEnd { viewModel.loadMore() }
 
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.games_title)) },
+                title = { Text(stringResource(R.string.games_title), style = MaterialTheme.typography.headlineMedium) },
                 actions = {
                     IconButton(onClick = { viewModel.loadPlatforms(); showFilters = true }) {
                         Icon(Icons.Rounded.FilterList, contentDescription = stringResource(R.string.games_filters))
@@ -96,6 +104,12 @@ fun GamesCatalogScreen(navigator: AppNavigator, viewModel: GamesCatalogViewModel
                 leadingIcon = { Icon(Icons.Rounded.Search, null) },
                 trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { viewModel.onQueryChange("") }) { Icon(Icons.Rounded.Close, stringResource(UiR.string.ui_clear)) } },
                 singleLine = true,
+                shape = RoundedCornerShape(26.dp),
+                colors = OutlinedTextFieldDefaults.colors(
+                    unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                    unfocusedBorderColor = Color.Transparent,
+                ),
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
             )
             LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -118,9 +132,28 @@ fun GamesCatalogScreen(navigator: AppNavigator, viewModel: GamesCatalogViewModel
                     stringResource(UiR.string.ui_error_title), state.error!!.message(), stringResource(UiR.string.ui_retry), viewModel::refresh,
                 )
                 state.items.isEmpty() -> EmptyState(stringResource(UiR.string.ui_no_results), stringResource(R.string.games_empty))
-                else -> LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
-                    items(state.items, key = { it.id }) { g -> GameListItem(g, onClick = { navigator.navigate(GameDetailRoute(g.id)) }) }
-                    item { LoadMoreFooter(state.loadingMore, state.error, state.endReached, viewModel::loadMore) }
+                else -> {
+                    val gridState = rememberLazyGridState()
+                    val nearEnd by remember {
+                        derivedStateOf {
+                            val last = gridState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0
+                            gridState.layoutInfo.totalItemsCount > 0 && last >= gridState.layoutInfo.totalItemsCount - 6
+                        }
+                    }
+                    LaunchedEffect(nearEnd) { if (nearEnd) viewModel.loadMore() }
+                    LazyVerticalGrid(
+                        columns = GridCells.Adaptive(minSize = 110.dp),
+                        state = gridState,
+                        modifier = Modifier.fillMaxSize(),
+                        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 24.dp),
+                        horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(14.dp),
+                    ) {
+                        items(state.items, key = { it.id }) { g ->
+                            CoverCard(g.name, g.coverUrl, onClick = { navigator.navigate(GameDetailRoute(g.id)) }, width = Dp.Unspecified, subtitle = g.releaseYear?.toString())
+                        }
+                        item(span = { GridItemSpan(maxLineSpan) }) { LoadMoreFooter(state.loadingMore, state.error, state.endReached, viewModel::loadMore) }
+                    }
                 }
             }
         }

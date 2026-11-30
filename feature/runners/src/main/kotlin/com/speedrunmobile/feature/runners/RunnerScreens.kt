@@ -1,5 +1,8 @@
 package com.speedrunmobile.feature.runners
 
+import androidx.compose.foundation.background
+import androidx.compose.ui.draw.clip
+import com.speedrunmobile.core.designsystem.component.brandGlow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -131,9 +134,12 @@ fun UserProfileScreen(navigator: AppNavigator, viewModel: UserProfileViewModel =
 
 @Composable
 private fun UserHeader(u: User, isFollowed: Boolean, onFollow: () -> Unit, navigator: AppNavigator) {
-    Column(Modifier.fillMaxWidth().padding(16.dp)) {
+    Column(Modifier.fillMaxWidth().brandGlow(intensity = 0.25f).padding(16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            RemoteImage(u.imageUrl ?: u.iconUrl, null, Modifier.size(72.dp), shape = CircleShape)
+            androidx.compose.foundation.layout.Box(
+                Modifier.size(84.dp).clip(CircleShape).background(com.speedrunmobile.core.designsystem.theme.Brand.primaryGradient),
+                contentAlignment = Alignment.Center,
+            ) { RemoteImage(u.imageUrl ?: u.iconUrl, null, Modifier.size(76.dp), shape = CircleShape, placeholderSeed = u.name) }
             Spacer(Modifier.width(16.dp))
             Column(Modifier.weight(1f)) {
                 UserNameText(u, style = MaterialTheme.typography.headlineSmall)

@@ -2,7 +2,7 @@
 <resources>
     <string name="home_title">Speedrun Mobile</string>
     <string name="home_search_hint">Search games and runners</string>
-    <string name="home_quick_leaderboards">Leaderboards</string>
+    <string name="home_quick_leaderboards">Rankings</string>
     <string name="home_quick_timer">Timer</string>
     <string name="home_quick_splits">Splits</string>
     <string name="home_quick_races">Races</string>
@@ -22,4 +22,6 @@
     <string name="home_search_empty_title">Search speedrun.com</string>
     <string name="home_search_empty_msg">Type at least 2 characters to search games and runners.</string>
     <string name="home_world_record">World record</string>
+    <string name="home_greeting">Your speedrunning hub</string>
+    <string name="home_active_subtitle">Games with the most recently verified runs</string>
 </resources>

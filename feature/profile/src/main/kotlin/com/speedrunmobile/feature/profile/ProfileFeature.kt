@@ -1,6 +1,17 @@
 package com.speedrunmobile.feature.profile
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import com.speedrunmobile.core.designsystem.component.GradientButton
+import com.speedrunmobile.core.designsystem.component.GradientIcon
+import com.speedrunmobile.core.designsystem.component.Overline
+import com.speedrunmobile.core.designsystem.component.brandGlow
+import com.speedrunmobile.core.designsystem.theme.Brand
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -142,20 +153,28 @@ fun ProfileScreen(navigator: AppNavigator, viewModel: ProfileViewModel = hiltVie
     val counts by viewModel.followedCounts.collectAsStateWithLifecycle()
     val recent by viewModel.recent.collectAsStateWithLifecycle()
 
-    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.profile_title)) }) }) { padding ->
+    Scaffold(contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0)) { padding ->
         LazyColumn(Modifier.padding(padding).fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
             item {
+                Box(Modifier.fillMaxWidth().brandGlow(intensity = 0.3f)) {
+                    Column(Modifier.statusBarsPadding().padding(start = 20.dp, top = 16.dp, bottom = 4.dp)) {
+                        Overline(stringResource(R.string.profile_shortcuts))
+                        Text(stringResource(R.string.profile_title), style = MaterialTheme.typography.headlineLarge)
+                    }
+                }
+            }
+            item {
                 if (!hasKey) {
-                    SrCard(Modifier.fillMaxWidth().padding(16.dp)) {
+                    SrCard(Modifier.fillMaxWidth().padding(16.dp), border = Brand.primaryGradient) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Rounded.Key, null, tint = MaterialTheme.colorScheme.primary)
-                            Spacer(Modifier.width(8.dp))
+                            GradientIcon(Icons.Rounded.Key, Brand.primaryGradient, size = 40.dp)
+                            Spacer(Modifier.width(12.dp))
                             Text(stringResource(R.string.profile_not_linked_title), style = MaterialTheme.typography.titleMedium)
                         }
-                        Spacer(Modifier.height(6.dp))
+                        Spacer(Modifier.height(10.dp))
                         Text(stringResource(R.string.profile_not_linked_msg), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        Spacer(Modifier.height(12.dp))
-                        Button(onClick = { navigator.navigate(SettingsRoute) }) { Text(stringResource(R.string.profile_link)) }
+                        Spacer(Modifier.height(14.dp))
+                        GradientButton(stringResource(R.string.profile_link), { navigator.navigate(SettingsRoute) }, icon = Icons.Rounded.Key)
                     }
                 } else {
                     LinkedCard(profile, navigator, viewModel::refresh)
@@ -176,13 +195,13 @@ fun ProfileScreen(navigator: AppNavigator, viewModel: ProfileViewModel = hiltVie
                 }
             }
             item { SectionHeader(stringResource(R.string.profile_shortcuts)) }
-            item { Shortcut(Icons.Rounded.Favorite, stringResource(R.string.profile_favorites), stringResource(R.string.profile_followed, counts.first, counts.second, counts.third)) { navigator.navigate(FavoritesRoute) } }
-            item { Shortcut(Icons.Rounded.PersonSearch, stringResource(R.string.profile_find_runners), null) { navigator.navigate(UserSearchRoute) } }
-            item { Shortcut(Icons.Rounded.ViewList, stringResource(R.string.profile_splits), null) { navigator.navigate(SplitsListRoute) } }
-            item { Shortcut(Icons.Rounded.BarChart, stringResource(R.string.profile_statistics), null) { navigator.navigate(StatisticsRoute) } }
-            item { Shortcut(Icons.Rounded.EmojiEvents, stringResource(R.string.profile_competitions), null) { navigator.navigate(CompetitionsRoute) } }
-            item { Shortcut(Icons.Rounded.Notifications, stringResource(R.string.profile_notifications), null) { navigator.navigate(NotificationsRoute) } }
-            item { Shortcut(Icons.Rounded.Settings, stringResource(R.string.profile_settings), null) { navigator.navigate(SettingsRoute) } }
+            item { Shortcut(Icons.Rounded.Favorite, Brush.linearGradient(listOf(Brand.Pink, Brand.Violet)), stringResource(R.string.profile_favorites), stringResource(R.string.profile_followed, counts.first, counts.second, counts.third)) { navigator.navigate(FavoritesRoute) } }
+            item { Shortcut(Icons.Rounded.PersonSearch, Brand.primaryGradient, stringResource(R.string.profile_find_runners), null) { navigator.navigate(UserSearchRoute) } }
+            item { Shortcut(Icons.Rounded.ViewList, Brush.linearGradient(listOf(Brand.Teal, Color(0xFF2F80FF))), stringResource(R.string.profile_splits), null) { navigator.navigate(SplitsListRoute) } }
+            item { Shortcut(Icons.Rounded.BarChart, Brush.linearGradient(listOf(Color(0xFF2F80FF), Brand.Violet)), stringResource(R.string.profile_statistics), null) { navigator.navigate(StatisticsRoute) } }
+            item { Shortcut(Icons.Rounded.EmojiEvents, Brand.warmGradient, stringResource(R.string.profile_competitions), null) { navigator.navigate(CompetitionsRoute) } }
+            item { Shortcut(Icons.Rounded.Notifications, Brush.linearGradient(listOf(Brand.Orange, Brand.Pink)), stringResource(R.string.profile_notifications), null) { navigator.navigate(NotificationsRoute) } }
+            item { Shortcut(Icons.Rounded.Settings, Brush.linearGradient(listOf(Color(0xFF6B7280), Color(0xFF374151))), stringResource(R.string.profile_settings), null) { navigator.navigate(SettingsRoute) } }
             item { SectionHeader(stringResource(R.string.profile_history), actionLabel = if (recent.isNotEmpty()) stringResource(R.string.profile_clear_history) else null, onAction = viewModel::clearHistory) }
             if (recent.isEmpty()) {
                 item { Text(stringResource(R.string.profile_history_empty), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(horizontal = 16.dp)) }
@@ -205,9 +224,11 @@ private fun LinkedCard(profile: LoadState<LinkedProfile>?, navigator: AppNavigat
         }
         is LoadState.Content -> {
             val u = profile.data.user
-            SrCard(Modifier.fillMaxWidth().padding(16.dp)) {
+            SrCard(Modifier.fillMaxWidth().padding(16.dp), border = Brand.primaryGradient) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    RemoteImage(u.imageUrl ?: u.iconUrl, null, Modifier.size(64.dp), shape = CircleShape)
+                    Box(Modifier.size(72.dp).clip(CircleShape).background(Brand.primaryGradient), contentAlignment = Alignment.Center) {
+                        RemoteImage(u.imageUrl ?: u.iconUrl, null, Modifier.size(64.dp), shape = CircleShape, placeholderSeed = u.name)
+                    }
                     Spacer(Modifier.width(12.dp))
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(R.string.profile_linked_as), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -224,9 +245,9 @@ private fun LinkedCard(profile: LoadState<LinkedProfile>?, navigator: AppNavigat
 }
 
 @Composable
-private fun Shortcut(icon: ImageVector, title: String, subtitle: String?, onClick: () -> Unit) {
-    Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-        Icon(icon, null, tint = MaterialTheme.colorScheme.primary)
+private fun Shortcut(icon: ImageVector, brush: Brush, title: String, subtitle: String?, onClick: () -> Unit) {
+    Row(Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick).padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        GradientIcon(icon, brush, size = 40.dp)
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f)) {
             Text(title, style = MaterialTheme.typography.bodyLarge)

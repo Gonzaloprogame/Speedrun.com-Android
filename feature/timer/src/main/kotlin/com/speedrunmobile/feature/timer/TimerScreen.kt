@@ -2,6 +2,17 @@ package com.speedrunmobile.feature.timer
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import com.speedrunmobile.core.designsystem.component.GradientButton
+import com.speedrunmobile.core.designsystem.component.SegmentProgress
+import com.speedrunmobile.core.designsystem.theme.Brand
+import com.speedrunmobile.core.designsystem.theme.glassBorder
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -28,8 +39,6 @@ import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material.icons.rounded.SwapHoriz
 import androidx.compose.material.icons.rounded.ViewList
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -176,7 +185,13 @@ fun TimerScreen(navigator: AppNavigator, viewModel: TimerViewModel = hiltViewMod
                 LaunchedEffect(state.currentSegmentIndex) {
                     if (summary.rows.isNotEmpty()) listState.animateScrollToItem((state.currentSegmentIndex - 2).coerceAtLeast(0))
                 }
-                LazyColumn(state = listState, modifier = Modifier.weight(1f)) {
+                LazyColumn(
+                    state = listState,
+                    modifier = Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 6.dp)
+                        .clip(MaterialTheme.shapes.large)
+                        .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                        .border(1.dp, glassBorder(), MaterialTheme.shapes.large),
+                ) {
                     itemsIndexed(summary.rows, key = { i, _ -> i }) { _, row -> SegmentLine(row, decimals) }
                 }
             } else {
@@ -199,8 +214,21 @@ fun TimerScreen(navigator: AppNavigator, viewModel: TimerViewModel = hiltViewMod
             }
             val timeColor by animateColorAsState(targetColor, label = "timeColor")
             val timerLabel = TimeFormat.formatTimer(summary.currentTimeNanos, decimals)
+            if (hasSplits) {
+                SegmentProgress(
+                    total = state.segmentCount, completed = state.splits.size,
+                    goldIndices = summary.rows.filter { it.isGold }.map { it.index }.toSet(),
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                )
+            }
             Column(
                 Modifier.fillMaxWidth()
+                    .drawBehind {
+                        drawCircle(
+                            Brush.radialGradient(listOf(timeColor.copy(alpha = 0.28f), Color.Transparent), center = Offset(size.width * 0.75f, size.height * 0.55f), radius = size.width * 0.6f),
+                            radius = size.width * 0.6f, center = Offset(size.width * 0.75f, size.height * 0.55f),
+                        )
+                    }
                     .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, role = Role.Button) {
                         if (state.phase == TimerPhase.RUNNING && prefs.timerHaptics) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                         viewModel.primary()
@@ -247,8 +275,12 @@ fun TimerScreen(navigator: AppNavigator, viewModel: TimerViewModel = hiltViewMod
 @Composable
 private fun SegmentLine(row: SegmentRow, decimals: Int) {
     val c = SpeedrunTheme.colors
-    val bg = if (row.isCurrent) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f) else Color.Transparent
-    Row(Modifier.fillMaxWidth().background(bg).padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+    val bg = if (row.isCurrent) Brush.horizontalGradient(listOf(Brand.Violet.copy(alpha = 0.30f), Color.Transparent)) else Brush.horizontalGradient(listOf(Color.Transparent, Color.Transparent))
+    Row(Modifier.fillMaxWidth().background(bg).padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        if (row.isCurrent) {
+            Box(Modifier.size(width = 3.dp, height = 18.dp).clip(RoundedCornerShape(2.dp)).background(Brand.primaryGradient))
+            Spacer(Modifier.width(8.dp))
+        }
         Text(row.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
         val delta = row.deltaNanos ?: row.liveDeltaNanos
         if (delta != null) {
@@ -305,25 +337,22 @@ private fun Controls(
     onReset: () -> Unit,
 ) {
     Column(Modifier.fillMaxWidth().padding(16.dp)) {
-        Button(
+        GradientButton(
+            text = stringResource(
+                when (phase) {
+                    TimerPhase.NOT_STARTED -> R.string.timer_start
+                    TimerPhase.RUNNING -> R.string.timer_split
+                    TimerPhase.PAUSED -> R.string.timer_resume
+                    TimerPhase.FINISHED -> R.string.timer_finished
+                },
+            ),
             onClick = onPrimary,
             enabled = phase != TimerPhase.FINISHED,
-            modifier = Modifier.fillMaxWidth().height(88.dp),
-            shape = MaterialTheme.shapes.large,
-            colors = ButtonDefaults.buttonColors(containerColor = if (phase == TimerPhase.NOT_STARTED) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.primary),
-        ) {
-            Text(
-                stringResource(
-                    when (phase) {
-                        TimerPhase.NOT_STARTED -> R.string.timer_start
-                        TimerPhase.RUNNING -> R.string.timer_split
-                        TimerPhase.PAUSED -> R.string.timer_resume
-                        TimerPhase.FINISHED -> R.string.timer_finished
-                    },
-                ),
-                style = MaterialTheme.typography.headlineSmall,
-            )
-        }
+            brush = if (phase == TimerPhase.NOT_STARTED || phase == TimerPhase.PAUSED) Brush.linearGradient(listOf(Brand.Teal, Color(0xFF2F80FF))) else Brand.primaryGradient,
+            modifier = Modifier.fillMaxWidth(),
+            height = 84.dp,
+            textStyle = MaterialTheme.typography.headlineSmall,
+        )
         Spacer(Modifier.height(12.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
             FilledTonalIconButton(onClick = onPause, enabled = phase == TimerPhase.RUNNING || phase == TimerPhase.PAUSED) {

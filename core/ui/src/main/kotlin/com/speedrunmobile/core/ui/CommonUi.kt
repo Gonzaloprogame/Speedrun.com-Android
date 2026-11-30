@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
@@ -82,17 +83,17 @@ fun FreshnessBanner(freshness: Freshness?, onRefresh: (() -> Unit)? = null, modi
         else -> stringResource(R.string.ui_fresh_live, relativeTime(freshness.fetchedAtMillis))
     }
     Surface(
-        color = if (stale) MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.35f) else Color.Transparent,
-        shape = MaterialTheme.shapes.small,
-        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),
+        color = if (stale) MaterialTheme.colorScheme.errorContainer.copy(alpha = 0.35f) else MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.6f),
+        shape = RoundedCornerShape(50),
+        modifier = modifier.padding(horizontal = 16.dp, vertical = 4.dp),
     ) {
-        Row(Modifier.padding(horizontal = 8.dp, vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(start = 10.dp, end = 4.dp, top = 2.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 if (stale) Icons.Rounded.CloudOff else if (freshness.origin == DataOrigin.CACHE) Icons.Rounded.Inventory2 else Icons.Rounded.CloudDone,
                 contentDescription = null, tint = color, modifier = Modifier.size(16.dp),
             )
             Spacer(Modifier.width(6.dp))
-            Text(text, style = MaterialTheme.typography.labelMedium, color = color, modifier = Modifier.weight(1f))
+            Text(text, style = MaterialTheme.typography.labelMedium, color = color, modifier = Modifier.weight(1f, fill = false))
             if (onRefresh != null) {
                 IconButton(onClick = onRefresh, modifier = Modifier.size(32.dp)) {
                     Icon(Icons.Rounded.Refresh, contentDescription = stringResource(R.string.ui_refresh), tint = color, modifier = Modifier.size(18.dp))

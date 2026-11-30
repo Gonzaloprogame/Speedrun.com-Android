@@ -58,4 +58,8 @@
     <string name="games_no_records">Aún no hay récords.</string>
     <string name="games_players_exactly">%1$d jugadores</string>
     <string name="games_players_up_to">Hasta %1$d jugadores</string>
+    <string name="games_stat_categories">Categorías</string>
+    <string name="games_stat_levels">Niveles</string>
+    <string name="games_stat_platforms">Plataformas</string>
+    <string name="games_stat_mods">Moderadores</string>
 </resources>

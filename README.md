@@ -7,11 +7,15 @@ para practicar (cronómetro con splits, estadísticas, retos y carreras locales)
 > Proyecto independiente. No está afiliado ni respaldado por speedrun.com. Los datos de la API se
 > publican bajo **CC BY-NC 4.0**; imágenes y vídeos pertenecen a sus propietarios.
 
-| Timer con splits | Leaderboard | Comparación |
-|---|---|---|
-| ![Timer](docs/screenshots/timer.png) | ![Leaderboard](docs/screenshots/leaderboard.png) | ![Compare](docs/screenshots/leaderboard_compare.png) |
+| Inicio | Inicio (claro) | Juegos | Ficha de juego |
+|---|---|---|---|
+| ![Home](docs/screenshots/home_dark.png) | ![Home claro](docs/screenshots/home_light.png) | ![Juegos](docs/screenshots/games_catalog.png) | ![Juego](docs/screenshots/game_detail.png) |
 
-*Capturas generadas por los tests de UI (Compose + Robolectric) con datos de prueba.*
+| Leaderboard con podio | Run | Timer con splits | Perfil |
+|---|---|---|---|
+| ![Leaderboard](docs/screenshots/leaderboard_podium.png) | ![Run](docs/screenshots/run_detail.png) | ![Timer](docs/screenshots/timer.png) | ![Perfil](docs/screenshots/profile.png) |
+
+*Capturas generadas por los tests de UI (Compose + Robolectric) con datos de prueba ficticios; sin imágenes de red se muestran los placeholders con iniciales.*
 
 ## Funcionalidades
 
@@ -43,7 +47,12 @@ para practicar (cronómetro con splits, estadísticas, retos y carreras locales)
 - **Competiciones**: retos con tiempo objetivo y plazo (automáticos si se vinculan a splits) e
   historial de carreras. Siempre marcados como resultados locales.
 
-Español e inglés · tema oscuro (por defecto) y claro · móvil y tablet (barra inferior / rail).
+Español e inglés · tema oscuro (por defecto) y claro · móvil y tablet (barra flotante / rail).
+
+**Diseño propio**: tipografías Space Grotesk (títulos) y JetBrains Mono (tiempos), degradados
+violeta→turquesa, cabeceras con la portada difuminada, podio para el top 3, tarjetas con borde
+"glass" y animación al pulsar, skeletons con brillo, placeholders con iniciales y un timer cuyo
+resplandor cambia según vayas por delante, por detrás o en récord.
 
 ## Requisitos y compilación
 
@@ -92,3 +101,5 @@ Datos de speedrun.com bajo [CC BY-NC 4.0](https://creativecommons.org/licenses/b
 uso no comercial y con atribución (visible en *Ajustes → Acerca de*). No se hace scraping, no se
 redistribuyen imágenes (se cargan desde sus URLs originales) y los datos de leaderboards no se
 usan para entrenar modelos de IA.
+
+Tipografías Space Grotesk y JetBrains Mono bajo SIL Open Font License 1.1 (ver `licenses/`).

@@ -18,5 +18,8 @@ class AndroidApplicationConventionPlugin : Plugin<Project> {
             defaultConfig.targetSdk = AppConfig.TARGET_SDK
         }
         configureRobolectricOffline()
+        extensions.configure<com.android.build.api.variant.ApplicationAndroidComponentsExtension> {
+            beforeVariants(selector().withBuildType("release")) { it.enableUnitTest = false }
+        }
     }
 }

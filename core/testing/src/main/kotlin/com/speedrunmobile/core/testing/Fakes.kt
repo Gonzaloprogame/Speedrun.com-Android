@@ -137,9 +137,11 @@ class FakeHistoryRepository : HistoryRepository {
 /** Game repository serving fixed data; unknown IDs fail with NotFound like the real API. */
 class FakeGameRepository(var games: Map<String, Game> = emptyMap()) : GameRepository {
     override suspend fun getGames(filter: GameFilter, offset: Int, forceRefresh: Boolean) =
-        resource(Page(games.values.map { it.toSummary() }.filter { filter.name == null || it.name.contains(filter.name!!, true) }, offset, false))
+        resource(Page((extraSummaries + games.values.map { it.toSummary() }).distinctBy { it.id }.filter { filter.name == null || it.name.contains(filter.name!!, true) }, offset, false))
+    var extraSummaries: List<com.speedrunmobile.core.model.GameSummary> = emptyList()
     override suspend fun getGame(id: String, forceRefresh: Boolean): Resource<Game> = resource(games[id] ?: throw AppException(AppError.NotFound))
-    override suspend fun getGameRecords(gameId: String, top: Int, forceRefresh: Boolean): Resource<List<Leaderboard>> = resource(emptyList())
+    var records: List<Leaderboard> = emptyList()
+    override suspend fun getGameRecords(gameId: String, top: Int, forceRefresh: Boolean): Resource<List<Leaderboard>> = resource(records)
     override suspend fun getCategory(id: String, forceRefresh: Boolean): Resource<Category> =
         resource(games.values.flatMap { it.categories }.firstOrNull { it.id == id } ?: throw AppException(AppError.NotFound))
     override suspend fun getCategoryVariables(categoryId: String, forceRefresh: Boolean): Resource<List<Variable>> = resource(emptyList())
