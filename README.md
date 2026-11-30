@@ -19,9 +19,9 @@ para practicar (cronómetro con splits, estadísticas, retos y carreras locales)
 |---|---|
 | ![Bienvenida](docs/screenshots/onboarding_welcome.png) | ![Login](docs/screenshots/onboarding_login.png) |
 
-| Moderación: cola | Moderación: revisión |
-|---|---|
-| ![Cola](docs/screenshots/moderation_queue.png) | ![Revisión](docs/screenshots/moderation_review.png) |
+| Moderación: cola y asignación | Moderación: revisión | Moderación: revisadas por |
+|---|---|---|
+| ![Cola](docs/screenshots/moderation_queue.png) | ![Revisión](docs/screenshots/moderation_review.png) | ![Revisadas](docs/screenshots/moderation_reviewed.png) |
 
 *Capturas generadas por los tests de UI (Compose + Robolectric) con datos de prueba ficticios; sin imágenes de red se muestran los placeholders con iniciales.*
 
@@ -55,6 +55,13 @@ desde *Ajustes → Acerca de*.
   comprobación) y acciones **Verificar** (con confirmación) o **Rechazar** (motivo obligatorio y
   motivos rápidos) mediante `PUT /runs/{id}/status` con tu API Key.
 - Accesos desde *Perfil → Moderación* y desde la ficha de los juegos que moderas.
+- **Asignación por moderador**: cada run pendiente muestra a qué moderador está asignada, con
+  recuento por moderador y filtro "Mis asignadas". speedrun.com no asigna runs, así que es un
+  **reparto sugerido** que la app calcula de forma determinista (*rendezvous hashing* sobre el id de
+  la run y los moderadores del juego): todos los moderadores que usan la app ven el mismo reparto,
+  sin servidor propio, y no cambia al verificarse otras runs.
+- **Revisadas**: runs verificadas/rechazadas recientemente con quién las revisó (`examiner`, dato
+  oficial), motivo de rechazo y resumen de revisiones por moderador.
 - La API v1 asigna moderadores por juego: no expone el rol de verificador ni permisos por
   categoría; speedrun.com es quien autoriza cada cambio (403 si no tienes permiso).
 

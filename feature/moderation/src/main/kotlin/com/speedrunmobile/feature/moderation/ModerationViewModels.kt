@@ -8,6 +8,8 @@ import com.speedrunmobile.core.common.AppError
 import com.speedrunmobile.core.common.Outcome
 import com.speedrunmobile.core.common.toAppError
 import com.speedrunmobile.core.domain.repository.AccountRepository
+import com.speedrunmobile.core.domain.moderation.ReviewAssignment
+import com.speedrunmobile.core.domain.repository.GameModerator
 import com.speedrunmobile.core.domain.repository.ModeratedGame
 import com.speedrunmobile.core.domain.repository.ModerationRepository
 import com.speedrunmobile.core.domain.repository.PreferencesRepository
@@ -42,6 +44,11 @@ sealed interface ModerationGate {
     data class Ready(val games: List<ModeratedGame>) : ModerationGate
 }
 
+enum class ModerationTab { PENDING, REVIEWED }
+
+/** Special moderator filter value: runs assigned to the linked user. */
+const val FILTER_MINE = "__mine__"
+
 @HiltViewModel
 class ModerationQueueViewModel @Inject constructor(
     savedStateHandle: SavedStateHandle,
@@ -62,9 +69,43 @@ class ModerationQueueViewModel @Inject constructor(
     private val _category = MutableStateFlow<String?>(null)
     val category: StateFlow<String?> = _category.asStateFlow()
 
-    /** Queue filtered by the selected category (client side; the API filters by game). */
-    val queue: StateFlow<PagedState<RunDetail>> = combine(_queue, _category) { q, cat ->
-        if (cat == null) q else q.copy(items = q.items.filter { it.run.categoryId == cat })
+    private val _tab = MutableStateFlow(ModerationTab.PENDING)
+    val tab: StateFlow<ModerationTab> = _tab.asStateFlow()
+
+    private val _moderators = MutableStateFlow<List<GameModerator>>(emptyList())
+    val moderators: StateFlow<List<GameModerator>> = _moderators.asStateFlow()
+
+    private val _myId = MutableStateFlow<String?>(null)
+    val myId: StateFlow<String?> = _myId.asStateFlow()
+
+    private val _moderatorFilter = MutableStateFlow<String?>(null)
+    val moderatorFilter: StateFlow<String?> = _moderatorFilter.asStateFlow()
+
+    private val _reviewed = MutableStateFlow<LoadState<List<RunDetail>>?>(null)
+    val reviewed: StateFlow<LoadState<List<RunDetail>>?> = _reviewed.asStateFlow()
+
+    /**
+     * Suggested assignment runId -> moderatorId, computed on-device (speedrun.com has no
+     * assignments). Same input on every device gives the same result.
+     */
+    val assignment: StateFlow<Map<String, String>> = combine(_queue, _moderators) { q, mods ->
+        ReviewAssignment.assign(q.items.map { it.run.id }, mods.map { it.user.id })
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
+
+    /** Pending runs per moderator for the current category filter. */
+    val assignedCounts: StateFlow<Map<String, Int>> = combine(_queue, _category, assignment, _moderators) { q, cat, a, mods ->
+        val ids = q.items.filter { cat == null || it.run.categoryId == cat }.map { it.run.id }.toSet()
+        ReviewAssignment.countByModerator(a.filterKeys { it in ids }, mods.map { it.user.id })
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyMap())
+
+    /** Queue filtered by category and by assigned moderator (client side; the API filters by game). */
+    val queue: StateFlow<PagedState<RunDetail>> = combine(_queue, _category, _moderatorFilter, assignment, _myId) { q, cat, mod, a, me ->
+        val target = if (mod == FILTER_MINE) me else mod
+        q.copy(
+            items = q.items.filter { d ->
+                (cat == null || d.run.categoryId == cat) && (target == null || a[d.run.id] == target)
+            },
+        )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PagedState())
 
     /** Categories present in the loaded queue, for filter chips (id -> name). */
@@ -88,6 +129,7 @@ class ModerationQueueViewModel @Inject constructor(
         if (!account.hasApiKey.first()) { _gate.value = ModerationGate.NeedsKey; return@launch }
         try {
             val userId = preferences.preferences.first().linkedUserId ?: account.getProfile().data.id
+            _myId.value = userId
             val games = moderation.getModeratedGames(userId, force).data
             if (games.isEmpty()) { _gate.value = ModerationGate.NoGames; return@launch }
             _gate.value = ModerationGate.Ready(games)
@@ -107,10 +149,38 @@ class ModerationQueueViewModel @Inject constructor(
         if (gameId == _selectedGame.value) return
         _selectedGame.value = gameId
         _category.value = null
+        _moderatorFilter.value = null
+        _moderators.value = emptyList()
+        _reviewed.value = null
         loadQueue(gameId, 0, false)
+        if (_tab.value == ModerationTab.REVIEWED) loadReviewed(false)
     }
 
     fun selectCategory(categoryId: String?) { _category.value = categoryId }
+
+    /** null = everyone, [FILTER_MINE] = runs assigned to me, otherwise a moderator id. */
+    fun selectModerator(filter: String?) { _moderatorFilter.value = filter }
+
+    fun selectTab(tab: ModerationTab) {
+        _tab.value = tab
+        if (tab == ModerationTab.REVIEWED && _reviewed.value !is LoadState.Content) loadReviewed(false)
+    }
+
+    fun loadReviewed(force: Boolean) {
+        val game = _selectedGame.value ?: return
+        viewModelScope.launch {
+            if (_reviewed.value !is LoadState.Content || force) _reviewed.value = LoadState.Loading
+            _reviewed.value = try { moderation.getRecentlyReviewed(game, force).toContent() } catch (e: Exception) {
+                if (e is kotlinx.coroutines.CancellationException) throw e
+                LoadState.Error(e.toAppError())
+            }
+        }
+    }
+
+    private fun loadModerators(gameId: String, force: Boolean) = viewModelScope.launch {
+        // Without the team we simply show no assignment; the queue still works.
+        runCatching { moderation.getModerators(gameId, force).data }.onSuccess { if (_selectedGame.value == gameId) _moderators.value = it }
+    }
 
     fun loadMore() {
         val q = _queue.value
@@ -120,6 +190,8 @@ class ModerationQueueViewModel @Inject constructor(
     }
 
     private fun loadQueue(gameId: String, offset: Int, force: Boolean) {
+        if (offset == 0 && (_moderators.value.isEmpty() || force)) loadModerators(gameId, force)
+        if (offset == 0 && force && _tab.value == ModerationTab.REVIEWED) loadReviewed(true)
         queueJob?.cancel()
         queueJob = viewModelScope.launch {
             _queue.update { if (offset == 0) it.copy(loadingInitial = it.items.isEmpty() || force, error = null) else it.copy(loadingMore = true, error = null) }
@@ -166,6 +238,10 @@ class ReviewRunViewModel @Inject constructor(
     private val _isOwnRun = MutableStateFlow(false)
     val isOwnRun: StateFlow<Boolean> = _isOwnRun.asStateFlow()
 
+    /** Suggested assignee (same rendezvous hashing as the queue) and whether it is the linked user. */
+    private val _assignee = MutableStateFlow<Pair<GameModerator, Boolean>?>(null)
+    val assignee: StateFlow<Pair<GameModerator, Boolean>?> = _assignee.asStateFlow()
+
     init { load() }
 
     /** Always fetched fresh: another moderator may have reviewed it meanwhile. */
@@ -175,6 +251,12 @@ class ReviewRunViewModel @Inject constructor(
             val res = runs.getRun(runId, forceRefresh = true)
             val me = preferences.preferences.first().linkedUserId
             _isOwnRun.value = me != null && res.data.run.players.any { it is PlayerRef.UserRef && it.id == me }
+            launch {
+                runCatching { moderation.getModerators(res.data.run.gameId).data }.getOrNull()?.let { team ->
+                    val assignedId = ReviewAssignment.assign(listOf(runId), team.map { it.user.id })[runId]
+                    _assignee.value = team.firstOrNull { it.user.id == assignedId }?.let { it to (it.user.id == me) }
+                }
+            }
             res.toContent()
         } catch (e: Exception) {
             LoadState.Error(e.toAppError())

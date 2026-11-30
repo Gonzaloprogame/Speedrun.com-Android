@@ -53,4 +53,21 @@
     <string name="mod_no">No</string>
     <string name="mod_videos">Vídeo y pruebas</string>
     <string name="mod_watch">Ver vídeo · %1$s</string>
+    <string name="mod_tab_pending">Pendientes</string>
+    <string name="mod_tab_reviewed">Revisadas</string>
+    <string name="mod_team">Reparto sugerido</string>
+    <string name="mod_everyone">Todos</string>
+    <string name="mod_mine">Mis asignadas (%1$d)</string>
+    <string name="mod_assigned_to">Asignada a %1$s</string>
+    <string name="mod_assigned_to_you">Asignada a ti</string>
+    <string name="mod_assignment_note">speedrun.com no asigna runs a los moderadores. Speedrun Mobile reparte las pendientes de forma determinista entre los moderadores del juego, así que todos los que usan la app ven el mismo reparto. Es una ayuda para coordinarse, no una asignación oficial.</string>
+    <string name="mod_reviewed_by_team">Revisiones recientes por moderador</string>
+    <string name="mod_verified_by">Verificada por %1$s</string>
+    <string name="mod_rejected_by">Rechazada por %1$s</string>
+    <string name="mod_you">ti</string>
+    <string name="mod_reviewed_note">Dato oficial: el revisor (examiner) de cada run según speedrun.com.</string>
+    <string name="mod_reviewed_empty">No hay runs revisadas recientemente.</string>
+    <string name="mod_unknown_moderator">un antiguo moderador</string>
+    <string name="mod_none_assigned_title">Nada asignado aquí</string>
+    <string name="mod_none_assigned_msg">Ahora mismo no hay runs pendientes asignadas a este moderador.</string>
 </resources>

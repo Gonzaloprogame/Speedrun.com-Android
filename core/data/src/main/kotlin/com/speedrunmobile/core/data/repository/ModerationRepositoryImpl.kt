@@ -5,6 +5,7 @@ import com.speedrunmobile.core.common.AppException
 import com.speedrunmobile.core.common.Outcome
 import com.speedrunmobile.core.common.Resource
 import com.speedrunmobile.core.data.cache.ResponseCache
+import com.speedrunmobile.core.domain.repository.GameModerator
 import com.speedrunmobile.core.domain.repository.ModeratedGame
 import com.speedrunmobile.core.domain.repository.ModerationRepository
 import com.speedrunmobile.core.domain.repository.RunFilter
@@ -20,6 +21,8 @@ import com.speedrunmobile.core.network.dto.ApiErrorDto
 import com.speedrunmobile.core.network.dto.Embeds
 import com.speedrunmobile.core.network.dto.RunStatusUpdateDto
 import com.speedrunmobile.core.network.dto.StatusChangeDto
+import com.speedrunmobile.core.network.dto.UserDto
+import com.speedrunmobile.core.network.mapper.toModel
 import com.speedrunmobile.core.network.mapper.toSummary
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
@@ -27,6 +30,9 @@ import retrofit2.HttpException
 import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.time.Duration.Companion.hours
+
+@Serializable
+private data class GameModeratorCache(val user: com.speedrunmobile.core.model.User, val role: String)
 
 @Serializable
 private data class ModeratedGameCache(val game: com.speedrunmobile.core.model.GameSummary, val role: String)
@@ -51,6 +57,29 @@ class ModerationRepositoryImpl @Inject constructor(
 
     override suspend fun getPendingRuns(gameId: String, offset: Int, forceRefresh: Boolean): Resource<Page<RunDetail>> =
         runs.getRuns(RunFilter(gameId = gameId, status = "new", orderBy = RunOrder.SUBMITTED, descending = false), offset, pageSize = 40, forceRefresh = forceRefresh)
+
+    override suspend fun getModerators(gameId: String, forceRefresh: Boolean): Resource<List<GameModerator>> =
+        cache.get("moderators:$gameId", 6.hours, ListSerializer(GameModeratorCache.serializer()), forceRefresh) {
+            apiCall {
+                // Embedding replaces the id->role map with full users, so the roles come from a plain read.
+                val roles = Embeds.stringMap(api.game(gameId).data.moderators)
+                Embeds.many(api.game(gameId, embed = "moderators").data.moderators, UserDto.serializer())
+                    .map { GameModeratorCache(it.toModel(), roles[it.id] ?: "moderator") }
+                    .sortedWith(compareBy<GameModeratorCache> { if (it.role == "super-moderator") 0 else 1 }.thenBy { it.user.name.lowercase() })
+            }
+        }.map { list -> list.map { GameModerator(it.user, it.role) } }
+
+    override suspend fun getRecentlyReviewed(gameId: String, forceRefresh: Boolean): Resource<List<RunDetail>> {
+        val verified = runs.getRuns(RunFilter(gameId = gameId, status = "verified", orderBy = RunOrder.VERIFY_DATE, descending = true), 0, pageSize = 25, forceRefresh = forceRefresh)
+        val rejected = runCatching {
+            runs.getRuns(RunFilter(gameId = gameId, status = "rejected", orderBy = RunOrder.SUBMITTED, descending = true), 0, pageSize = 15, forceRefresh = forceRefresh).data.items
+        }.getOrDefault(emptyList())
+        return verified.map { page ->
+            (page.items + rejected)
+                .sortedByDescending { it.run.status.verifyDate ?: it.run.submitted ?: "" }
+                .take(40)
+        }
+    }
 
     override suspend fun verifyRun(runId: String, gameId: String): Outcome<Unit> =
         update(runId, gameId, StatusChangeDto("verified"))
@@ -93,5 +122,6 @@ class ModerationRepositoryImpl @Inject constructor(
         cache.invalidate("records:$gameId")
         cache.invalidate("category-records:")
         cache.invalidate("pbs:")
+        cache.invalidate("moderation-reviewed:$gameId")
     }
 }

@@ -53,4 +53,21 @@
     <string name="mod_no">No</string>
     <string name="mod_videos">Video &amp; proof</string>
     <string name="mod_watch">Watch video · %1$s</string>
+    <string name="mod_tab_pending">Pending</string>
+    <string name="mod_tab_reviewed">Reviewed</string>
+    <string name="mod_team">Suggested split</string>
+    <string name="mod_everyone">Everyone</string>
+    <string name="mod_mine">Assigned to me (%1$d)</string>
+    <string name="mod_assigned_to">Assigned to %1$s</string>
+    <string name="mod_assigned_to_you">Assigned to you</string>
+    <string name="mod_assignment_note">speedrun.com does not assign runs to moderators. Speedrun Mobile splits pending runs deterministically among the game\'s moderators, so every moderator using the app sees the same split. It is a coordination aid, not an official assignment.</string>
+    <string name="mod_reviewed_by_team">Recent reviews by moderator</string>
+    <string name="mod_verified_by">Verified by %1$s</string>
+    <string name="mod_rejected_by">Rejected by %1$s</string>
+    <string name="mod_you">you</string>
+    <string name="mod_reviewed_note">Official data: the reviewer (examiner) of each run as reported by speedrun.com.</string>
+    <string name="mod_reviewed_empty">No recently reviewed runs.</string>
+    <string name="mod_unknown_moderator">a former moderator</string>
+    <string name="mod_none_assigned_title">Nothing assigned here</string>
+    <string name="mod_none_assigned_msg">No pending runs are assigned to this moderator right now.</string>
 </resources>

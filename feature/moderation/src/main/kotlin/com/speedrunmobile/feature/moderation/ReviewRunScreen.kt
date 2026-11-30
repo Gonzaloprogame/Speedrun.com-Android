@@ -98,6 +98,7 @@ fun ReviewRunScreen(navigator: AppNavigator, viewModel: ReviewRunViewModel = hil
     val state by viewModel.run.collectAsStateWithLifecycle()
     val action by viewModel.action.collectAsStateWithLifecycle()
     val ownRun by viewModel.isOwnRun.collectAsStateWithLifecycle()
+    val assignee by viewModel.assignee.collectAsStateWithLifecycle()
     var confirmVerify by rememberSaveable { mutableStateOf(false) }
     var rejecting by rememberSaveable { mutableStateOf(false) }
     val listState = rememberLazyListState()
@@ -111,7 +112,7 @@ fun ReviewRunScreen(navigator: AppNavigator, viewModel: ReviewRunViewModel = hil
                     when (val s = state) {
                         LoadState.Loading -> SkeletonList(loadingDescription = stringResource(UiR.string.ui_loading), modifier = Modifier.padding(top = 80.dp))
                         is LoadState.Error -> ErrorState(stringResource(UiR.string.ui_error_title), s.error.message(), stringResource(UiR.string.ui_retry), { viewModel.load() }, Modifier.padding(top = 80.dp))
-                        is LoadState.Content -> ReviewContent(s.data, ownRun, navigator, listState)
+                        is LoadState.Content -> ReviewContent(s.data, ownRun, assignee, navigator, listState)
                     }
                 }
                 if (detail != null) ActionBar(detail, action, onVerify = { confirmVerify = true }, onReject = { rejecting = true }, onBack = navigator::back)
@@ -152,7 +153,13 @@ fun ReviewRunScreen(navigator: AppNavigator, viewModel: ReviewRunViewModel = hil
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ReviewContent(d: RunDetail, ownRun: Boolean, navigator: AppNavigator, listState: androidx.compose.foundation.lazy.LazyListState) {
+private fun ReviewContent(
+    d: RunDetail,
+    ownRun: Boolean,
+    assignee: Pair<com.speedrunmobile.core.domain.repository.GameModerator, Boolean>?,
+    navigator: AppNavigator,
+    listState: androidx.compose.foundation.lazy.LazyListState,
+) {
     val run = d.run
     val showMs = d.gameRuleset?.showMilliseconds ?: false
     LazyColumn(state = listState, contentPadding = PaddingValues(bottom = 24.dp)) {
@@ -180,7 +187,33 @@ private fun ReviewContent(d: RunDetail, ownRun: Boolean, navigator: AppNavigator
             }
         }
         if (run.status.type != RunStatusType.NEW) {
-            item { Banner(stringResource(R.string.mod_already_reviewed, run.status.type.label()), SpeedrunTheme.colors.pending) }
+            item {
+                val reviewer = d.examiner?.name ?: stringResource(R.string.mod_unknown_moderator)
+                Banner(
+                    stringResource(R.string.mod_already_reviewed, run.status.type.label()) + " " +
+                        stringResource(if (run.status.type == RunStatusType.VERIFIED) R.string.mod_verified_by else R.string.mod_rejected_by, reviewer) + ".",
+                    SpeedrunTheme.colors.pending,
+                )
+            }
+        } else if (assignee != null) {
+            item {
+                val (mod, isMe) = assignee
+                Row(
+                    Modifier.padding(horizontal = 16.dp, vertical = 6.dp).fillMaxWidth().clip(RoundedCornerShape(14.dp))
+                        .background((if (isMe) Brand.Teal else MaterialTheme.colorScheme.primary).copy(alpha = 0.12f)).padding(10.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    RemoteImage(mod.user.iconUrl, null, Modifier.size(28.dp), placeholderSeed = mod.user.name, shape = androidx.compose.foundation.shape.CircleShape)
+                    Spacer(Modifier.width(10.dp))
+                    Column {
+                        Text(
+                            if (isMe) stringResource(R.string.mod_assigned_to_you) else stringResource(R.string.mod_assigned_to, mod.user.name),
+                            style = MaterialTheme.typography.titleSmall,
+                        )
+                        Text(stringResource(R.string.mod_team), style = MaterialTheme.typography.labelSmall, color = SpeedrunTheme.colors.local)
+                    }
+                }
+            }
         }
         if (ownRun) item { Banner(stringResource(R.string.mod_own_run), SpeedrunTheme.colors.behind) }
 

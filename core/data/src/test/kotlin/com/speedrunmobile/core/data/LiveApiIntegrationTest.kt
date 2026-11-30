@@ -41,6 +41,8 @@ class LiveApiIntegrationTest {
     private lateinit var users: UserRepositoryImpl
     private lateinit var runs: RunRepositoryImpl
     private lateinit var dao: FakeCacheDao
+    private lateinit var api: SpeedrunApi
+    private lateinit var cache: ResponseCache
 
     @Before fun setUp() {
         assumeTrue("Live API tests disabled (use -PliveApi=true)", System.getProperty("liveApi") == "true")
@@ -50,11 +52,11 @@ class LiveApiIntegrationTest {
             .addInterceptor(RateLimitInterceptor())
             .addInterceptor(ApiKeyInterceptor { null })
             .build()
-        val api = Retrofit.Builder().baseUrl("https://www.speedrun.com/api/v1/").client(client)
+        api = Retrofit.Builder().baseUrl("https://www.speedrun.com/api/v1/").client(client)
             .addConverterFactory(NetworkJson.json.asConverterFactory("application/json".toMediaType()))
             .build().create(SpeedrunApi::class.java)
         dao = FakeCacheDao()
-        val cache = ResponseCache(dao, NetworkJson.json, SystemWallClock, RequestDeduplicator())
+        cache = ResponseCache(dao, NetworkJson.json, SystemWallClock, RequestDeduplicator())
         games = GameRepositoryImpl(api, cache)
         leaderboards = LeaderboardRepositoryImpl(api, cache)
         users = UserRepositoryImpl(api, cache)
@@ -94,6 +96,20 @@ class LiveApiIntegrationTest {
 
         val records = games.getGameRecords(game.data.id).data
         assertTrue(records.any { it.category != null && it.entries.isNotEmpty() })
+    }
+
+    @Test fun moderationTeamAndReviewedRunsOfARealGame() = runBlocking {
+        val store = io.mockk.mockk<com.speedrunmobile.core.datastore.SecureApiKeyStore>(relaxed = true)
+        val moderation = com.speedrunmobile.core.data.repository.ModerationRepositoryImpl(api, cache, runs, com.speedrunmobile.core.data.repository.ApiKeyHolder(store))
+        val team = moderation.getModerators("o1y9wo6q").data
+        assertTrue(team.isNotEmpty())
+        assertTrue(team.all { it.role == "moderator" || it.role == "super-moderator" })
+        val reviewed = moderation.getRecentlyReviewed("o1y9wo6q").data
+        assertTrue(reviewed.isNotEmpty())
+        assertTrue(reviewed.all { it.run.status.examinerId != null })
+        val pending = moderation.getPendingRuns("o1y9wo6q", 0).data.items
+        val assignment = com.speedrunmobile.core.domain.moderation.ReviewAssignment.assign(pending.map { it.run.id }, team.map { it.user.id })
+        assertEquals(pending.size, assignment.size)
     }
 
     @Test fun unknownGameIsNotFound() = runBlocking {

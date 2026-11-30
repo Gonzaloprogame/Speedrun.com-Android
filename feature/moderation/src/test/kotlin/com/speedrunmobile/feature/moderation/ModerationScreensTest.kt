@@ -7,6 +7,8 @@ import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.hasScrollToNodeAction
+import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithText
@@ -17,7 +19,9 @@ import com.speedrunmobile.core.common.Outcome
 import com.speedrunmobile.core.common.Resource
 import com.speedrunmobile.core.designsystem.theme.SpeedrunTheme
 import com.speedrunmobile.core.domain.repository.AccountRepository
+import com.speedrunmobile.core.domain.repository.GameModerator
 import com.speedrunmobile.core.domain.repository.ModeratedGame
+import com.speedrunmobile.core.domain.moderation.ReviewAssignment
 import com.speedrunmobile.core.domain.repository.ModerationRepository
 import com.speedrunmobile.core.model.Page
 import com.speedrunmobile.core.model.RunDetail
@@ -66,6 +70,15 @@ private class FakeModeration(var verifyResult: Outcome<Unit> = Outcome.Success(U
         resource(listOf(ModeratedGame(SampleData.summaries[0], "super-moderator"), ModeratedGame(SampleData.summaries[1], "moderator")))
     override suspend fun getPendingRuns(gameId: String, offset: Int, forceRefresh: Boolean): Resource<Page<RunDetail>> =
         resource(Page(if (gameId == "sm64") pending else emptyList(), offset, false))
+    override suspend fun getModerators(gameId: String, forceRefresh: Boolean): Resource<List<GameModerator>> =
+        resource(listOf(GameModerator(SampleData.users[9].copy(id = "me", name = "Me"), "super-moderator")) + SampleData.users.take(3).map { GameModerator(it, "moderator") })
+    override suspend fun getRecentlyReviewed(gameId: String, forceRefresh: Boolean): Resource<List<RunDetail>> = resource(
+        listOf(
+            pending[0].copy(run = pending[0].run.copy(id = "v1", status = RunStatus(RunStatusType.VERIFIED, "me", "2026-11-29T10:00:00Z", null))),
+            pending[1].copy(run = pending[1].run.copy(id = "v2", status = RunStatus(RunStatusType.REJECTED, "u1", null, "Video is private"))),
+            pending[2].copy(run = pending[2].run.copy(id = "v3", status = RunStatus(RunStatusType.VERIFIED, "u1", "2026-11-28T10:00:00Z", null))),
+        ),
+    )
     override suspend fun verifyRun(runId: String, gameId: String): Outcome<Unit> { verified += runId; return verifyResult }
     override suspend fun rejectRun(runId: String, gameId: String, reason: String): Outcome<Unit> { rejected += runId to reason; return Outcome.Success(Unit) }
 }
@@ -92,11 +105,30 @@ class ModerationScreensTest {
         compose.waitForIdle()
         assertEquals(3, vm.queue.value.items.size)
 
-        compose.onAllNodesWithText("Suigi")[0].performClick()
+        compose.onAllNodes(hasScrollToNodeAction())[0].performScrollToNode(hasText("16:40.000"))
+        compose.onNodeWithText("16:40.000").performClick()
         assertEquals(ReviewRunRoute("p0"), nav.routes.last())
 
         compose.onNodeWithText("Celeste").performClick()
         compose.waitUntil(5_000) { compose.onAllNodesWithText("Queue is clear!").fetchSemanticsNodes().isNotEmpty() }
+    }
+
+    @Test fun pendingRunsAreSplitAmongModeratorsAndReviewedShowExaminer() {
+        val vm = ModerationQueueViewModel(SavedStateHandle(), account(true), prefs, FakeModeration())
+        compose.setContent { SpeedrunTheme { ModerationQueueScreen(Nav(), vm) } }
+        compose.waitUntil(5_000) { vm.assignment.value.size == 6 }
+        val expected = ReviewAssignment.assign(pending.map { it.run.id }, listOf("me", "u0", "u1", "u2"))
+        assertEquals(expected, vm.assignment.value)
+        val mine = expected.count { it.value == "me" }
+        compose.onNodeWithText("Assigned to me ($mine)").performClick()
+        compose.waitForIdle()
+        assertEquals(mine, vm.queue.value.items.size)
+        capture("moderation_assigned")
+        compose.onNodeWithText("Everyone").performClick()
+        compose.onNodeWithText("Reviewed").performClick()
+        compose.waitUntil(5_000) { compose.onAllNodesWithText("Verified by you").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithText("Rejected by Weegee").assertExists()
+        capture("moderation_reviewed")
     }
 
     @Test fun queueAsksToLinkAccountWithoutKey() {

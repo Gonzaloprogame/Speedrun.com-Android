@@ -88,6 +88,9 @@ interface AccountRepository {
     suspend fun getNotifications(offset: Int, forceRefresh: Boolean = false): Resource<Page<SrcNotification>>
 }
 
+/** A moderator of a game (full public user) with their role in that game. */
+data class GameModerator(val user: User, val role: String)
+
 /** A game the linked user moderates, with their role ("moderator" or "super-moderator"). */
 data class ModeratedGame(val game: GameSummary, val role: String)
 
@@ -100,6 +103,10 @@ interface ModerationRepository {
     suspend fun getModeratedGames(userId: String, forceRefresh: Boolean = false): Resource<List<ModeratedGame>>
     /** Runs awaiting verification for a game, oldest submissions first. */
     suspend fun getPendingRuns(gameId: String, offset: Int, forceRefresh: Boolean = false): Resource<Page<RunDetail>>
+    /** The game's moderation team (`GET /games/{id}?embed=moderators` + roles). */
+    suspend fun getModerators(gameId: String, forceRefresh: Boolean = false): Resource<List<GameModerator>>
+    /** Recently verified and rejected runs of the game; `run.status.examinerId` tells who reviewed each. */
+    suspend fun getRecentlyReviewed(gameId: String, forceRefresh: Boolean = false): Resource<List<RunDetail>>
     suspend fun verifyRun(runId: String, gameId: String): Outcome<Unit>
     suspend fun rejectRun(runId: String, gameId: String, reason: String): Outcome<Unit>
 

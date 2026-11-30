@@ -31,6 +31,8 @@ Todos los endpoints y modelos se verificaron contra la documentación **y** cont
 
 | `GET /games?moderator={userId}` | Juegos que modera el usuario vinculado (rol desde `moderators`) | `max=200` |
 | `GET /runs?game={id}&status=new` | Cola de moderación | `orderby=submitted`, `direction=asc`, embeds |
+| `GET /games/{id}?embed=moderators` | Equipo de moderación (usuarios completos; los roles salen de la lectura sin embed) | — |
+| `GET /runs?game={id}&status=verified\|rejected` | Pestaña "Revisadas": quién revisó cada run (`status.examiner`) | `orderby=verify-date` / `submitted`, `direction=desc` |
 | `PUT /runs/{id}/status` 🔒 | Verificar o rechazar una run (solo moderadores) | Cuerpo `{"status":{"status":"verified"}}` o `{"status":{"status":"rejected","reason":"…"}}` |
 
 🔒 = requiere API Key. No se usan `POST /runs`, `PUT /runs/{id}/players` ni `DELETE /runs/{id}`.
@@ -51,6 +53,7 @@ ni permisos por categoría.
 | OAuth / login | No existe; solo API Key | Vinculación por API Key validada con `/profile` |
 | Seguimiento de corredores/juegos | No hay suscripciones en la API | Seguimiento local con WorkManager + avisos locales |
 | Comentarios de terceros en runs | No expuestos | Se muestra el comentario del corredor (`comment`) |
+| Asignación de runs a moderadores | No existe: una run pendiente solo trae `"status": {"status": "new"}`; `examiner` aparece tras revisarla | Reparto sugerido determinista en el dispositivo (`ReviewAssignment`, rendezvous hashing) + quién revisó cada run (dato oficial) |
 
 ## Modelos y particularidades
 
