@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="run_title">Run</string>
+    <string name="run_players">Corredores</string>
+    <string name="run_time">Tiempo</string>
+    <string name="run_primary">Tiempo principal</string>
+    <string name="run_date">Fecha de la run</string>
+    <string name="run_submitted">Enviada</string>
+    <string name="run_platform">Plataforma</string>
+    <string name="run_region">Región</string>
+    <string name="run_emulator">Emulador</string>
+    <string name="run_yes">Sí</string>
+    <string name="run_no">No</string>
+    <string name="run_verification">Verificación</string>
+    <string name="run_status">Estado</string>
+    <string name="run_verifier">Verificador</string>
+    <string name="run_verify_date">Verificada el</string>
+    <string name="run_reason">Motivo del rechazo</string>
+    <string name="run_videos">Vídeo y pruebas</string>
+    <string name="run_no_video">No se aportó vídeo.</string>
+    <string name="run_splits">Splits</string>
+    <string name="run_comment">Comentario del corredor</string>
+    <string name="run_variables">Variables</string>
+    <string name="run_open_original">Abrir la run original</string>
+    <string name="run_watch">Ver vídeo</string>
+    <string name="run_follow_hint">Añade esta run a favoritos para recibir avisos cuando cambie su estado de verificación.</string>
+</resources>

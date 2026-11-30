@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_title">Profile</string>
+    <string name="profile_not_linked_title">Link your speedrun.com account</string>
+    <string name="profile_not_linked_msg">speedrun.com does not offer OAuth. To link your account, paste your personal API key in Settings. The key is validated against the official API and stored encrypted on this device.</string>
+    <string name="profile_link">Add API key</string>
+    <string name="profile_linked_as">Linked as</string>
+    <string name="profile_public_profile">View public profile</string>
+    <string name="profile_my_pbs">My personal bests</string>
+    <string name="profile_my_runs">My runs</string>
+    <string name="profile_shortcuts">My space</string>
+    <string name="profile_favorites">Favorites</string>
+    <string name="profile_followed">Followed: %1$d games · %2$d categories · %3$d runners</string>
+    <string name="profile_splits">Splits</string>
+    <string name="profile_statistics">Statistics</string>
+    <string name="profile_competitions">Challenges &amp; races</string>
+    <string name="profile_notifications">Notifications</string>
+    <string name="profile_settings">Settings &amp; preferences</string>
+    <string name="profile_find_runners">Find runners</string>
+    <string name="profile_history">Local history</string>
+    <string name="profile_clear_history">Clear</string>
+    <string name="profile_history_empty">Games, runs and runners you open will appear here.</string>
+    <string name="profile_key_invalid">Your API key is no longer valid. Update it in Settings.</string>
+</resources>

@@ -19,6 +19,7 @@ import com.speedrunmobile.core.model.LeaderboardQuery
 import com.speedrunmobile.core.model.LocalAlert
 import com.speedrunmobile.core.model.Player
 import com.speedrunmobile.core.model.PlayerRef
+import com.speedrunmobile.core.model.categoryId
 import kotlinx.coroutines.flow.first
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
@@ -69,9 +70,9 @@ class FollowTrackerImpl @Inject constructor(
     /** New world record in a followed category (leaderboard top 1). */
     private suspend fun checkCategory(fav: Favorite): Long? {
         val gameId = fav.gameId ?: return null
-        val lb = leaderboards.getLeaderboard(LeaderboardQuery(gameId, fav.targetId, fav.levelId, top = 1), forceRefresh = true).data
+        val lb = leaderboards.getLeaderboard(LeaderboardQuery(gameId, fav.categoryId, fav.levelId, top = 1), forceRefresh = true).data
         val wr = lb.entries.firstOrNull { it.place == 1 } ?: return null
-        val key = "wr:${fav.targetId}:${fav.levelId}"
+        val key = "wr:${fav.targetId}"
         val before = previous(key)
         store(key, wr.run.id)
         if (before == null || before == wr.run.id) return null
@@ -84,7 +85,7 @@ class FollowTrackerImpl @Inject constructor(
         return alerts.add(
             AlertType.NEW_RECORD, fav.title,
             "$holder · ${TimeFormat.formatMillis(wr.run.times.primaryMillis, true)}",
-            wr.run.id, gameId, fav.targetId, null,
+            wr.run.id, gameId, fav.categoryId, null,
         )
     }
 

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="runners_search_title">Find runners</string>
+    <string name="runners_search_hint">Username contains…</string>
+    <string name="runners_search_empty">Type at least 2 characters.</string>
+    <string name="runners_tab_pbs">Personal bests</string>
+    <string name="runners_tab_history">Run history</string>
+    <string name="runners_tab_stats">Statistics</string>
+    <string name="runners_follow">Follow runner</string>
+    <string name="runners_unfollow">Unfollow</string>
+    <string name="runners_signup">Joined %1$s</string>
+    <string name="runners_pbs">Personal bests</string>
+    <string name="runners_wrs">World records</string>
+    <string name="runners_podiums">Podiums</string>
+    <string name="runners_games">Games</string>
+    <string name="runners_full_game">Full-game PBs</string>
+    <string name="runners_levels">Level PBs</string>
+    <string name="runners_avg_place">Average place</string>
+    <string name="runners_stats_note">Calculated from the runner\'s current official personal bests.</string>
+    <string name="runners_no_pbs">This runner has no personal bests yet.</string>
+    <string name="runners_games_played">Games played</string>
+    <string name="runners_follow_hint">Followed runners are checked periodically for new PBs and ranking changes.</string>
+</resources>

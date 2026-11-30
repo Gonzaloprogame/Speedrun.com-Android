@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_title">Estadísticas</string>
+    <string name="stats_local_title">Tu práctica (timer local)</string>
+    <string name="stats_official_title">Oficiales de speedrun.com</string>
+    <string name="stats_official_hint">Vincula tu cuenta con una API Key para ver aquí tus totales oficiales.</string>
+    <string name="stats_by_game">Por juego y categoría</string>
+    <string name="stats_empty_title">Aún no hay datos</string>
+    <string name="stats_empty_msg">Usa el timer con un conjunto de splits para generar tus estadísticas.</string>
+    <string name="stats_attempts">Intentos</string>
+    <string name="stats_finished">Terminados</string>
+    <string name="stats_completion">Finalización</string>
+    <string name="stats_pb">PB</string>
+    <string name="stats_sob">Suma de mejores</string>
+    <string name="stats_avg">Media al terminar</string>
+    <string name="stats_playtime">Tiempo jugado</string>
+    <string name="stats_pb_evolution">Evolución del personal best</string>
+    <string name="stats_finished_times">Runs terminadas</string>
+    <string name="stats_segments">Segmentos</string>
+    <string name="stats_seg_best">Mejor</string>
+    <string name="stats_seg_avg">Media</string>
+    <string name="stats_seg_median">Mediana</string>
+    <string name="stats_seg_std">Desv. típ.</string>
+    <string name="stats_seg_consistency">Consistencia</string>
+    <string name="stats_seg_resets">Resets</string>
+    <string name="stats_seg_save">Ahorro posible</string>
+    <string name="stats_time_save">Ahorro de tiempo posible por segmento</string>
+    <string name="stats_compare">Comparar intentos</string>
+    <string name="stats_attempt_a">Intento A</string>
+    <string name="stats_attempt_b">Intento B</string>
+    <string name="stats_diff">A − B</string>
+    <string name="stats_history">Historial de intentos</string>
+    <string name="stats_attempt_label">#%1$d · %2$s</string>
+    <string name="stats_reset">Reset</string>
+    <string name="stats_chart_desc">Gráfico con %1$d puntos, de %2$s a %3$s</string>
+    <string name="stats_wrs">Récords mundiales</string>
+    <string name="stats_podiums">Podios</string>
+    <string name="stats_pbs">PBs</string>
+</resources>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fav_title">Favorites</string>
+    <string name="fav_all">All</string>
+    <string name="fav_games">Games</string>
+    <string name="fav_categories">Categories</string>
+    <string name="fav_users">Runners</string>
+    <string name="fav_runs">Runs</string>
+    <string name="fav_empty_title">Nothing saved yet</string>
+    <string name="fav_empty_msg">Use the heart icon on games, categories, runners and runs to save them here.</string>
+    <string name="fav_notify_on">Tracking enabled</string>
+    <string name="fav_notify_off">Tracking disabled</string>
+    <string name="fav_remove">Remove</string>
+    <string name="fav_tracking_hint">Items with the bell enabled are checked periodically when notifications are on (Settings).</string>
+</resources>

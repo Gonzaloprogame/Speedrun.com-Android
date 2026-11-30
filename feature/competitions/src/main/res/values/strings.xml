@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="comp_title">Challenges &amp; races</string>
+    <string name="comp_tab_challenges">Challenges</string>
+    <string name="comp_tab_races">Races</string>
+    <string name="comp_disclaimer">Private, local results. They are never presented as verified speedrun.com records.</string>
+    <string name="comp_new_challenge">New challenge</string>
+    <string name="comp_new_race">New race</string>
+    <string name="comp_challenge_title">Title</string>
+    <string name="comp_target">Target time</string>
+    <string name="comp_link_splits">Linked split set (auto-tracked by the timer)</string>
+    <string name="comp_no_link">None (enter results manually)</string>
+    <string name="comp_deadline_days">Deadline in days (optional)</string>
+    <string name="comp_game">Game</string>
+    <string name="comp_category">Category</string>
+    <string name="comp_create">Create</string>
+    <string name="comp_completed">Completed %1$s</string>
+    <string name="comp_expired">Expired</string>
+    <string name="comp_best">Best: %1$s</string>
+    <string name="comp_target_label">Target: %1$s</string>
+    <string name="comp_deadline">Deadline: %1$s</string>
+    <string name="comp_record_result">Record a result</string>
+    <string name="comp_result_time">Your time</string>
+    <string name="comp_empty_challenges">Set time goals for your categories. Challenges linked to a split set update automatically when you finish a run in the timer.</string>
+    <string name="comp_empty_races">Race 2–4 players on one device with the multiplayer timer. Saved races appear here.</string>
+    <string name="comp_race_mode_competitive">Competitive</string>
+    <string name="comp_race_mode_coop">Co-op</string>
+    <string name="comp_delete">Delete</string>
+    <string name="comp_race_results">Race results</string>
+    <string name="comp_forfeited">Forfeited</string>
+    <string name="comp_splits">Splits</string>
+    <string name="comp_vs_winner">vs winner</string>
+    <string name="comp_invalid_time">Invalid time</string>
+</resources>

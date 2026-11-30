@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ui_retry">Retry</string>
+    <string name="ui_loading">Loading…</string>
+    <string name="ui_refresh">Refresh</string>
+    <string name="ui_back">Back</string>
+    <string name="ui_more">More</string>
+    <string name="ui_cancel">Cancel</string>
+    <string name="ui_save">Save</string>
+    <string name="ui_delete">Delete</string>
+    <string name="ui_close">Close</string>
+    <string name="ui_ok">OK</string>
+    <string name="ui_search">Search</string>
+    <string name="ui_clear">Clear</string>
+    <string name="ui_open_in_browser">Open on speedrun.com</string>
+    <string name="ui_add_favorite">Add to favorites</string>
+    <string name="ui_remove_favorite">Remove from favorites</string>
+    <string name="ui_follow">Follow</string>
+    <string name="ui_following">Following</string>
+    <string name="ui_error_title">Something went wrong</string>
+    <string name="ui_error_network">No connection. Check your network and try again.</string>
+    <string name="ui_error_unauthorized">Your speedrun.com API key is missing, invalid or was revoked.</string>
+    <string name="ui_error_not_found">This item does not exist on speedrun.com.</string>
+    <string name="ui_error_rate_limited">Too many requests to speedrun.com. Wait a moment and retry.</string>
+    <string name="ui_error_server">speedrun.com is having problems (HTTP %1$d). Try again later.</string>
+    <string name="ui_error_parsing">The response from speedrun.com could not be read.</string>
+    <string name="ui_error_validation">Invalid data: %1$s</string>
+    <string name="ui_error_unknown">Unexpected error.</string>
+    <string name="ui_fresh_live">Updated %1$s</string>
+    <string name="ui_fresh_cached">Saved data · updated %1$s</string>
+    <string name="ui_fresh_stale">Offline: showing data from %1$s</string>
+    <string name="ui_official_data">Official speedrun.com data</string>
+    <string name="ui_local_data">Calculated locally</string>
+    <string name="ui_guest">guest</string>
+    <string name="ui_verified">Verified</string>
+    <string name="ui_pending">Pending</string>
+    <string name="ui_rejected">Rejected</string>
+    <string name="ui_no_results">No results</string>
+    <string name="ui_load_more">Load more</string>
+    <string name="ui_unknown">Unknown</string>
+    <string name="ui_timing_realtime">RTA</string>
+    <string name="ui_timing_realtime_noloads">Load-removed</string>
+    <string name="ui_timing_ingame">In-game</string>
+</resources>

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="splits_title">Splits</string>
+    <string name="splits_new">Nuevo conjunto de splits</string>
+    <string name="splits_import">Importar LiveSplit (.lss)</string>
+    <string name="splits_export">Exportar como .lss</string>
+    <string name="splits_edit">Editar</string>
+    <string name="splits_run">Usar en el timer</string>
+    <string name="splits_stats">Estadísticas</string>
+    <string name="splits_delete">Eliminar</string>
+    <string name="splits_delete_title">¿Eliminar \"%1$s\"?</string>
+    <string name="splits_delete_msg">Se eliminarán los segmentos, el PB y todo el historial de intentos.</string>
+    <string name="splits_empty_title">No hay conjuntos de splits</string>
+    <string name="splits_empty_msg">Crea los segmentos de tu ruta o importa un archivo de LiveSplit.</string>
+    <string name="splits_summary">%1$d segmentos · %2$d intentos</string>
+    <string name="splits_pb">PB %1$s</string>
+    <string name="splits_sob">SoB %1$s</string>
+    <string name="splits_imported">Importado \"%1$s\" con %2$d intentos</string>
+    <string name="splits_exported">Exportado</string>
+    <string name="splits_import_error">Error al importar: %1$s</string>
+    <string name="splits_file_too_big">El archivo es demasiado grande (máx. 5 MB).</string>
+    <string name="splits_formats_note">Formato soportado: LiveSplit .lss (tiempo real, PB, mejores segmentos, historial de segmentos e intentos). No se importan game time, iconos ni auto splitters.</string>
+    <string name="editor_title_new">Nuevo conjunto de splits</string>
+    <string name="editor_title_edit">Editar splits</string>
+    <string name="editor_name">Nombre</string>
+    <string name="editor_game">Juego</string>
+    <string name="editor_category">Categoría</string>
+    <string name="editor_offset">Offset inicial (p. ej. -1.5 para cuenta atrás)</string>
+    <string name="editor_segments">Segmentos</string>
+    <string name="editor_add_segment">Añadir segmento</string>
+    <string name="editor_segment_name">Segmento %1$d</string>
+    <string name="editor_pb_split">Split del PB (acumulado)</string>
+    <string name="editor_best_segment">Mejor segmento</string>
+    <string name="editor_move_up">Subir</string>
+    <string name="editor_move_down">Bajar</string>
+    <string name="editor_remove">Quitar segmento</string>
+    <string name="editor_invalid_time">Tiempo no válido (h:mm:ss.ms)</string>
+    <string name="editor_name_required">El nombre es obligatorio</string>
+    <string name="editor_segments_required">Añade al menos un segmento con nombre</string>
+    <string name="editor_pb_order">Los splits del PB deben aumentar de un segmento al siguiente</string>
+    <string name="editor_time_hint">Tiempos: 1:23.45 o 1:02:03.4 — déjalo vacío si no lo sabes</string>
+</resources>

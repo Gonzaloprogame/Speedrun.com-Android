@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_title">Speedrun Mobile</string>
+    <string name="home_search_hint">Busca juegos y corredores</string>
+    <string name="home_quick_leaderboards">Leaderboards</string>
+    <string name="home_quick_timer">Timer</string>
+    <string name="home_quick_splits">Splits</string>
+    <string name="home_quick_races">Carreras</string>
+    <string name="home_favorites">Favoritos</string>
+    <string name="home_recent_viewed">Vistos recientemente</string>
+    <string name="home_active_games">Activos ahora</string>
+    <string name="home_active_games_hint">Juegos con las runs verificadas más recientes. La API no ofrece un ranking de popularidad.</string>
+    <string name="home_featured_records">Récords destacados</string>
+    <string name="home_recent_activity">Runs verificadas recientemente</string>
+    <string name="home_new_games">Juegos añadidos recientemente</string>
+    <string name="home_see_all">Ver todo</string>
+    <string name="home_notifications">Notificaciones</string>
+    <string name="home_settings">Ajustes</string>
+    <string name="home_search_title">Buscar</string>
+    <string name="home_tab_games">Juegos</string>
+    <string name="home_tab_runners">Corredores</string>
+    <string name="home_search_empty_title">Busca en speedrun.com</string>
+    <string name="home_search_empty_msg">Escribe al menos 2 caracteres para buscar juegos y corredores.</string>
+    <string name="home_world_record">Récord mundial</string>
+</resources>

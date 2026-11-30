@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="stats_title">Statistics</string>
+    <string name="stats_local_title">Your practice (local timer)</string>
+    <string name="stats_official_title">Official speedrun.com</string>
+    <string name="stats_official_hint">Link your account with an API key to see your official totals here.</string>
+    <string name="stats_by_game">By game and category</string>
+    <string name="stats_empty_title">No data yet</string>
+    <string name="stats_empty_msg">Run the timer with a split set to build your statistics.</string>
+    <string name="stats_attempts">Attempts</string>
+    <string name="stats_finished">Finished</string>
+    <string name="stats_completion">Completion</string>
+    <string name="stats_pb">PB</string>
+    <string name="stats_sob">Sum of best</string>
+    <string name="stats_avg">Average finish</string>
+    <string name="stats_playtime">Time played</string>
+    <string name="stats_pb_evolution">Personal best evolution</string>
+    <string name="stats_finished_times">Finished runs</string>
+    <string name="stats_segments">Segments</string>
+    <string name="stats_seg_best">Best</string>
+    <string name="stats_seg_avg">Avg</string>
+    <string name="stats_seg_median">Median</string>
+    <string name="stats_seg_std">Std dev</string>
+    <string name="stats_seg_consistency">Consistency</string>
+    <string name="stats_seg_resets">Resets</string>
+    <string name="stats_seg_save">Possible save</string>
+    <string name="stats_time_save">Possible time save per segment</string>
+    <string name="stats_compare">Compare attempts</string>
+    <string name="stats_attempt_a">Attempt A</string>
+    <string name="stats_attempt_b">Attempt B</string>
+    <string name="stats_diff">A − B</string>
+    <string name="stats_history">Attempt history</string>
+    <string name="stats_attempt_label">#%1$d · %2$s</string>
+    <string name="stats_reset">Reset</string>
+    <string name="stats_chart_desc">Chart with %1$d points, from %2$s to %3$s</string>
+    <string name="stats_wrs">World records</string>
+    <string name="stats_podiums">Podiums</string>
+    <string name="stats_pbs">PBs</string>
+</resources>

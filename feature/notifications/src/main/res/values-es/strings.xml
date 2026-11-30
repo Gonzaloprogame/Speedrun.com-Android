@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_title">Notificaciones</string>
+    <string name="notif_tab_alerts">Avisos de seguimiento</string>
+    <string name="notif_tab_official">speedrun.com</string>
+    <string name="notif_check_now">Comprobar ahora</string>
+    <string name="notif_checking">Comprobando elementos seguidos…</string>
+    <string name="notif_mark_read">Marcar todo como leído</string>
+    <string name="notif_clear">Borrar</string>
+    <string name="notif_alerts_empty_title">Aún no hay avisos</string>
+    <string name="notif_alerts_empty_msg">Sigue juegos, categorías, corredores o runs (icono de campana) y activa las notificaciones en Ajustes. Aquí aparecerán nuevos récords, cambios de ranking y nuevas runs.</string>
+    <string name="notif_official_need_key">Las notificaciones oficiales de speedrun.com requieren tu API Key (Ajustes).</string>
+    <string name="notif_official_empty">No hay notificaciones en speedrun.com.</string>
+    <string name="notif_local_label">Aviso local · no es una notificación oficial</string>
+    <string name="notif_unread">Sin leer</string>
+    <string name="notif_channel_follow">Elementos seguidos</string>
+    <string name="notif_channel_follow_desc">Nuevos récords mundiales, cambios de ranking y nuevas runs de lo que sigues.</string>
+    <string name="alert_new_record">Nuevo récord mundial</string>
+    <string name="alert_ranking_change">Cambio de estado / ranking</string>
+    <string name="alert_new_run">Nuevo personal best</string>
+    <string name="alert_game_update">Nuevas runs verificadas</string>
+</resources>

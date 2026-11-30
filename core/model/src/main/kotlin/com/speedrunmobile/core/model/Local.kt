@@ -61,3 +61,13 @@ data class UserPreferences(
     val linkedUserId: String? = null,
     val linkedUserName: String? = null,
 )
+
+/**
+ * Category favourites are per (category, level): an individual-level category can be followed
+ * separately for each level, so the favourite ID is `categoryId|levelId`.
+ */
+fun categoryFavoriteId(categoryId: String, levelId: String?): String =
+    if (levelId == null) categoryId else "$categoryId|$levelId"
+
+/** The category ID of a CATEGORY favourite (see [categoryFavoriteId]). */
+val Favorite.categoryId: String get() = targetId.substringBefore('|')
