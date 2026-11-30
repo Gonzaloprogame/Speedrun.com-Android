@@ -1,1 +1,94 @@
-# Speedrun.com-Android
+# Speedrun Mobile
+
+Aplicación Android nativa para la comunidad de speedrunning: consulta los datos públicos de
+[speedrun.com](https://www.speedrun.com) a través de su API oficial y ofrece un toolkit propio
+para practicar (cronómetro con splits, estadísticas, retos y carreras locales).
+
+> Proyecto independiente. No está afiliado ni respaldado por speedrun.com. Los datos de la API se
+> publican bajo **CC BY-NC 4.0**; imágenes y vídeos pertenecen a sus propietarios.
+
+| Timer con splits | Leaderboard | Comparación |
+|---|---|---|
+| ![Timer](docs/screenshots/timer.png) | ![Leaderboard](docs/screenshots/leaderboard.png) | ![Compare](docs/screenshots/leaderboard_compare.png) |
+
+*Capturas generadas por los tests de UI (Compose + Robolectric) con datos de prueba.*
+
+## Funcionalidades
+
+**Datos oficiales (API v1 de speedrun.com)**
+- **Inicio**: buscador global (juegos + corredores), juegos activos ahora, juegos añadidos
+  recientemente, récords destacados, runs verificadas recientemente, favoritos e historial.
+- **Juegos**: catálogo paginado con búsqueda, filtros (plataforma, año, orden, series), ficha con
+  metadatos, ruleset y métodos de timing, categorías (completo/niveles/misceláneas), niveles,
+  variables, reglas, récords y enlaces a recursos.
+- **Leaderboards**: clasificaciones completas, subcategorías, filtros por variables, plataforma,
+  región, emulador, solo vídeo, método de timing y fecha; ordenación; comparación de dos corredores.
+- **Runs**: corredores, tiempos por método, fecha, plataforma, región, emulador, verificación,
+  verificador, vídeos, splits, comentario, variables y enlace a la run original.
+- **Corredores**: búsqueda, perfil, PBs por juego, historial paginado, estadísticas y seguimiento.
+- **Perfil**: vinculación real mediante **API Key** (validada con `GET /profile`), PBs propios,
+  favoritos, seguidos, historial local y accesos al toolkit.
+- **Notificaciones**: seguimiento en segundo plano (WorkManager) de récords mundiales, nuevos PBs,
+  cambios de posición, nuevas runs y cambios de verificación; notificaciones oficiales con API Key.
+
+**Speedrun Toolkit (local)**
+- **Timer** de alta precisión basado en `SystemClock.elapsedRealtimeNanos()`: inicio, split,
+  pausa/reanudación, undo, skip, reset, comparación contra PB o Best Segments, deltas, golds, suma
+  de mejores, mejor tiempo posible, ritmo; autoguardado y recuperación tras muerte del proceso.
+- **Splits**: múltiples conjuntos, editor de segmentos (crear, renombrar, reordenar, borrar,
+  tiempos), importación/exportación **LiveSplit `.lss`**.
+- **Multijugador**: 2–4 jugadores en un dispositivo, competitivo o cooperativo, resultados.
+- **Estadísticas**: evolución del PB, consistencia y desviación por segmento, ahorro posible,
+  comparación de intentos, historial, por juego/categoría; separadas de las estadísticas oficiales.
+- **Competiciones**: retos con tiempo objetivo y plazo (automáticos si se vinculan a splits) e
+  historial de carreras. Siempre marcados como resultados locales.
+
+Español e inglés · tema oscuro (por defecto) y claro · móvil y tablet (barra inferior / rail).
+
+## Requisitos y compilación
+
+- JDK 17+ (probado con JDK 21), Android SDK con `platforms;android-36`.
+- `local.properties` con `sdk.dir=...` (o variable `ANDROID_HOME`).
+
+```bash
+./gradlew :app:assembleDebug          # APK de depuración  -> app/build/outputs/apk/debug/
+./gradlew :app:bundleRelease          # AAB de publicación -> app/build/outputs/bundle/release/
+./gradlew test                        # tests unitarios, Room, Compose UI (Robolectric)
+./gradlew :core:data:testDebugUnitTest -PliveApi=true   # integración con la API real
+./gradlew lintDebug
+./gradlew :app:connectedDebugAndroidTest                # requiere dispositivo/emulador
+```
+
+### Firma de release
+
+El AAB/APK de release se genera **sin firmar** salvo que exista `keystore.properties` (no
+versionado) en la raíz:
+
+```properties
+storeFile=release.keystore
+storePassword=...
+keyAlias=...
+keyPassword=...
+```
+
+## API Key de speedrun.com
+
+speedrun.com **no ofrece OAuth**. Para vincular tu cuenta: *Ajustes → Cuenta → Obtener mi API Key*
+(abre `https://www.speedrun.com/api/auth`), copia la clave y pégala en la app. Se valida con
+`GET /profile`, se cifra con AES-GCM usando una clave del Android Keystore, se excluye de las
+copias de seguridad y solo se envía (cabecera `X-API-Key`) en las peticiones que la requieren.
+Se puede eliminar desde Ajustes; para invalidarla en el servidor hay que regenerarla en
+speedrun.com. La app nunca pide contraseñas.
+
+## Documentación
+
+- [ARCHITECTURE.md](ARCHITECTURE.md) — módulos, capas, flujo de datos, decisiones.
+- [API_DOCUMENTATION.md](API_DOCUMENTATION.md) — endpoints usados, caché, límites, errores.
+- [ROADMAP.md](ROADMAP.md) — fases, estado verificado y limitaciones conocidas.
+
+## Licencias y uso de datos
+
+Datos de speedrun.com bajo [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/):
+uso no comercial y con atribución (visible en *Ajustes → Acerca de*). No se hace scraping, no se
+redistribuyen imágenes (se cargan desde sus URLs originales) y los datos de leaderboards no se
+usan para entrenar modelos de IA.

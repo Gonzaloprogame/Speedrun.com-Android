@@ -139,7 +139,7 @@ fun TimerScreen(navigator: AppNavigator, viewModel: TimerViewModel = hiltViewMod
                         Text(set?.name ?: stringResource(R.string.timer_free), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         set?.let {
                             Text(
-                                listOf(it.gameName, it.categoryName).filter { s -> s.isNotBlank() }.joinToString(" · ") + "  ·  " + stringResource(R.string.timer_attempts, it.attemptCount),
+                                listOf(it.gameName, it.categoryName).filter { s -> s.isNotBlank() }.joinToString(" · "),
                                 style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1,
                             )
                         }
@@ -215,7 +215,7 @@ fun TimerScreen(navigator: AppNavigator, viewModel: TimerViewModel = hiltViewMod
                     Text(stringResource(R.string.timer_segment) + "  " + TimeFormat.formatTimer(summary.currentSegmentNanos, 1), style = TimerTextStyles.Row, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            if (hasSplits) InfoPanel(summary.previousSegmentDeltaNanos, summary.pbNanos, summary.sumOfBestNanos, summary.bestPossibleNanos, summary.currentPaceNanos, decimals)
+            if (hasSplits) InfoPanel(summary.previousSegmentDeltaNanos, summary.pbNanos, summary.sumOfBestNanos, summary.bestPossibleNanos, summary.currentPaceNanos, decimals, set?.attemptCount ?: 0)
             Controls(
                 phase = state.phase,
                 canUndo = state.splits.isNotEmpty(),
@@ -274,7 +274,7 @@ private fun SegmentLine(row: SegmentRow, decimals: Int) {
 }
 
 @Composable
-private fun InfoPanel(prevDelta: Long?, pb: Long?, sob: Long?, bpt: Long?, pace: Long?, decimals: Int) {
+private fun InfoPanel(prevDelta: Long?, pb: Long?, sob: Long?, bpt: Long?, pace: Long?, decimals: Int, attempts: Int) {
     val c = SpeedrunTheme.colors
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
         @Composable
@@ -289,6 +289,7 @@ private fun InfoPanel(prevDelta: Long?, pb: Long?, sob: Long?, bpt: Long?, pace:
         line(stringResource(R.string.timer_sob), sob?.let { TimeFormat.formatTimer(it, decimals) }, c.gold)
         line(stringResource(R.string.timer_bpt), bpt?.let { TimeFormat.formatTimer(it, decimals) })
         line(stringResource(R.string.timer_pace), pace?.let { TimeFormat.formatTimer(it, decimals) })
+        Text(stringResource(R.string.timer_attempts, attempts), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

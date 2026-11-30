@@ -86,6 +86,8 @@ fun SettingsScreen(navigator: AppNavigator, viewModel: SettingsViewModel = hiltV
     var keyInput by rememberSaveable { mutableStateOf("") }
     var showKey by rememberSaveable { mutableStateOf(false) }
     var confirmRevoke by remember { mutableStateOf(false) }
+    // Never keep the plain key in UI state once it has been stored.
+    androidx.compose.runtime.LaunchedEffect(hasKey) { if (hasKey) keyInput = "" }
     val deniedMsg = stringResource(R.string.set_permission_denied)
     val doneMsg = stringResource(R.string.set_cleared)
 

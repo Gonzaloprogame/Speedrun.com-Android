@@ -2,6 +2,7 @@ package com.speedrunmobile.app.ui
 
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -114,7 +115,8 @@ fun SpeedrunAppUi(navController: NavHostController = rememberNavController()) {
             }
         },
     ) { padding ->
-        Row(Modifier.fillMaxSize().padding(padding)) {
+        // consumeWindowInsets: inner screens must not add the navigation-bar inset a second time.
+        Row(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
             if (wide) {
                 NavigationRail(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
                     topLevels.forEach { item ->

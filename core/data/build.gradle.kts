@@ -13,22 +13,14 @@ dependencies {
     implementation(libs.kotlinx.serialization.json)
     testImplementation(projects.core.testing)
     testImplementation(libs.okhttp.mockwebserver)
+    testImplementation(libs.retrofit.kotlinx.serialization)
     testImplementation(libs.robolectric)
     testImplementation(libs.androidx.test.core)
 }
 
-// Robolectric downloads its Android runtime jar at test time through its own HTTP client. We let
-// Gradle resolve it instead (repository/proxy aware) and run Robolectric in offline mode.
-val robolectricRuntime: Configuration by configurations.creating
-dependencies {
-    robolectricRuntime("org.robolectric:android-all-instrumented:14-robolectric-10818077-i7")
-}
-val prepareRobolectricJars = tasks.register<Copy>("prepareRobolectricJars") {
-    from(robolectricRuntime)
-    into(layout.buildDirectory.dir("robolectric-jars"))
-}
+
+// Live API integration tests hit https://www.speedrun.com/api/v1 and are opt-in:
+//   ./gradlew :core:data:testDebugUnitTest -PliveApi=true
 tasks.withType<Test>().configureEach {
-    dependsOn(prepareRobolectricJars)
-    systemProperty("robolectric.offline", "true")
-    systemProperty("robolectric.dependency.dir", layout.buildDirectory.dir("robolectric-jars").get().asFile.absolutePath)
+    systemProperty("liveApi", (project.findProperty("liveApi") ?: "false").toString())
 }
