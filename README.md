@@ -1,158 +1,223 @@
-# Speedrun Mobile
+<div align="center">
 
-Aplicación Android nativa para la comunidad de speedrunning: consulta los datos públicos de
-[speedrun.com](https://www.speedrun.com) a través de su API oficial y ofrece un toolkit propio
-para practicar (cronómetro con splits, estadísticas, retos y carreras locales).
+<img src="docs/play-store/graphics/feature-graphic-es.png" alt="Speedrun Mobile" width="100%">
 
-> Proyecto independiente. No está afiliado ni respaldado por speedrun.com. Los datos de la API se
-> publican bajo **CC BY-NC 4.0**; imágenes y vídeos pertenecen a sus propietarios.
+**Los leaderboards de speedrun.com y un timer con splits, en tu bolsillo.**
 
-## Descargar
+[![Última versión](https://img.shields.io/github/v/release/Gonzaloprogame/Speedrun.com-Android?include_prereleases&style=for-the-badge&label=versi%C3%B3n&color=7C5CFF)](https://github.com/Gonzaloprogame/Speedrun.com-Android/releases/latest)
+[![Descargas](https://img.shields.io/github/downloads/Gonzaloprogame/Speedrun.com-Android/total?style=for-the-badge&label=descargas&color=2FE6C0)](https://github.com/Gonzaloprogame/Speedrun.com-Android/releases)
+[![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=for-the-badge&logo=android&logoColor=white)](#-instalación)
 
-La app se distribuye como **APK firmado en [GitHub Releases](../../releases)** (Android 8.0 o
-superior): descarga `SpeedrunMobile-<versión>.apk`, ábrelo y permite *Instalar apps desconocidas*
-cuando Android lo pida. Las actualizaciones se instalan encima conservando tus datos. Cómo publicar
-una versión: [docs/RELEASING.md](docs/RELEASING.md).
+[![Descargar APK](https://img.shields.io/badge/Descargar%20APK-%E2%86%93-FF5FA2?style=for-the-badge)](https://github.com/Gonzaloprogame/Speedrun.com-Android/releases/latest)
 
-| Inicio | Inicio (claro) | Juegos | Ficha de juego |
-|---|---|---|---|
-| ![Home](docs/screenshots/home_dark.png) | ![Home claro](docs/screenshots/home_light.png) | ![Juegos](docs/screenshots/games_catalog.png) | ![Juego](docs/screenshots/game_detail.png) |
+[Español](#-qué-es) · [English](#-english)
 
-| Leaderboard con podio | Run | Timer con splits | Perfil |
-|---|---|---|---|
-| ![Leaderboard](docs/screenshots/leaderboard_podium.png) | ![Run](docs/screenshots/run_detail.png) | ![Timer](docs/screenshots/timer.png) | ![Perfil](docs/screenshots/profile.png) |
+</div>
 
-| Introducción: idioma | Introducción: inicio de sesión |
-|---|---|
-| ![Bienvenida](docs/screenshots/onboarding_welcome.png) | ![Login](docs/screenshots/onboarding_login.png) |
+---
 
-| Moderación: cola y asignación | Moderación: revisión | Moderación: revisadas por |
-|---|---|---|
-| ![Cola](docs/screenshots/moderation_queue.png) | ![Revisión](docs/screenshots/moderation_review.png) | ![Revisadas](docs/screenshots/moderation_reviewed.png) |
+## ✨ Qué es
 
-*Capturas generadas por los tests de UI (Compose + Robolectric) con datos de prueba ficticios; sin imágenes de red se muestran los placeholders con iniciales.*
+Speedrun Mobile es una app Android para la comunidad speedrunner. Por un lado, consulta los
+**datos oficiales de speedrun.com** a través de su API pública. Por otro, incluye un **kit de
+práctica propio**: cronómetro con splits, estadísticas, carreras locales y retos. Gratis, sin
+anuncios y sin seguimiento.
 
-## Funcionalidades
+<div align="center">
+<table>
+  <tr>
+    <td><img src="docs/play-store/graphics/phone-es-1-onboarding.png" alt="Bienvenida" width="190"></td>
+    <td><img src="docs/play-store/graphics/phone-es-2-home.png" alt="Inicio" width="190"></td>
+    <td><img src="docs/play-store/graphics/phone-es-3-leaderboard.png" alt="Leaderboard con podio" width="190"></td>
+    <td><img src="docs/play-store/graphics/phone-es-4-game_detail.png" alt="Ficha de juego" width="190"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Bienvenida e idioma</sub></td>
+    <td align="center"><sub>Inicio</sub></td>
+    <td align="center"><sub>Leaderboard con podio</sub></td>
+    <td align="center"><sub>Ficha de juego</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/play-store/graphics/phone-es-5-timer_finished.png" alt="Timer con splits" width="190"></td>
+    <td><img src="docs/play-store/graphics/phone-es-6-split_stats.png" alt="Estadísticas" width="190"></td>
+    <td><img src="docs/play-store/graphics/phone-es-7-multitimer_race.png" alt="Carrera local" width="190"></td>
+    <td><img src="docs/play-store/graphics/phone-es-8-moderation_queue.png" alt="Moderación" width="190"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Timer con splits</sub></td>
+    <td align="center"><sub>Estadísticas de práctica</sub></td>
+    <td align="center"><sub>Carrera de 4 jugadores</sub></td>
+    <td align="center"><sub>Moderación</sub></td>
+  </tr>
+</table>
+<sub>Capturas con datos de demostración ficticios.</sub>
+</div>
 
-**Introducción en el primer arranque**: elección de idioma (sistema / español / inglés, aplicado al
-instante), cómo funciona la app (datos oficiales vs. toolkit local) y cómo iniciar sesión con la
-API Key de speedrun.com, con opción de vincularla ahí mismo o más tarde. Se puede volver a ver
-desde *Ajustes → Acerca de*.
+## 🚀 Funciones
 
-**Datos oficiales (API v1 de speedrun.com)**
-- **Inicio**: buscador global (juegos + corredores), juegos activos ahora, juegos añadidos
-  recientemente, récords destacados, runs verificadas recientemente, favoritos e historial.
-- **Juegos**: catálogo paginado con búsqueda, filtros (plataforma, año, orden, series), ficha con
-  metadatos, ruleset y métodos de timing, categorías (completo/niveles/misceláneas), niveles,
-  variables, reglas, récords y enlaces a recursos.
-- **Leaderboards**: clasificaciones completas, subcategorías, filtros por variables, plataforma,
-  región, emulador, solo vídeo, método de timing y fecha; ordenación; comparación de dos corredores.
-- **Runs**: corredores, tiempos por método, fecha, plataforma, región, emulador, verificación,
-  verificador, vídeos, splits, comentario, variables y enlace a la run original.
-- **Corredores**: búsqueda, perfil, PBs por juego, historial paginado, estadísticas y seguimiento.
-- **Perfil**: vinculación real mediante **API Key** (validada con `GET /profile`), PBs propios,
-  favoritos, seguidos, historial local y accesos al toolkit.
-- **Notificaciones**: seguimiento en segundo plano (WorkManager) de récords mundiales, nuevos PBs,
-  cambios de posición, nuevas runs y cambios de verificación; notificaciones oficiales con API Key.
+<table>
+<tr>
+<td width="50%" valign="top">
 
-**Moderación (para moderadores de juegos)**
-- Cola de runs pendientes de los juegos que moderas (`GET /games?moderator=`), con filtro por
-  categoría, días de espera y aviso de runs sin vídeo.
-- Revisión completa (vídeos, tiempos, variables, comentario, reglas de la categoría y lista de
-  comprobación) y acciones **Verificar** (con confirmación) o **Rechazar** (motivo obligatorio y
-  motivos rápidos) mediante `PUT /runs/{id}/status` con tu API Key.
-- Accesos desde *Perfil → Moderación* y desde la ficha de los juegos que moderas.
-- **Asignación por moderador**: cada run pendiente muestra a qué moderador está asignada, con
-  recuento por moderador y filtro "Mis asignadas". speedrun.com no asigna runs, así que es un
-  **reparto sugerido** que la app calcula de forma determinista (*rendezvous hashing* sobre el id de
-  la run y los moderadores del juego): todos los moderadores que usan la app ven el mismo reparto,
-  sin servidor propio, y no cambia al verificarse otras runs.
-- **Revisadas**: runs verificadas/rechazadas recientemente con quién las revisó (`examiner`, dato
-  oficial), motivo de rechazo y resumen de revisiones por moderador.
-- La API v1 asigna moderadores por juego: no expone el rol de verificador ni permisos por
-  categoría; speedrun.com es quien autoriza cada cambio (403 si no tienes permiso).
+### 🏆 Datos de speedrun.com
+- Buscador de **juegos y corredores**.
+- **Leaderboards** completos: subcategorías, filtros por plataforma, región, emulador, vídeo y fecha, **podio** del top 3 y comparación de dos corredores.
+- **Fichas de juego** con categorías, niveles, variables, reglas y récords.
+- **Runs** con tiempos, vídeo, splits, comentario y verificación.
+- **Perfiles** con personal bests, historial y estadísticas.
+- **Modo sin conexión** con los últimos datos e indicador de lo recientes que son.
 
-**Speedrun Toolkit (local)**
-- **Timer** de alta precisión basado en `SystemClock.elapsedRealtimeNanos()`: inicio, split,
-  pausa/reanudación, undo, skip, reset, comparación contra PB o Best Segments, deltas, golds, suma
-  de mejores, mejor tiempo posible, ritmo; autoguardado y recuperación tras muerte del proceso.
-- **Splits**: múltiples conjuntos, editor de segmentos (crear, renombrar, reordenar, borrar,
-  tiempos), importación/exportación **LiveSplit `.lss`**.
-- **Multijugador**: 2–4 jugadores en un dispositivo, competitivo o cooperativo, resultados.
-- **Estadísticas**: evolución del PB, consistencia y desviación por segmento, ahorro posible,
-  comparación de intentos, historial, por juego/categoría; separadas de las estadísticas oficiales.
-- **Competiciones**: retos con tiempo objetivo y plazo (automáticos si se vinculan a splits) e
-  historial de carreras. Siempre marcados como resultados locales.
+</td>
+<td width="50%" valign="top">
 
-Español e inglés · tema oscuro (por defecto) y claro · móvil y tablet (barra flotante / rail,
-contenido centrado con ancho máximo legible) · adaptada a pantallas pequeñas y fuente del sistema
-hasta 200 % (textos que se ajustan en lugar de cortarse, timer compacto).
+### ⏱️ Timer y splits
+- Cronómetro de **alta precisión**: no se desvía al bloquear la pantalla y recupera el tiempo si se cierra la app.
+- Comparación con tu **PB** o tus **mejores segmentos**, deltas en directo, *golds*, suma de mejores y mejor tiempo posible.
+- Editor de splits e importación/exportación **LiveSplit (`.lss`)**.
 
-**Diseño propio**: tipografías Space Grotesk (títulos) y JetBrains Mono (tiempos), degradados
-violeta→turquesa, cabeceras con la portada difuminada, podio para el top 3, tarjetas con borde
-"glass" y animación al pulsar, skeletons con brillo, placeholders con iniciales y un timer cuyo
-resplandor cambia según vayas por delante, por detrás o en récord.
+</td>
+</tr>
+<tr>
+<td valign="top">
 
-## Requisitos y compilación
+### 📈 Práctica y competición
+- **Estadísticas**: evolución del PB, consistencia por segmento y tiempo que puedes ahorrar.
+- **Carreras locales** de 2 a 4 jugadores en un mismo móvil, competitivas o cooperativas.
+- **Retos** con tiempo objetivo y fecha límite.
+- Los resultados locales son privados y **nunca** se presentan como récords oficiales.
 
-- JDK 17+ (probado con JDK 21), Android SDK con `platforms;android-36`.
-- `local.properties` con `sdk.dir=...` (o variable `ANDROID_HOME`).
+</td>
+<td valign="top">
+
+### 🔔 Cuenta, avisos y moderación
+- Vincula tu cuenta con tu **API Key** (nunca se pide la contraseña): tus PBs y notificaciones oficiales.
+- **Sigue** juegos, categorías y corredores y recibe avisos de récords, PBs y cambios de posición.
+- **Para moderadores**: cola de runs pendientes, revisión completa, **verificar o rechazar** desde el móvil y un reparto sugerido entre el equipo.
+
+</td>
+</tr>
+</table>
+
+🎨 Diseño propio · 🌙 Tema oscuro y claro · 🌍 Español e inglés · 📱 Móvil y tablet · 🔠 Adaptada a fuente grande del sistema
+
+## 📲 Instalación
+
+1. Descarga **`SpeedrunMobile-<versión>.apk`** desde la [última versión](https://github.com/Gonzaloprogame/Speedrun.com-Android/releases/latest)
+   (Android 8.0 o superior).
+2. Ábrelo y permite *Instalar apps desconocidas* cuando Android lo pida. Si Play Protect avisa de una
+   app desconocida, elige *Instalar de todas formas*: es normal en apps que no vienen de Google Play.
+3. Para actualizar, instala el APK nuevo encima: **tus datos se conservan**.
+
+> [!TIP]
+> Con [Obtainium](https://github.com/ImranR98/Obtainium) puedes recibir avisos de nuevas versiones:
+> añade la URL de este repositorio.
+
+<details>
+<summary>Verificar la firma del APK</summary>
+
+Todas las versiones están firmadas con el mismo certificado (SHA-256):
+
+```
+55:CD:4D:75:E4:7F:43:37:34:69:F0:D1:92:7A:1E:80:9B:F4:DD:3E:4D:71:25:F8:96:BE:1E:65:1B:8B:5C:2B
+```
+
+Compruébalo con `apksigner verify --print-certs SpeedrunMobile-<versión>.apk`. Cada release
+incluye además el `.sha256` del APK.
+</details>
+
+## 🔐 Privacidad
+
+- **Sin servidor propio:** el desarrollador no recibe ni guarda ningún dato tuyo.
+- **Sin anuncios ni seguimiento:** no hay analítica de terceros.
+- **API Key opcional y protegida:**
+  - Se valida con `GET /profile` y se cifra con AES-GCM usando una clave del Android Keystore.
+  - Se excluye de las copias de seguridad.
+  - Solo se envía (cabecera `X-API-Key`) a speedrun.com, en las peticiones que la requieren.
+  - Puedes borrarla desde Ajustes. Para invalidarla también en el servidor, regénérala en speedrun.com.
+- **Tus datos se quedan en el móvil:** splits, intentos, favoritos e historial.
+
+Política completa: en la app (*Ajustes → Acerca de*) y en
+[docs/privacy-policy.html](docs/privacy-policy.html).
+
+## 🛠️ Para desarrolladores
+
+<details>
+<summary><b>Tecnología</b></summary>
+
+Kotlin · Jetpack Compose + Material 3 · Clean Architecture + MVVM · Hilt · Retrofit + OkHttp ·
+kotlinx.serialization · Room · DataStore · WorkManager · Coil · Navigation Compose (rutas
+type-safe) · Robolectric + MockK + Turbine. Proyecto modular (`core/*` y `feature/*`) con
+convention plugins y version catalog.
+
+- Caché *offline-first* con TTL, deduplicación de peticiones, limitador a 90 peticiones/min y
+  reintentos con *backoff* respetando `Retry-After`.
+- Timer basado en `SystemClock.elapsedRealtimeNanos()` con estado inmutable y autoguardado.
+- Tipografías Space Grotesk y JetBrains Mono (SIL OFL 1.1, ver `licenses/`).
+
+Más detalles en [ARCHITECTURE.md](ARCHITECTURE.md) y [API_DOCUMENTATION.md](API_DOCUMENTATION.md).
+</details>
+
+<details>
+<summary><b>Compilar y probar</b></summary>
+
+Requisitos: JDK 17+ (probado con JDK 21) y Android SDK con `platforms;android-36`
+(`local.properties` con `sdk.dir=...` o variable `ANDROID_HOME`).
 
 ```bash
-./gradlew :app:assembleDebug          # APK de depuración  -> app/build/outputs/apk/debug/
-./gradlew :app:bundleRelease          # AAB de publicación -> app/build/outputs/bundle/release/
-./gradlew test                        # tests unitarios, Room, Compose UI (Robolectric)
-./gradlew :core:data:testDebugUnitTest -PliveApi=true   # integración con la API real
+./gradlew :app:assembleDebug          # APK de depuración
+./gradlew :app:assembleRelease        # APK de release (firmado si existe keystore.properties)
+./gradlew test                        # tests unitarios, Room y UI Compose (Robolectric)
 ./gradlew lintDebug
+./gradlew :core:data:testDebugUnitTest -PliveApi=true                     # contra la API real
 ./gradlew :app:testDebugUnitTest -PuiAudit=true --tests '*ScreenAudit*'  # auditoría visual
-./gradlew :app:connectedDebugAndroidTest                # requiere dispositivo/emulador
+./gradlew :app:connectedDebugAndroidTest                                  # requiere dispositivo
 ```
 
-### Firma de release
+La auditoría visual renderiza las 31 pantallas en 5 configuraciones (móvil pequeño con fuente al
+130 %, fuente al 200 %, tema claro, tablet) y guarda 113 capturas en `app/build/outputs/audit/`.
+</details>
 
-El APK/AAB de release se firma si existe `keystore.properties` (no versionado) en la raíz; si no,
-se genera sin firmar. Las releases de GitHub se firman en CI con secretos del repositorio
-(ver [docs/RELEASING.md](docs/RELEASING.md)):
+<details>
+<summary><b>Publicar una versión</b></summary>
 
-```properties
-storeFile=release.keystore
-storePassword=...
-keyAlias=...
-keyPassword=...
-```
+Sube `versionCode`/`versionName`, actualiza `docs/release-notes.md` y crea un tag `vX.Y.Z`. El
+workflow **Release APK** pasa tests y lint, compila el APK firmado con R8 y lo adjunta a la release.
+La firma usa secretos del repositorio: todos los pasos en [docs/RELEASING.md](docs/RELEASING.md).
+</details>
 
-## API Key de speedrun.com
+<details>
+<summary><b>Documentación</b></summary>
 
-speedrun.com **no ofrece OAuth**. Para vincular tu cuenta: *Ajustes → Cuenta → Obtener mi API Key*
-(abre `https://www.speedrun.com/api/auth`), copia la clave y pégala en la app. Se valida con
-`GET /profile`, se cifra con AES-GCM usando una clave del Android Keystore, se excluye de las
-copias de seguridad y solo se envía (cabecera `X-API-Key`) en las peticiones que la requieren.
-Se puede eliminar desde Ajustes; para invalidarla en el servidor hay que regenerarla en
-speedrun.com. La app nunca pide contraseñas.
+- [ARCHITECTURE.md](ARCHITECTURE.md): módulos, capas, flujo de datos y decisiones.
+- [API_DOCUMENTATION.md](API_DOCUMENTATION.md): endpoints usados, caché, límites y errores.
+- [ROADMAP.md](ROADMAP.md): fases, estado verificado y limitaciones conocidas.
+- [docs/RELEASING.md](docs/RELEASING.md): firma y publicación de versiones.
+- [docs/play-store/](docs/play-store/): ficha, formularios y gráficos para una futura publicación en
+  Google Play.
+</details>
 
-## Documentación
+## 🇬🇧 English
 
-- [ARCHITECTURE.md](ARCHITECTURE.md) — módulos, capas, flujo de datos, decisiones.
-- [API_DOCUMENTATION.md](API_DOCUMENTATION.md) — endpoints usados, caché, límites, errores.
-- [ROADMAP.md](ROADMAP.md) — fases, estado verificado y limitaciones conocidas.
-- [docs/RELEASING.md](docs/RELEASING.md) — firma y publicación de versiones en GitHub Releases.
-- Política de privacidad: en la app (*Ajustes → Acerca de*) y en
-  [docs/privacy-policy.html](docs/privacy-policy.html).
-- [docs/play-store/](docs/play-store/) — ficha, formularios y gráficos por si se publica en Google
-  Play en el futuro (las capturas usan datos de demostración ficticios; se generan con
-  `./gradlew :app:testDebugUnitTest -PstoreAssets=true --tests '*Store*' --tests '*ScreenAudit*'`).
+**Speedrun Mobile** brings speedrun.com leaderboards, runs and runners to Android through the
+official API, together with a practice toolkit:
+- a drift-free split timer with LiveSplit (`.lss`) import/export;
+- attempt statistics;
+- local races for 2–4 players and challenges;
+- follow alerts and moderator tools to verify or reject runs.
 
-## Auditoría visual
+It's free, has no ads and no tracking, and comes in English and Spanish with dark and light
+themes. [Download the latest APK](https://github.com/Gonzaloprogame/Speedrun.com-Android/releases/latest) (Android 8.0+) and allow *Install unknown
+apps* when asked. The app includes its privacy policy under *Settings → About*.
 
-`ScreenAuditTest` (opt-in con `-PuiAudit=true`) renderiza las 31 pantallas con datos de prueba en
-5 configuraciones (oscuro/EN 411×891, ES 360×640 con fuente 130 %, tema claro, tablet horizontal
-1280×800 y fuente 200 %) y guarda 113 capturas en `app/build/outputs/audit/<config>/`.
+## ⚖️ Aviso y licencias
 
-## Licencias y uso de datos
+> [!NOTE]
+> Speedrun Mobile es un proyecto **independiente**: no está afiliado ni respaldado por speedrun.com.
 
-Datos de speedrun.com bajo [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/):
-uso no comercial y con atribución (visible en *Ajustes → Acerca de*). No se hace scraping, no se
-redistribuyen imágenes (se cargan desde sus URLs originales) y los datos de leaderboards no se
-usan para entrenar modelos de IA.
-
-Tipografías Space Grotesk y JetBrains Mono bajo SIL Open Font License 1.1 (ver `licenses/`).
+- Los datos de speedrun.com se usan mediante su API oficial bajo
+  [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/): uso **no comercial** y con
+  atribución.
+- No se hace *scraping* y no se redistribuyen imágenes (se cargan desde sus URLs originales).
+- Los datos de leaderboards no se usan para entrenar modelos de IA.
+- Los nombres de juegos, imágenes y vídeos pertenecen a sus propietarios.
+- Tipografías Space Grotesk y JetBrains Mono bajo SIL Open Font License 1.1 (`licenses/`).
