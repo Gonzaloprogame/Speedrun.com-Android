@@ -138,6 +138,8 @@ data class AuditConfig(
 
 private val STORE_PHONE = setOf("onboarding", "home", "leaderboard", "game_detail", "timer_finished", "split_stats", "multitimer_race", "moderation_queue")
 private val STORE_TABLET = setOf("home", "leaderboard", "game_detail", "timer_finished")
+/** Promo video: the timer at successive moments of a run, plus light-theme shots. */
+private val VIDEO_TIMER = (0..6).map { "timer_seq_$it" }.toSet()
 
 private val CORE = setOf("home", "games", "game_detail", "leaderboard", "run_detail", "timer_finished", "settings", "profile_linked", "onboarding", "moderation_review")
 
@@ -151,6 +153,8 @@ val AUDIT_CONFIGS = linkedMapOf(
     "store_phone_en" to AuditConfig("en-w360dp-h720dp-xxhdpi", dark = true, fontScale = 1f, onlyScreens = STORE_PHONE, store = true),
     "store_tablet_es" to AuditConfig("es-w960dp-h600dp-land-xhdpi", dark = true, fontScale = 1f, onlyScreens = STORE_TABLET, store = true),
     "store_tablet_en" to AuditConfig("en-w960dp-h600dp-land-xhdpi", dark = true, fontScale = 1f, onlyScreens = STORE_TABLET, store = true),
+    "video_timer_es" to AuditConfig("es-w360dp-h720dp-xxhdpi", dark = true, fontScale = 1f, onlyScreens = VIDEO_TIMER, store = true),
+    "video_light_es" to AuditConfig("es-w360dp-h720dp-xxhdpi", dark = false, fontScale = 1f, onlyScreens = setOf("home", "leaderboard", "timer_finished"), store = true),
 )
 
 private class Nav : AppNavigator {
@@ -182,7 +186,7 @@ class ScreenAuditTest(private val screen: String, private val configName: String
         @JvmStatic
         @ParameterizedRobolectricTestRunner.Parameters(name = "{1}-{0}")
         fun params(): List<Array<Any>> = AUDIT_CONFIGS.flatMap { (name, cfg) ->
-            SCREENS.filter { cfg.onlyScreens == null || it in cfg.onlyScreens }.map { arrayOf<Any>(it, name) }
+            (cfg.onlyScreens?.toList() ?: SCREENS).map { arrayOf<Any>(it, name) }
         }
     }
 
@@ -205,7 +209,7 @@ class ScreenAuditTest(private val screen: String, private val configName: String
         WorkManagerTestInitHelper.initializeTestWorkManager(context)
         val built = buildScreen(screen, context)
         val content = if (usesShell || screen.startsWith("onboarding")) built else detailShell(built)
-        val needsManualClock = screen == "multitimer_race"
+        val needsManualClock = screen == "multitimer_race" || screen.startsWith("timer_seq_")
         if (needsManualClock) compose.mainClock.autoAdvance = false
         ActivityScenario.launch(ComponentActivity::class.java).use { scenario ->
             scenario.onActivity { activity ->
@@ -347,6 +351,20 @@ class ScreenAuditTest(private val screen: String, private val configName: String
                 ShadowLooper.idleMainLooper()
                 if (name == "timer_finished") {
                     vm.primary(); listOf(57.0, 90.0, 74.0, 73.0, 120.0).forEach { clock.advanceSeconds(it); vm.primary() }
+                }
+                shell(3) { TimerScreen(nav, vm) }
+            }
+            "timer_seq_0", "timer_seq_1", "timer_seq_2", "timer_seq_3", "timer_seq_4", "timer_seq_5", "timer_seq_6" -> {
+                // k = 0 idle, 1..5 running after k-1 splits, 6 finished.
+                val k = name.removePrefix("timer_seq_").toInt()
+                val vm = TimerViewModel(handle("splitSetId" to 1L), splits(), FakeTimerSessionRepository(), FakeChallengeRepository(), clock, wall, prefs(), scope)
+                ShadowLooper.idleMainLooper()
+                val segments = listOf(57.0, 90.0, 74.0, 73.0, 120.0)
+                val partial = listOf(0.0, 21.4, 6.2, 13.5, 39.8, 86.1, 0.0)
+                if (k > 0) {
+                    vm.primary()
+                    segments.take((k - 1).coerceAtMost(5) + if (k == 6) 1 else 0).forEach { clock.advanceSeconds(it); vm.primary() }
+                    if (k < 6) clock.advanceSeconds(partial[k])
                 }
                 shell(3) { TimerScreen(nav, vm) }
             }
