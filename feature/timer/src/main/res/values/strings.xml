@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="timer_title">Timer</string>
+    <string name="timer_free">Free timer (no splits)</string>
+    <string name="timer_choose_splits">Choose splits</string>
+    <string name="timer_manage_splits">Manage splits</string>
+    <string name="timer_no_splits">No split sets yet. Create one to track segments, golds and your PB.</string>
+    <string name="timer_start">Start</string>
+    <string name="timer_split">Split</string>
+    <string name="timer_resume">Resume</string>
+    <string name="timer_finished">Finished</string>
+    <string name="timer_pause">Pause</string>
+    <string name="timer_undo">Undo split</string>
+    <string name="timer_skip">Skip split</string>
+    <string name="timer_reset">Save &amp; reset</string>
+    <string name="timer_reset_confirm_title">End this attempt?</string>
+    <string name="timer_reset_confirm_msg">The attempt is saved to your history; golds and PB are updated automatically.</string>
+    <string name="timer_vs_pb">vs PB</string>
+    <string name="timer_vs_best">vs Best segments</string>
+    <string name="timer_segment">Current segment</string>
+    <string name="timer_prev_segment">Previous segment</string>
+    <string name="timer_pb">Personal best</string>
+    <string name="timer_sob">Sum of best</string>
+    <string name="timer_bpt">Best possible time</string>
+    <string name="timer_pace">Current pace</string>
+    <string name="timer_attempts">Attempts: %1$d</string>
+    <string name="timer_saved_pb">New personal best! 🏆</string>
+    <plurals name="timer_saved_golds">
+        <item quantity="one">Attempt saved · %1$d new gold</item>
+        <item quantity="other">Attempt saved · %1$d new golds</item>
+    </plurals>
+    <string name="timer_saved">Attempt saved</string>
+    <plurals name="timer_saved_challenge">
+        <item quantity="one">%1$d challenge completed!</item>
+        <item quantity="other">%1$d challenges completed!</item>
+    </plurals>
+    <string name="timer_multiplayer">Multiplayer race</string>
+    <string name="timer_paused">Paused</string>
+    <string name="timer_local_note">Local timer · results are not submitted to speedrun.com</string>
+    <string name="timer_stats">Statistics</string>
+    <!-- Multiplayer -->
+    <string name="race_title">Race</string>
+    <string name="race_setup">Race setup</string>
+    <string name="race_players">Players</string>
+    <string name="race_player_name">Player %1$d</string>
+    <string name="race_mode">Mode</string>
+    <string name="race_competitive">Competitive</string>
+    <string name="race_cooperative">Co-op</string>
+    <string name="race_segments">Splits per player</string>
+    <string name="race_use_splits">Use segments from a split set</string>
+    <string name="race_name">Race name</string>
+    <string name="race_ready">Ready</string>
+    <string name="race_start">Start race</string>
+    <string name="race_forfeit">Forfeit</string>
+    <string name="race_done">Done</string>
+    <string name="race_results">Results</string>
+    <string name="race_save">Save results</string>
+    <string name="race_new">New race</string>
+    <string name="race_team_time">Team time</string>
+    <string name="race_saved">Race saved to Competitions</string>
+    <string name="race_forfeited">Forfeited</string>
+    <string name="race_dnf">DNF</string>
+    <string name="race_more_segments">More splits</string>
+    <string name="race_fewer_segments">Fewer splits</string>
+    <string name="race_pause_all">Pause all</string>
+    <string name="race_resume_all">Resume all</string>
+    <string name="race_reset_all">Reset</string>
+    <string name="race_local_note">Local race · private result, not an official ranking</string>
+</resources>

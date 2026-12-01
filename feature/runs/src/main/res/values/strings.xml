@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="run_title">Run</string>
+    <string name="run_players">Players</string>
+    <string name="run_time">Time</string>
+    <string name="run_primary">Primary time</string>
+    <string name="run_date">Run date</string>
+    <string name="run_submitted">Submitted</string>
+    <string name="run_platform">Platform</string>
+    <string name="run_game">Game</string>
+    <string name="run_region">Region</string>
+    <string name="run_emulator">Emulator</string>
+    <string name="run_yes">Yes</string>
+    <string name="run_no">No</string>
+    <string name="run_verification">Verification</string>
+    <string name="run_status">Status</string>
+    <string name="run_verifier">Verifier</string>
+    <string name="run_verify_date">Verified on</string>
+    <string name="run_reason">Rejection reason</string>
+    <string name="run_videos">Video &amp; proof</string>
+    <string name="run_no_video">No video was provided.</string>
+    <string name="run_splits">Splits</string>
+    <string name="run_comment">Runner comment</string>
+    <string name="run_variables">Variables</string>
+    <string name="run_open_original">Open the original run</string>
+    <string name="run_watch">Watch video</string>
+    <string name="run_follow_hint">Favorite this run to be notified when its verification status changes.</string>
+</resources>

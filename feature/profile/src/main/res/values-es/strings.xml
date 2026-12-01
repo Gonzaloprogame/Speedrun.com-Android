@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="profile_title">Perfil</string>
+    <string name="profile_not_linked_title">Vincula tu cuenta de speedrun.com</string>
+    <string name="profile_not_linked_msg">speedrun.com no ofrece OAuth. Para vincular tu cuenta, pega tu API Key personal en Ajustes. La clave se valida con la API oficial y se guarda cifrada en este dispositivo.</string>
+    <string name="profile_link">Añadir API Key</string>
+    <string name="profile_linked_as">Vinculado como</string>
+    <string name="profile_public_profile">Ver perfil público</string>
+    <string name="profile_my_pbs">Mis personal bests</string>
+    <string name="profile_my_runs">Mis runs</string>
+    <string name="profile_shortcuts">Mi espacio</string>
+    <string name="profile_favorites">Favoritos</string>
+    <string name="profile_followed">Siguiendo: %1$s · %2$s · %3$s</string>
+    <plurals name="profile_followed_games">
+        <item quantity="one">%1$d juego</item>
+        <item quantity="other">%1$d juegos</item>
+    </plurals>
+    <plurals name="profile_followed_categories">
+        <item quantity="one">%1$d categoría</item>
+        <item quantity="other">%1$d categorías</item>
+    </plurals>
+    <plurals name="profile_followed_runners">
+        <item quantity="one">%1$d corredor</item>
+        <item quantity="other">%1$d corredores</item>
+    </plurals>
+    <string name="profile_splits">Splits</string>
+    <string name="profile_statistics">Estadísticas</string>
+    <string name="profile_competitions">Retos y carreras</string>
+    <string name="profile_notifications">Notificaciones</string>
+    <string name="profile_settings">Ajustes y preferencias</string>
+    <string name="profile_find_runners">Buscar corredores</string>
+    <string name="profile_history">Historial local</string>
+    <string name="profile_clear_history">Borrar</string>
+    <string name="profile_history_empty">Aquí aparecerán los juegos, runs y corredores que abras.</string>
+    <string name="profile_key_invalid">Tu API Key ya no es válida. Actualízala en Ajustes.</string>
+    <string name="profile_moderation">Moderación</string>
+    <string name="profile_moderation_sub">Verifica las runs enviadas a los juegos que moderas</string>
+</resources>

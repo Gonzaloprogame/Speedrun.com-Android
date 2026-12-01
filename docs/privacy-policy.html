@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Speedrun Mobile · Política de privacidad / Privacy policy</title>
+<style>
+:root{color-scheme:light dark;--bg:#fff;--fg:#1b1b22;--muted:#5b5b6b;--accent:#6d4cff}
+@media (prefers-color-scheme:dark){:root{--bg:#0c0e14;--fg:#ececf3;--muted:#a3a3b5;--accent:#9d86ff}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:24px 16px 64px}
+nav{display:flex;gap:16px;margin-bottom:8px} a{color:var(--accent)}
+h1{font-size:1.6rem;line-height:1.25} h2{font-size:1.15rem;margin-top:2rem;border-left:4px solid var(--accent);padding-left:10px}
+p,li{color:var(--muted)} hr{margin:48px 0;border:none;border-top:1px solid #8884}
+</style></head><body><main>
+<nav><a href="#es">Español</a><a href="#en">English</a></nav>
+<section id="es" lang="es">
+<h1>Política de privacidad de Speedrun Mobile</h1>
+<p>Última actualización: 1 de diciembre de 2026</p>
+<p>Speedrun Mobile es una aplicación independiente para consultar los datos públicos de speedrun.com y practicar speedruns con herramientas locales. No está afiliada ni respaldada por speedrun.com.</p>
+<h2>Resumen</h2>
+<ul>
+<li>La app no tiene servidor propio: el desarrollador no recibe, almacena ni vende ningún dato tuyo.</li>
+<li>No hay publicidad, analítica, seguimiento ni informes de errores de terceros.</li>
+<li>Tus splits, intentos, favoritos e historial se guardan solo en tu dispositivo.</li>
+<li>La API Key de speedrun.com es opcional, se cifra en el dispositivo y solo se envía a speedrun.com.</li>
+</ul>
+<h2>Datos que se envían a speedrun.com</h2>
+<p>Para mostrar juegos, leaderboards, runs y corredores, la app hace peticiones a la API oficial de speedrun.com (<a href="https://www.speedrun.com/api/v1">https://www.speedrun.com/api/v1</a>). Esas peticiones incluyen lo que buscas o abres (por ejemplo, el nombre de un juego) y, como cualquier conexión a internet, tu dirección IP y el identificador de la app (&quot;SpeedrunMobile/1.0 (Android)&quot;). Las imágenes se cargan desde las direcciones que devuelve la API. El tratamiento que haga speedrun.com de esos datos se rige por su propia política de privacidad.</p>
+<h2>API Key de speedrun.com (opcional)</h2>
+<p>Puedes vincular tu cuenta pegando tu API Key personal de speedrun.com. La app nunca te pide tu contraseña.</p>
+<ul>
+<li>Se valida con speedrun.com antes de guardarla.</li>
+<li>Se guarda cifrada (AES-256-GCM) con una clave del Android Keystore que no puede salir del dispositivo.</li>
+<li>Se excluye de las copias de seguridad y de la transferencia a otro dispositivo.</li>
+<li>Solo se envía, en la cabecera X-API-Key y por HTTPS, a speedrun.com y únicamente en las peticiones que la necesitan: tu perfil, tus notificaciones oficiales y, si eres moderador, verificar o rechazar runs.</li>
+<li>Puedes borrarla en cualquier momento en Ajustes. Para invalidarla también en el servidor, regénérala en speedrun.com.</li>
+</ul>
+<h2>Datos guardados en tu dispositivo</h2>
+<p>La app guarda localmente: tus preferencias (idioma, tema, timer), favoritos y elementos seguidos, historial de juegos, runs, corredores y leaderboards visitados, una caché de respuestas de la API para usarla sin conexión, tus conjuntos de splits, intentos, retos y carreras locales, y el estado del timer en curso. Estos datos no se envían al desarrollador.</p>
+<p>Si tienes activada la copia de seguridad de Android, el sistema puede incluir estos datos locales (nunca la API Key) en la copia de tu cuenta de Google, según tu configuración.</p>
+<h2>Permisos</h2>
+<ul>
+<li>Internet y estado de la red: para consultar la API de speedrun.com y comprobar la conexión.</li>
+<li>Notificaciones (opcional): solo si activas el seguimiento, para avisarte de nuevos récords, PBs o cambios en lo que sigues. Las comprobaciones se hacen periódicamente en segundo plano con WorkManager, como máximo 30 peticiones por comprobación, y puedes desactivarlas en Ajustes.</li>
+<li>Vibración: respuesta háptica opcional del timer.</li>
+</ul>
+<h2>Enlaces externos</h2>
+<p>Los vídeos, las páginas de speedrun.com y otros enlaces se abren en tu navegador o en la app correspondiente. Lo que ocurra allí depende de esos servicios.</p>
+<h2>Uso de los datos de speedrun.com</h2>
+<p>Los datos de speedrun.com se publican bajo licencia CC BY-NC 4.0. La app los muestra con atribución, con fines no comerciales, no hace scraping y no usa los datos de leaderboards para entrenar modelos de inteligencia artificial.</p>
+<h2>Menores</h2>
+<p>La app no está dirigida a menores de 13 años y no recoge datos personales de forma consciente de ningún usuario.</p>
+<h2>Cómo borrar tus datos</h2>
+<p>Borra la API Key desde Ajustes, elimina favoritos, splits o historial desde la propia app, o borra todos los datos desinstalando la app o desde Ajustes de Android &gt; Aplicaciones &gt; Speedrun Mobile &gt; Almacenamiento &gt; Borrar datos.</p>
+<h2>Cambios</h2>
+<p>Si esta política cambia, se publicará la nueva versión con su fecha de actualización en la app y en la ficha de Google Play.</p>
+<h2>Contacto</h2>
+<p>Para cualquier consulta sobre privacidad, escribe al correo de contacto del desarrollador que aparece en la ficha de Speedrun Mobile en Google Play.</p>
+</section>
+<hr>
+<section id="en" lang="en">
+<h1>Speedrun Mobile Privacy Policy</h1>
+<p>Last updated: December 1, 2026</p>
+<p>Speedrun Mobile is an independent app to browse public speedrun.com data and practice speedruns with local tools. It is not affiliated with or endorsed by speedrun.com.</p>
+<h2>Summary</h2>
+<ul>
+<li>The app has no server of its own: the developer does not receive, store or sell any of your data.</li>
+<li>There is no advertising, analytics, tracking or third-party crash reporting.</li>
+<li>Your splits, attempts, favorites and history are stored only on your device.</li>
+<li>The speedrun.com API key is optional, encrypted on the device and only sent to speedrun.com.</li>
+</ul>
+<h2>Data sent to speedrun.com</h2>
+<p>To show games, leaderboards, runs and runners, the app makes requests to the official speedrun.com API (<a href="https://www.speedrun.com/api/v1">https://www.speedrun.com/api/v1</a>). Those requests include what you search for or open (for example, a game name) and, like any internet connection, your IP address and the app identifier (&quot;SpeedrunMobile/1.0 (Android)&quot;). Images are loaded from the addresses returned by the API. speedrun.com processes that data under its own privacy policy.</p>
+<h2>speedrun.com API key (optional)</h2>
+<p>You can link your account by pasting your personal speedrun.com API key. The app never asks for your password.</p>
+<ul>
+<li>It is validated with speedrun.com before being saved.</li>
+<li>It is stored encrypted (AES-256-GCM) with an Android Keystore key that cannot leave the device.</li>
+<li>It is excluded from backups and device-to-device transfers.</li>
+<li>It is only sent, in the X-API-Key header over HTTPS, to speedrun.com and only on the requests that need it: your profile, your official notifications and, if you are a moderator, verifying or rejecting runs.</li>
+<li>You can delete it at any time in Settings. To also invalidate it on the server, regenerate it on speedrun.com.</li>
+</ul>
+<h2>Data stored on your device</h2>
+<p>The app stores locally: your preferences (language, theme, timer), favorites and followed items, history of visited games, runs, runners and leaderboards, a cache of API responses for offline use, your split sets, attempts, local challenges and races, and the state of the running timer. This data is not sent to the developer.</p>
+<p>If Android backup is enabled, the system may include this local data (never the API key) in your Google account backup, depending on your settings.</p>
+<h2>Permissions</h2>
+<ul>
+<li>Internet and network state: to query the speedrun.com API and check connectivity.</li>
+<li>Notifications (optional): only if you enable following, to alert you about new records, PBs or changes in what you follow. Checks run periodically in the background with WorkManager, with at most 30 requests per check, and can be turned off in Settings.</li>
+<li>Vibration: optional haptic feedback for the timer.</li>
+</ul>
+<h2>External links</h2>
+<p>Videos, speedrun.com pages and other links open in your browser or the corresponding app. What happens there depends on those services.</p>
+<h2>Use of speedrun.com data</h2>
+<p>speedrun.com data is published under the CC BY-NC 4.0 license. The app shows it with attribution, for non-commercial purposes, does not scrape and does not use leaderboard data to train artificial intelligence models.</p>
+<h2>Children</h2>
+<p>The app is not directed at children under 13 and does not knowingly collect personal data from any user.</p>
+<h2>How to delete your data</h2>
+<p>Delete the API key in Settings, remove favorites, splits or history inside the app, or erase everything by uninstalling the app or from Android Settings &gt; Apps &gt; Speedrun Mobile &gt; Storage &gt; Clear data.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be published with its update date in the app and on the Google Play listing.</p>
+<h2>Contact</h2>
+<p>For any privacy question, write to the developer contact email shown on the Speedrun Mobile listing on Google Play.</p>
+</section>
+</main></body></html>

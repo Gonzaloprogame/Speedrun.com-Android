@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lb_title">Leaderboards</string>
+    <string name="lb_pick_hint">Buscar juego…</string>
+    <string name="lb_favorite_categories">Categorías seguidas</string>
+    <string name="lb_favorite_games">Juegos favoritos</string>
+    <string name="lb_recent">Clasificaciones recientes</string>
+    <string name="lb_empty_title">Elige una clasificación</string>
+    <string name="lb_empty_msg">Busca un juego arriba o añade categorías a favoritos para acceder rápidamente.</string>
+    <string name="lb_choose_category">Elige una categoría</string>
+    <string name="lb_filters">Filtros</string>
+    <string name="lb_sort">Ordenar</string>
+    <string name="lb_sort_place">Posición</string>
+    <string name="lb_sort_date">Más recientes</string>
+    <string name="lb_sort_player">Nombre del corredor</string>
+    <string name="lb_compare">Comparar corredores</string>
+    <string name="lb_compare_hint">Selecciona dos runs para compararlas</string>
+    <string name="lb_compare_title">Comparación</string>
+    <string name="lb_compare_diff">Diferencia</string>
+    <string name="lb_compare_places">Posiciones de diferencia</string>
+    <string name="lb_compare_percent">Más lenta en</string>
+    <string name="lb_platform">Plataforma</string>
+    <string name="lb_region">Región</string>
+    <string name="lb_any">Cualquiera</string>
+    <string name="lb_emulators">Emuladores</string>
+    <string name="lb_emu_any">Consolas y emuladores</string>
+    <string name="lb_emu_only">Solo emuladores</string>
+    <string name="lb_emu_none">Solo hardware real</string>
+    <string name="lb_video_only">Solo runs con vídeo</string>
+    <string name="lb_timing">Método de timing</string>
+    <string name="lb_date">A fecha de (AAAA-MM-DD)</string>
+    <string name="lb_apply">Aplicar</string>
+    <string name="lb_reset">Restablecer filtros</string>
+    <plurals name="lb_runs_count">
+        <item quantity="one">%1$d run</item>
+        <item quantity="other">%1$d runs</item>
+    </plurals>
+    <string name="lb_empty_board">No hay runs en esta clasificación con los filtros seleccionados.</string>
+    <string name="lb_date_invalid">Usa el formato AAAA-MM-DD</string>
+    <string name="lb_follow">Seguir (avisos de récord mundial)</string>
+    <string name="lb_emulated">Emulador</string>
+</resources>

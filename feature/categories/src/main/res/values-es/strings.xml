@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cat_view_leaderboard">Ver leaderboard completo</string>
+    <string name="cat_rules">Reglas</string>
+    <string name="cat_no_rules">Esta categoría no tiene reglas publicadas.</string>
+    <string name="cat_type_full_game">Categoría de juego completo</string>
+    <string name="cat_type_level">Categoría de niveles individuales</string>
+    <string name="cat_players">%1$d jugadores</string>
+    <string name="cat_players_up_to">Hasta %1$d jugadores</string>
+    <string name="cat_variables">Variables aplicables</string>
+    <string name="cat_records">Top 3</string>
+    <string name="cat_misc">Miscelánea</string>
+    <string name="cat_follow_hint">Síguela para recibir avisos de nuevos récords mundiales.</string>
+</resources>

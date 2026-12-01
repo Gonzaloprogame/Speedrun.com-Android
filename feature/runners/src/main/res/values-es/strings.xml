@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="runners_search_title">Buscar corredores</string>
+    <string name="runners_search_hint">El nombre contiene…</string>
+    <string name="runners_search_empty">Escribe al menos 2 caracteres.</string>
+    <string name="runners_tab_pbs">Personal bests</string>
+    <string name="runners_tab_history">Historial de runs</string>
+    <string name="runners_tab_stats">Estadísticas</string>
+    <string name="runners_follow">Seguir corredor</string>
+    <string name="runners_unfollow">Dejar de seguir</string>
+    <string name="runners_signup">Registrado en %1$s</string>
+    <string name="runners_pbs">Personal bests</string>
+    <string name="runners_wrs">Récords mundiales</string>
+    <string name="runners_podiums">Podios</string>
+    <string name="runners_games">Juegos</string>
+    <string name="runners_full_game">PBs de juego completo</string>
+    <string name="runners_levels">PBs de niveles</string>
+    <string name="runners_avg_place">Posición media</string>
+    <string name="runners_stats_note">Calculado a partir de los personal bests oficiales actuales del corredor.</string>
+    <string name="runners_no_pbs">Este corredor aún no tiene personal bests.</string>
+    <string name="runners_games_played">Juegos</string>
+    <string name="runners_follow_hint">Los corredores seguidos se comprueban periódicamente para avisar de nuevos PBs y cambios de posición.</string>
+</resources>

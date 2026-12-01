@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="comp_title">Retos y carreras</string>
+    <string name="comp_tab_challenges">Retos</string>
+    <string name="comp_tab_races">Carreras</string>
+    <string name="comp_disclaimer">Resultados privados y locales. Nunca se presentan como récords verificados de speedrun.com.</string>
+    <string name="comp_new_challenge">Nuevo reto</string>
+    <string name="comp_new_race">Nueva carrera</string>
+    <string name="comp_challenge_title">Título</string>
+    <string name="comp_target">Tiempo objetivo</string>
+    <string name="comp_link_splits">Conjunto de splits vinculado (el timer lo actualiza solo)</string>
+    <string name="comp_no_link">Ninguno (introducir resultados a mano)</string>
+    <string name="comp_deadline_days">Plazo en días (opcional)</string>
+    <string name="comp_game">Juego</string>
+    <string name="comp_category">Categoría</string>
+    <string name="comp_create">Crear</string>
+    <string name="comp_completed">Completado %1$s</string>
+    <string name="comp_expired">Expirado</string>
+    <string name="comp_best">Mejor: %1$s</string>
+    <string name="comp_target_label">Objetivo: %1$s</string>
+    <string name="comp_deadline">Plazo: %1$s</string>
+    <string name="comp_record_result">Registrar resultado</string>
+    <string name="comp_result_time">Tu tiempo</string>
+    <string name="comp_empty_challenges">Fija objetivos de tiempo para tus categorías. Los retos vinculados a un conjunto de splits se actualizan solos al terminar una run en el timer.</string>
+    <string name="comp_empty_races">Compite con 2–4 jugadores en un mismo dispositivo con el timer multijugador. Las carreras guardadas aparecen aquí.</string>
+    <string name="comp_race_mode_competitive">Competitiva</string>
+    <string name="comp_race_mode_coop">Cooperativa</string>
+    <string name="comp_delete">Eliminar</string>
+    <string name="comp_race_results">Resultados de la carrera</string>
+    <string name="comp_forfeited">Abandonó</string>
+    <string name="comp_splits">Splits</string>
+    <string name="comp_vs_winner">vs ganador</string>
+    <string name="comp_invalid_time">Tiempo no válido</string>
+</resources>

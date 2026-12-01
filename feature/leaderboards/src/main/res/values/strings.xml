@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="lb_title">Leaderboards</string>
+    <string name="lb_pick_hint">Find a game…</string>
+    <string name="lb_favorite_categories">Followed categories</string>
+    <string name="lb_favorite_games">Favorite games</string>
+    <string name="lb_recent">Recent leaderboards</string>
+    <string name="lb_empty_title">Pick a leaderboard</string>
+    <string name="lb_empty_msg">Search a game above or add categories to your favorites for quick access.</string>
+    <string name="lb_choose_category">Choose a category</string>
+    <string name="lb_filters">Filters</string>
+    <string name="lb_sort">Sort</string>
+    <string name="lb_sort_place">Place</string>
+    <string name="lb_sort_date">Most recent</string>
+    <string name="lb_sort_player">Player name</string>
+    <string name="lb_compare">Compare runners</string>
+    <string name="lb_compare_hint">Select two runs to compare</string>
+    <string name="lb_compare_title">Comparison</string>
+    <string name="lb_compare_diff">Difference</string>
+    <string name="lb_compare_places">Places apart</string>
+    <string name="lb_compare_percent">Slower by</string>
+    <string name="lb_platform">Platform</string>
+    <string name="lb_region">Region</string>
+    <string name="lb_any">Any</string>
+    <string name="lb_emulators">Emulators</string>
+    <string name="lb_emu_any">Consoles &amp; emulators</string>
+    <string name="lb_emu_only">Emulators only</string>
+    <string name="lb_emu_none">Real hardware only</string>
+    <string name="lb_video_only">Only runs with video</string>
+    <string name="lb_timing">Timing method</string>
+    <string name="lb_date">As of date (YYYY-MM-DD)</string>
+    <string name="lb_apply">Apply</string>
+    <string name="lb_reset">Reset filters</string>
+    <plurals name="lb_runs_count">
+        <item quantity="one">%1$d run</item>
+        <item quantity="other">%1$d runs</item>
+    </plurals>
+    <string name="lb_empty_board">No runs on this leaderboard with the selected filters.</string>
+    <string name="lb_date_invalid">Use the format YYYY-MM-DD</string>
+    <string name="lb_follow">Follow (world record alerts)</string>
+    <string name="lb_emulated">Emulator</string>
+</resources>

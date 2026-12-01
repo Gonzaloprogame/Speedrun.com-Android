@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="onb_skip">Saltar</string>
+    <string name="onb_next">Siguiente</string>
+    <string name="onb_back">Atrás</string>
+    <string name="onb_start">Empezar a explorar</string>
+    <string name="onb_later">Más tarde</string>
+    <string name="onb_page">Página %1$d de %2$d</string>
+
+    <string name="onb_welcome_overline">Bienvenido a</string>
+    <string name="onb_welcome_text">Rankings, runs y corredores de speedrun.com, y un timer profesional para practicar, competir y analizar tus splits.</string>
+    <string name="onb_language_title">Elige tu idioma</string>
+    <string name="onb_language_hint">Puedes cambiarlo cuando quieras en Ajustes.</string>
+    <string name="onb_lang_system">Idioma del dispositivo</string>
+    <string name="onb_lang_en">English</string>
+    <string name="onb_lang_es">Español</string>
+
+    <string name="onb_explore_overline">Cómo funciona</string>
+    <string name="onb_explore_title">Datos oficiales de speedrun.com</string>
+    <string name="onb_explore_text">Todo lo que ves en Juegos y Rankings llega en directo de la API pública de speedrun.com.</string>
+    <string name="onb_explore_games">Busca cualquier juego, sus categorías, niveles y reglas</string>
+    <string name="onb_explore_boards">Clasificaciones completas con filtros y comparación de corredores</string>
+    <string name="onb_explore_runs">Detalle de cada run con vídeo, verificación y splits</string>
+    <string name="onb_explore_follow">Sigue juegos, categorías y corredores para recibir avisos</string>
+    <string name="onb_explore_offline">Los datos se guardan para consultarlos sin conexión: la app te indica cuándo se actualizaron</string>
+
+    <string name="onb_toolkit_overline">Tu toolkit</string>
+    <string name="onb_toolkit_title">Practica como un profesional</string>
+    <string name="onb_toolkit_text">Herramientas que funcionan en tu dispositivo, incluso sin conexión.</string>
+    <string name="onb_toolkit_timer">Timer de alta precisión con splits, golds y comparación con tu PB</string>
+    <string name="onb_toolkit_splits">Editor de splits con importación y exportación de LiveSplit (.lss)</string>
+    <string name="onb_toolkit_stats">Estadísticas: evolución del PB, consistencia, tiempo a ganar</string>
+    <string name="onb_toolkit_races">Carreras de 2 a 4 jugadores y retos personales</string>
+    <string name="onb_toolkit_note">Los resultados locales son privados y nunca se envían a speedrun.com como récords oficiales.</string>
+
+    <string name="onb_login_overline">Iniciar sesión</string>
+    <string name="onb_login_title">Vincula tu cuenta</string>
+    <string name="onb_login_text">speedrun.com no usa contraseñas ni \"Iniciar sesión con…\" para apps. En su lugar, cada cuenta tiene una API Key personal.</string>
+    <string name="onb_login_step1">Pulsa \"Obtener mi API Key\" e inicia sesión en speedrun.com</string>
+    <string name="onb_login_step2">Copia la clave que te muestra</string>
+    <string name="onb_login_step3">Pégala abajo y pulsa \"Vincular\"</string>
+    <string name="onb_login_get_key">Obtener mi API Key</string>
+    <string name="onb_login_field">API Key</string>
+    <string name="onb_login_link">Vincular</string>
+    <string name="onb_login_validating">Validando…</string>
+    <string name="onb_login_success">Vinculado como %1$s</string>
+    <string name="onb_login_optional">Opcional: puedes explorar y usar el timer sin cuenta. Puedes vincularla después en Ajustes.</string>
+    <string name="onb_login_privacy">La clave se cifra en este dispositivo y solo se envía a speedrun.com. Nunca te pediremos tu contraseña.</string>
+    <string name="onb_login_invalid_format">La clave debe tener 8–250 letras y dígitos.</string>
+</resources>

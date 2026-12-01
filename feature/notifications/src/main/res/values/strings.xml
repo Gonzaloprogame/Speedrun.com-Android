@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="notif_title">Notifications</string>
+    <string name="notif_tab_alerts">Follow alerts</string>
+    <string name="notif_tab_official">speedrun.com</string>
+    <string name="notif_check_now">Check now</string>
+    <string name="notif_checking">Checking followed items…</string>
+    <string name="notif_mark_read">Mark all as read</string>
+    <string name="notif_clear">Clear</string>
+    <string name="notif_alerts_empty_title">No alerts yet</string>
+    <string name="notif_alerts_empty_msg">Follow games, categories, runners or runs (bell icon) and enable notifications in Settings. New records, ranking changes and new runs will appear here.</string>
+    <string name="notif_official_need_key">Official speedrun.com notifications require your API key (Settings).</string>
+    <string name="notif_official_empty">No notifications on speedrun.com.</string>
+    <string name="notif_local_label">Local alert · not an official notification</string>
+    <string name="notif_unread">Unread</string>
+    <string name="notif_channel_follow">Followed items</string>
+    <string name="notif_channel_follow_desc">New world records, ranking changes and new runs of things you follow.</string>
+    <string name="alert_new_record">New world record</string>
+    <string name="alert_ranking_change">Ranking change</string>
+    <string name="alert_new_run">New personal best</string>
+    <string name="alert_game_update">New verified runs</string>
+    <string name="alert_run_status">Run status changed</string>
+    <string name="alert_status_verified">Your followed run was verified</string>
+    <string name="alert_status_rejected">Your followed run was rejected</string>
+    <string name="alert_status_new">Your followed run is pending again</string>
+</resources>

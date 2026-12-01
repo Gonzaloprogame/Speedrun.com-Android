@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="fav_title">Favoritos</string>
+    <string name="fav_all">Todo</string>
+    <string name="fav_games">Juegos</string>
+    <string name="fav_categories">Categorías</string>
+    <string name="fav_users">Corredores</string>
+    <string name="fav_runs">Runs</string>
+    <string name="fav_empty_title">Aún no has guardado nada</string>
+    <string name="fav_empty_msg">Usa el icono de corazón en juegos, categorías, corredores y runs para guardarlos aquí.</string>
+    <string name="fav_notify_on">Seguimiento activado</string>
+    <string name="fav_notify_off">Seguimiento desactivado</string>
+    <string name="fav_remove">Quitar</string>
+    <string name="fav_tracking_hint">Los elementos con la campana activada se comprueban periódicamente cuando las notificaciones están activas (Ajustes).</string>
+</resources>
