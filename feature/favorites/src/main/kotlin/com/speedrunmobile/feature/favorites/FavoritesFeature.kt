@@ -1,5 +1,6 @@
 package com.speedrunmobile.feature.favorites
 
+import com.speedrunmobile.core.designsystem.component.FitText
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -47,6 +48,7 @@ import com.speedrunmobile.core.designsystem.component.RemoteImage
 import com.speedrunmobile.core.domain.repository.FavoritesRepository
 import com.speedrunmobile.core.model.Favorite
 import com.speedrunmobile.core.model.FavoriteType
+import androidx.compose.foundation.shape.CircleShape
 import com.speedrunmobile.core.model.categoryId
 import com.speedrunmobile.core.navigation.AppNavigator
 import com.speedrunmobile.core.navigation.FavoritesRoute
@@ -78,10 +80,10 @@ fun FavoritesScreen(navigator: AppNavigator, viewModel: FavoritesViewModel = hil
         R.string.fav_users to FavoriteType.USER, R.string.fav_runs to FavoriteType.RUN,
     )
     val filtered = tabs[tab].second?.let { t -> all.filter { it.type == t } } ?: all
-    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.fav_title)) }, navigationIcon = { BackButton(navigator::back) }) }) { padding ->
+    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.fav_title), maxLines = 1, overflow = TextOverflow.Ellipsis) }, navigationIcon = { BackButton(navigator::back) }) }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             ScrollableTabRow(selectedTabIndex = tab, edgePadding = 12.dp) {
-                tabs.forEachIndexed { i, (label, _) -> Tab(selected = tab == i, onClick = { tab = i }, text = { Text(stringResource(label)) }) }
+                tabs.forEachIndexed { i, (label, _) -> Tab(selected = tab == i, onClick = { tab = i }, text = { FitText(stringResource(label)) }) }
             }
             if (filtered.isEmpty()) {
                 EmptyState(stringResource(R.string.fav_empty_title), stringResource(R.string.fav_empty_msg), icon = Icons.Rounded.FavoriteBorder)
@@ -93,7 +95,9 @@ fun FavoritesScreen(navigator: AppNavigator, viewModel: FavoritesViewModel = hil
                             Modifier.fillMaxWidth().clickable(role = Role.Button) { navigator.open(f) }.padding(start = 16.dp, top = 6.dp, bottom = 6.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            RemoteImage(f.imageUrl, null, Modifier.size(width = 40.dp, height = 52.dp))
+                            // Runners get a round avatar; games/categories/runs a cover-shaped thumbnail.
+                            if (f.type == FavoriteType.USER) RemoteImage(f.imageUrl, null, Modifier.size(44.dp), shape = CircleShape, placeholderSeed = f.title)
+                            else RemoteImage(f.imageUrl, null, Modifier.size(width = 40.dp, height = 52.dp), placeholderSeed = f.title)
                             Spacer(Modifier.width(12.dp))
                             Column(Modifier.weight(1f)) {
                                 Text(f.title, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)

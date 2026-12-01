@@ -1,5 +1,7 @@
 package com.speedrunmobile.feature.runners
 
+import androidx.compose.ui.text.style.TextOverflow
+import com.speedrunmobile.core.designsystem.component.FitText
 import androidx.compose.foundation.background
 import androidx.compose.ui.draw.clip
 import com.speedrunmobile.core.designsystem.component.brandGlow
@@ -73,10 +75,10 @@ import com.speedrunmobile.core.ui.R as UiR
 fun UserSearchScreen(navigator: AppNavigator, viewModel: UserSearchViewModel = hiltViewModel()) {
     val query by viewModel.query.collectAsStateWithLifecycle()
     val results by viewModel.results.collectAsStateWithLifecycle()
-    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.runners_search_title)) }, navigationIcon = { BackButton(navigator::back) }) }) { padding ->
+    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.runners_search_title), maxLines = 1, overflow = TextOverflow.Ellipsis) }, navigationIcon = { BackButton(navigator::back) }) }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             OutlinedTextField(
-                query, viewModel::onQuery, placeholder = { Text(stringResource(R.string.runners_search_hint)) },
+                query, viewModel::onQuery, placeholder = { Text(stringResource(R.string.runners_search_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 leadingIcon = { Icon(Icons.Rounded.Search, null) }, singleLine = true,
                 modifier = Modifier.fillMaxWidth().padding(16.dp),
             )
@@ -103,7 +105,7 @@ fun UserProfileScreen(navigator: AppNavigator, viewModel: UserProfileViewModel =
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(u?.name.orEmpty()) },
+                title = { Text(u?.name.orEmpty(), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = { BackButton(navigator::back) },
                 actions = {
                     u?.let { IconButton(onClick = { navigator.openExternal(it.weblink) }) { Icon(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(UiR.string.ui_open_in_browser)) } }
@@ -118,7 +120,7 @@ fun UserProfileScreen(navigator: AppNavigator, viewModel: UserProfileViewModel =
                     FreshnessBanner(freshness, viewModel::refresh)
                     SecondaryTabRow(selectedTabIndex = tab) {
                         listOf(R.string.runners_tab_pbs, R.string.runners_tab_history, R.string.runners_tab_stats).forEachIndexed { i, t ->
-                            Tab(selected = tab == i, onClick = { tab = i }, text = { Text(stringResource(t)) })
+                            Tab(selected = tab == i, onClick = { tab = i }, text = { FitText(stringResource(t)) })
                         }
                     }
                     when (tab) {
@@ -174,9 +176,9 @@ private fun PbsTab(viewModel: UserProfileViewModel, navigator: AppNavigator) {
             groups.forEach { g ->
                 item(key = "g" + g.gameId) {
                     Row(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                        RemoteImage(g.coverUrl, null, Modifier.size(width = 30.dp, height = 40.dp))
+                        RemoteImage(g.coverUrl, null, Modifier.size(width = 30.dp, height = 40.dp), placeholderSeed = g.gameName)
                         Spacer(Modifier.width(10.dp))
-                        Text(g.gameName, style = MaterialTheme.typography.titleSmall)
+                        Text(g.gameName, style = MaterialTheme.typography.titleSmall, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
                 }
                 items(g.runs, key = { it.run.id }) { pb ->

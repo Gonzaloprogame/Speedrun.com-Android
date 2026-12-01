@@ -10,7 +10,19 @@
     <string name="profile_my_runs">Mis runs</string>
     <string name="profile_shortcuts">Mi espacio</string>
     <string name="profile_favorites">Favoritos</string>
-    <string name="profile_followed">Siguiendo: %1$d juegos · %2$d categorías · %3$d corredores</string>
+    <string name="profile_followed">Siguiendo: %1$s · %2$s · %3$s</string>
+    <plurals name="profile_followed_games">
+        <item quantity="one">%1$d juego</item>
+        <item quantity="other">%1$d juegos</item>
+    </plurals>
+    <plurals name="profile_followed_categories">
+        <item quantity="one">%1$d categoría</item>
+        <item quantity="other">%1$d categorías</item>
+    </plurals>
+    <plurals name="profile_followed_runners">
+        <item quantity="one">%1$d corredor</item>
+        <item quantity="other">%1$d corredores</item>
+    </plurals>
     <string name="profile_splits">Splits</string>
     <string name="profile_statistics">Estadísticas</string>
     <string name="profile_competitions">Retos y carreras</string>

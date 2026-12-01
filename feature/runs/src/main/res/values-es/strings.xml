@@ -7,6 +7,7 @@
     <string name="run_date">Fecha de la run</string>
     <string name="run_submitted">Enviada</string>
     <string name="run_platform">Plataforma</string>
+    <string name="run_game">Juego</string>
     <string name="run_region">Región</string>
     <string name="run_emulator">Emulador</string>
     <string name="run_yes">Sí</string>

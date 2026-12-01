@@ -97,13 +97,13 @@ class MultiTimerViewModel @Inject constructor(
 
     fun backToSetup() { _lanes.value = null }
 
-    fun saveResults() = viewModelScope.launch {
+    fun saveResults(defaultName: String) = viewModelScope.launch {
         val l = _lanes.value ?: return@launch
         val s = _setup.value
         val standings = MultiTimer.standings(l, s.mode)
         val race = Race(
             id = 0,
-            name = s.name.ifBlank { "Race" },
+            name = s.name.ifBlank { defaultName },
             mode = s.mode,
             startedAtMillis = startedAtWall,
             segmentNames = s.segmentNames,

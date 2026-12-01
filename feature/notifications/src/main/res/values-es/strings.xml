@@ -16,7 +16,11 @@
     <string name="notif_channel_follow">Elementos seguidos</string>
     <string name="notif_channel_follow_desc">Nuevos récords mundiales, cambios de ranking y nuevas runs de lo que sigues.</string>
     <string name="alert_new_record">Nuevo récord mundial</string>
-    <string name="alert_ranking_change">Cambio de estado / ranking</string>
+    <string name="alert_ranking_change">Cambio de ranking</string>
     <string name="alert_new_run">Nuevo personal best</string>
     <string name="alert_game_update">Nuevas runs verificadas</string>
+    <string name="alert_run_status">Cambio de estado de la run</string>
+    <string name="alert_status_verified">La run que sigues ha sido verificada</string>
+    <string name="alert_status_rejected">La run que sigues ha sido rechazada</string>
+    <string name="alert_status_new">La run que sigues vuelve a estar pendiente</string>
 </resources>

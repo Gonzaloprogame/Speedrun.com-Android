@@ -63,7 +63,7 @@ private fun t(n: Long?) = n?.let { TimeFormat.formatTimer(it, 2) } ?: "—"
 fun StatisticsScreen(navigator: AppNavigator, viewModel: StatisticsOverviewViewModel = hiltViewModel()) {
     val groups by viewModel.groups.collectAsStateWithLifecycle()
     val official by viewModel.official.collectAsStateWithLifecycle()
-    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.stats_title)) }, navigationIcon = { BackButton(navigator::back) }) }) { padding ->
+    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.stats_title), maxLines = 1, overflow = TextOverflow.Ellipsis) }, navigationIcon = { BackButton(navigator::back) }) }) { padding ->
         LazyColumn(Modifier.padding(padding).fillMaxSize(), contentPadding = PaddingValues(bottom = 24.dp)) {
             item { SectionHeader(stringResource(R.string.stats_official_title)) }
             item {

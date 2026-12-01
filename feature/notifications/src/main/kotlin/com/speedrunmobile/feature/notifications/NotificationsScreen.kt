@@ -1,5 +1,7 @@
 package com.speedrunmobile.feature.notifications
 
+import androidx.compose.ui.text.style.TextOverflow
+import com.speedrunmobile.core.designsystem.component.FitText
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -110,7 +112,7 @@ fun NotificationsScreen(navigator: AppNavigator, viewModel: NotificationsViewMod
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.notif_title)) },
+                title = { Text(stringResource(R.string.notif_title), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = { BackButton(navigator::back) },
                 actions = {
                     if (tab == 0) {
@@ -123,8 +125,8 @@ fun NotificationsScreen(navigator: AppNavigator, viewModel: NotificationsViewMod
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             SecondaryTabRow(selectedTabIndex = tab) {
-                Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.notif_tab_alerts)) })
-                Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.notif_tab_official)) })
+                Tab(selected = tab == 0, onClick = { tab = 0 }, text = { FitText(stringResource(R.string.notif_tab_alerts)) })
+                Tab(selected = tab == 1, onClick = { tab = 1 }, text = { FitText(stringResource(R.string.notif_tab_official)) })
             }
             if (tab == 0) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -162,7 +164,7 @@ private fun AlertRow(alert: LocalAlert, notifier: AlertNotifier, navigator: AppN
             if (!alert.read) Pill(stringResource(R.string.notif_unread), MaterialTheme.colorScheme.secondary)
         }
         Text(alert.title, style = MaterialTheme.typography.titleSmall)
-        Text(alert.body, style = MaterialTheme.typography.bodyMedium)
+        Text(notifier.body(alert), style = MaterialTheme.typography.bodyMedium)
         Spacer(Modifier.height(2.dp))
         Text(relativeTime(alert.createdAtMillis) + " · " + stringResource(R.string.notif_local_label), style = MaterialTheme.typography.labelSmall, color = SpeedrunTheme.colors.local)
     }

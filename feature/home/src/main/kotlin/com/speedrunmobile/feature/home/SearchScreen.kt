@@ -1,5 +1,7 @@
 package com.speedrunmobile.feature.home
 
+import androidx.compose.ui.text.style.TextOverflow
+import com.speedrunmobile.core.designsystem.component.FitText
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -55,12 +57,12 @@ fun SearchScreen(navigator: AppNavigator, viewModel: SearchViewModel = hiltViewM
     val keyboard = LocalSoftwareKeyboardController.current
     LaunchedEffect(Unit) { focus.requestFocus() }
 
-    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.home_search_title)) }, navigationIcon = { BackButton(navigator::back) }) }) { padding ->
+    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.home_search_title), maxLines = 1, overflow = TextOverflow.Ellipsis) }, navigationIcon = { BackButton(navigator::back) }) }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             OutlinedTextField(
                 value = query,
                 onValueChange = viewModel::onQueryChange,
-                placeholder = { Text(stringResource(R.string.home_search_hint)) },
+                placeholder = { Text(stringResource(R.string.home_search_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 leadingIcon = { Icon(Icons.Rounded.Search, null) },
                 trailingIcon = {
                     if (query.isNotEmpty()) IconButton(onClick = { viewModel.onQueryChange("") }) {
@@ -73,8 +75,8 @@ fun SearchScreen(navigator: AppNavigator, viewModel: SearchViewModel = hiltViewM
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).focusRequester(focus),
             )
             SecondaryTabRow(selectedTabIndex = tab) {
-                Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.home_tab_games)) })
-                Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.home_tab_runners)) })
+                Tab(selected = tab == 0, onClick = { tab = 0 }, text = { FitText(stringResource(R.string.home_tab_games)) })
+                Tab(selected = tab == 1, onClick = { tab = 1 }, text = { FitText(stringResource(R.string.home_tab_runners)) })
             }
             val state = results
             if (state == null) {

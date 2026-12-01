@@ -60,11 +60,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.speedrunmobile.core.common.AppError
 import com.speedrunmobile.core.common.TimeFormat
 import com.speedrunmobile.core.designsystem.component.ErrorState
+import com.speedrunmobile.core.designsystem.component.FitText
 import com.speedrunmobile.core.designsystem.component.GradientButton
 import com.speedrunmobile.core.designsystem.component.HeroBackdrop
 import com.speedrunmobile.core.designsystem.component.InfoRow
@@ -175,9 +177,9 @@ private fun ReviewContent(
                         }
                     }
                     Spacer(Modifier.height(12.dp))
-                    Text(
+                    FitText(
                         TimeFormat.formatMillis(run.times.primaryMillis, showMs || run.times.primaryMillis % 1000 != 0L),
-                        style = TimerTextStyles.Large.copy(brush = Brand.primaryGradient), maxLines = 1,
+                        style = TimerTextStyles.Large.copy(brush = Brand.primaryGradient), minFontSize = 22.sp,
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         Pill(run.status.type.label(), run.status.type.color())
@@ -225,7 +227,7 @@ private fun ReviewContent(
                     else OutlinedButton(onClick = { navigator.openExternal(link) }, modifier = Modifier.fillMaxWidth()) { Text(link.shortLink(), maxLines = 1, overflow = TextOverflow.Ellipsis) }
                 }
                 if (run.videoLinks.isEmpty()) Banner(stringResource(R.string.mod_no_video), SpeedrunTheme.colors.behind, padded = false)
-                run.splitsUrl?.let { url -> TextButton(onClick = { navigator.openExternal(url) }) { Icon(Icons.Rounded.Timeline, null); Spacer(Modifier.width(6.dp)); Text("splits") } }
+                run.splitsUrl?.let { url -> TextButton(onClick = { navigator.openExternal(url) }) { Icon(Icons.Rounded.Timeline, null); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.mod_splits)) } }
             }
         }
         item {
@@ -329,8 +331,9 @@ private fun ActionBar(d: RunDetail, action: ReviewAction, onVerify: () -> Unit, 
                         OutlinedButton(
                             onClick = onReject, enabled = !sending, modifier = Modifier.weight(1f).height(52.dp),
                             colors = ButtonDefaults.outlinedButtonColors(contentColor = SpeedrunTheme.colors.rejected),
+                            contentPadding = PaddingValues(horizontal = 12.dp),
                         ) {
-                            Icon(Icons.Rounded.Block, null); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.mod_reject))
+                            Icon(Icons.Rounded.Block, null); Spacer(Modifier.width(6.dp)); FitText(stringResource(R.string.mod_reject), style = MaterialTheme.typography.labelLarge, minFontSize = 10.sp)
                         }
                         GradientButton(
                             stringResource(if (sending) R.string.mod_sending else R.string.mod_verify), onVerify,

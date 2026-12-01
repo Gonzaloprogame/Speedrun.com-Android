@@ -29,6 +29,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.draw.blur
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
@@ -97,6 +98,8 @@ fun CoverCard(
     badge: String? = null,
 ) {
     val interaction = remember { MutableInteractionSource() }
+    // With large system fonts the caption takes more room: one line and initials higher up.
+    val largeFont = LocalDensity.current.fontScale > 1.3f
     Column((if (width != Dp.Unspecified) modifier.width(width) else modifier).pressScale(interaction)) {
         Box(
             Modifier.fillMaxWidth().aspectRatio(0.75f).clip(MaterialTheme.shapes.large)
@@ -104,11 +107,11 @@ fun CoverCard(
                 .clickable(interaction, androidx.compose.material3.ripple(), role = Role.Button, onClick = onClick)
                 .semantics(mergeDescendants = true) {},
         ) {
-            RemoteImage(coverUrl, contentDescription = title, placeholderSeed = title, shape = RoundedCornerShape(0.dp), initialsBias = -0.45f, modifier = Modifier.fillMaxSize())
+            RemoteImage(coverUrl, contentDescription = title, placeholderSeed = title, shape = RoundedCornerShape(0.dp), initialsBias = if (largeFont) -0.75f else -0.45f, modifier = Modifier.fillMaxSize())
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.45f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.85f))))
             if (badge != null) GlassPill(badge, Modifier.align(Alignment.TopStart).padding(8.dp))
             Column(Modifier.align(Alignment.BottomStart).padding(10.dp)) {
-                Text(title, style = MaterialTheme.typography.titleSmall, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                Text(title, style = MaterialTheme.typography.titleSmall, color = Color.White, maxLines = if (largeFont) 1 else 2, overflow = TextOverflow.Ellipsis)
                 if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.labelSmall, color = Color.White.copy(alpha = 0.75f), maxLines = 1)
             }
         }

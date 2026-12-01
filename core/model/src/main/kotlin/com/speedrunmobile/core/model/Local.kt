@@ -30,7 +30,8 @@ data class HistoryItem(
     val viewedAtMillis: Long,
 )
 
-enum class AlertType { NEW_RECORD, RANKING_CHANGE, NEW_RUN, GAME_UPDATE }
+/** [RUN_STATUS] alerts carry the new [RunStatusType] name as body, localized when shown. */
+enum class AlertType { NEW_RECORD, RANKING_CHANGE, NEW_RUN, GAME_UPDATE, RUN_STATUS }
 
 /** Locally generated alert from the follow tracker (not an official speedrun.com notification). */
 data class LocalAlert(

@@ -140,7 +140,7 @@ class FollowTrackerImpl @Inject constructor(
         val before = previous(key)
         store(key, run.status.type.name)
         if (before == null || before == run.status.type.name) return null
-        return alerts.add(AlertType.RANKING_CHANGE, fav.title, run.status.type.name.lowercase(), run.id, run.gameId, run.categoryId, null)
+        return alerts.add(AlertType.RUN_STATUS, fav.title, run.status.type.name, run.id, run.gameId, run.categoryId, null)
     }
 
     private companion object { const val MAX_ITEMS_PER_CHECK = 30 }

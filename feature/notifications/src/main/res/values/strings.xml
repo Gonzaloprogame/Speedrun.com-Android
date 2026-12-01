@@ -16,7 +16,11 @@
     <string name="notif_channel_follow">Followed items</string>
     <string name="notif_channel_follow_desc">New world records, ranking changes and new runs of things you follow.</string>
     <string name="alert_new_record">New world record</string>
-    <string name="alert_ranking_change">Status / ranking change</string>
+    <string name="alert_ranking_change">Ranking change</string>
     <string name="alert_new_run">New personal best</string>
     <string name="alert_game_update">New verified runs</string>
+    <string name="alert_run_status">Run status changed</string>
+    <string name="alert_status_verified">Your followed run was verified</string>
+    <string name="alert_status_rejected">Your followed run was rejected</string>
+    <string name="alert_status_new">Your followed run is pending again</string>
 </resources>

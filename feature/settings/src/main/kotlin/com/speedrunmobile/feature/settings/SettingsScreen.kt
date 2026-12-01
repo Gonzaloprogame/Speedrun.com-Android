@@ -1,5 +1,6 @@
 package com.speedrunmobile.feature.settings
 
+import androidx.compose.ui.text.style.TextOverflow
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -15,6 +16,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.KeyboardOptions
@@ -100,7 +102,7 @@ fun SettingsScreen(navigator: AppNavigator, viewModel: SettingsViewModel = hiltV
     }
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.set_title)) }, navigationIcon = { BackButton(navigator::back) }) },
+        topBar = { TopAppBar(title = { Text(stringResource(R.string.set_title), maxLines = 1, overflow = TextOverflow.Ellipsis) }, navigationIcon = { BackButton(navigator::back) }) },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
         LazyColumn(Modifier.padding(padding).fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
@@ -142,7 +144,7 @@ fun SettingsScreen(navigator: AppNavigator, viewModel: SettingsViewModel = hiltV
                             value = keyInput,
                             onValueChange = { keyInput = it.trim().take(250) },
                             label = { Text(stringResource(R.string.set_api_key)) },
-                            placeholder = { Text(stringResource(R.string.set_api_key_hint)) },
+                            placeholder = { Text(stringResource(R.string.set_api_key_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                             singleLine = true,
                             isError = !formatOk,
                             supportingText = {
@@ -160,7 +162,7 @@ fun SettingsScreen(navigator: AppNavigator, viewModel: SettingsViewModel = hiltV
                             },
                             modifier = Modifier.fillMaxWidth(),
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             Button(
                                 onClick = { viewModel.saveKey(keyInput) },
                                 enabled = keyInput.isNotBlank() && formatOk && keyState != KeyState.Validating,
@@ -243,7 +245,8 @@ fun SettingsScreen(navigator: AppNavigator, viewModel: SettingsViewModel = hiltV
 private fun <T> ChoiceRow(title: String, options: List<Pair<T, Int>>, selected: T, onSelect: (T) -> Unit) {
     Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
         Text(title, style = MaterialTheme.typography.labelLarge)
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        // FlowRow: with long translations or large fonts the chips wrap instead of being squashed.
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             options.forEach { (value, label) -> FilterChip(selected = value == selected, onClick = { onSelect(value) }, label = { Text(stringResource(label)) }) }
         }
     }

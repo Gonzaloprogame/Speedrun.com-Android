@@ -1,5 +1,6 @@
 package com.speedrunmobile.core.ui
 
+import androidx.compose.ui.text.style.TextOverflow
 import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -208,10 +209,10 @@ fun UserNameText(user: User, modifier: Modifier = Modifier, style: androidx.comp
             buildAnnotatedString {
                 withStyle(SpanStyle(brush = Brush.horizontalGradient(listOf(from, to)), fontWeight = FontWeight.SemiBold)) { append(user.name) }
             },
-            style = style, modifier = modifier, maxLines = 1,
+            style = style, modifier = modifier, maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
     } else {
-        Text(user.name, style = style, color = from ?: MaterialTheme.colorScheme.onSurface, modifier = modifier, maxLines = 1)
+        Text(user.name, style = style, color = from ?: MaterialTheme.colorScheme.onSurface, modifier = modifier, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 

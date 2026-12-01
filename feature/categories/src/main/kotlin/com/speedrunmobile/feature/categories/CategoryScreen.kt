@@ -81,7 +81,11 @@ fun CategoryScreen(navigator: AppNavigator, viewModel: CategoryViewModel = hiltV
                             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 Pill(stringResource(if (d.category.type == CategoryType.PER_GAME) R.string.cat_type_full_game else R.string.cat_type_level), MaterialTheme.colorScheme.primary)
                                 if (d.category.miscellaneous) Pill(stringResource(R.string.cat_misc), MaterialTheme.colorScheme.tertiary)
-                                d.category.playersValue?.let { Pill(stringResource(R.string.cat_players, "${d.category.playersType ?: ""} $it".trim()), MaterialTheme.colorScheme.secondary) }
+                                // API "players": {"type": "exactly" | "up-to", "value": n}. Single-player categories need no pill.
+                                d.category.playersValue?.takeIf { it > 1 }?.let { n ->
+                                    val label = if (d.category.playersType == "up-to") stringResource(R.string.cat_players_up_to, n) else stringResource(R.string.cat_players, n)
+                                    Pill(label, MaterialTheme.colorScheme.secondary)
+                                }
                             }
                             Spacer(Modifier.height(12.dp))
                             if (d.category.type == CategoryType.PER_GAME) {

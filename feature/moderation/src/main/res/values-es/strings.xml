@@ -2,7 +2,10 @@
 <resources>
     <string name="mod_overline">Moderación</string>
     <string name="mod_title">Runs pendientes</string>
-    <string name="mod_pending_count">%1$d pendientes</string>
+    <plurals name="mod_pending_count">
+        <item quantity="one">%1$d pendiente</item>
+        <item quantity="other">%1$d pendientes</item>
+    </plurals>
     <string name="mod_all_categories">Todas las categorías</string>
     <string name="mod_role_moderator">Moderador</string>
     <string name="mod_role_super">Super moderador</string>
@@ -70,4 +73,5 @@
     <string name="mod_unknown_moderator">un antiguo moderador</string>
     <string name="mod_none_assigned_title">Nada asignado aquí</string>
     <string name="mod_none_assigned_msg">Ahora mismo no hay runs pendientes asignadas a este moderador.</string>
+    <string name="mod_splits">Splits</string>
 </resources>

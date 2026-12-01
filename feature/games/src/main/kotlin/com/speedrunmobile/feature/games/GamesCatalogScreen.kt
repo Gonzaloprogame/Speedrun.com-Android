@@ -1,5 +1,6 @@
 package com.speedrunmobile.feature.games
 
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -88,7 +89,7 @@ fun GamesCatalogScreen(navigator: AppNavigator, viewModel: GamesCatalogViewModel
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.games_title), style = MaterialTheme.typography.headlineMedium) },
+                title = { Text(stringResource(R.string.games_title), style = MaterialTheme.typography.headlineMedium, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 actions = {
                     IconButton(onClick = { viewModel.loadPlatforms(); showFilters = true }) {
                         Icon(Icons.Rounded.FilterList, contentDescription = stringResource(R.string.games_filters))
@@ -100,7 +101,7 @@ fun GamesCatalogScreen(navigator: AppNavigator, viewModel: GamesCatalogViewModel
         Column(Modifier.padding(padding).fillMaxSize()) {
             OutlinedTextField(
                 value = query, onValueChange = viewModel::onQueryChange,
-                placeholder = { Text(stringResource(R.string.games_search_hint)) },
+                placeholder = { Text(stringResource(R.string.games_search_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 leadingIcon = { Icon(Icons.Rounded.Search, null) },
                 trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { viewModel.onQueryChange("") }) { Icon(Icons.Rounded.Close, stringResource(UiR.string.ui_clear)) } },
                 singleLine = true,
@@ -210,7 +211,7 @@ private fun FilterSheet(initial: GameFilter, platforms: List<Platform>, onApply:
         }
         OutlinedTextField(
             value = year, onValueChange = { v -> year = v.filter { it.isDigit() }.take(4) },
-            label = { Text(stringResource(R.string.games_release_year)) }, placeholder = { Text(stringResource(R.string.games_any_year)) },
+            label = { Text(stringResource(R.string.games_release_year)) }, placeholder = { Text(stringResource(R.string.games_any_year), maxLines = 1, overflow = TextOverflow.Ellipsis) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number), singleLine = true, modifier = Modifier.fillMaxWidth(),
         )
         Text(stringResource(R.string.games_order), style = MaterialTheme.typography.labelLarge)

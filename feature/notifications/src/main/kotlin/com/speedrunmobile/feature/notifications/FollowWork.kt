@@ -27,6 +27,7 @@ import com.speedrunmobile.core.common.toAppError
 import com.speedrunmobile.core.domain.repository.FollowTracker
 import com.speedrunmobile.core.model.AlertType
 import com.speedrunmobile.core.model.LocalAlert
+import com.speedrunmobile.core.model.RunStatusType
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedInject
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -101,11 +102,10 @@ class FollowWorkScheduler @Inject constructor(@ApplicationContext private val co
 class AlertNotifier @Inject constructor(@ApplicationContext private val context: Context) {
 
     fun createChannels() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val channel = NotificationChannel(CHANNEL_FOLLOW, context.getString(R.string.notif_channel_follow), NotificationManager.IMPORTANCE_DEFAULT)
-                .apply { description = context.getString(R.string.notif_channel_follow_desc) }
-            context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
-        }
+        // minSdk 26: notification channels are always available.
+        val channel = NotificationChannel(CHANNEL_FOLLOW, context.getString(R.string.notif_channel_follow), NotificationManager.IMPORTANCE_DEFAULT)
+            .apply { description = context.getString(R.string.notif_channel_follow_desc) }
+        context.getSystemService(NotificationManager::class.java).createNotificationChannel(channel)
     }
 
     fun title(type: AlertType): String = context.getString(
@@ -114,8 +114,19 @@ class AlertNotifier @Inject constructor(@ApplicationContext private val context:
             AlertType.RANKING_CHANGE -> R.string.alert_ranking_change
             AlertType.NEW_RUN -> R.string.alert_new_run
             AlertType.GAME_UPDATE -> R.string.alert_game_update
+            AlertType.RUN_STATUS -> R.string.alert_run_status
         },
     )
+
+    /** Body text; run-status alerts store the raw status and are localized here. */
+    fun body(alert: LocalAlert): String =
+        if (alert.type != AlertType.RUN_STATUS) alert.body
+        else when (runCatching { RunStatusType.valueOf(alert.body) }.getOrNull()) {
+            RunStatusType.VERIFIED -> context.getString(R.string.alert_status_verified)
+            RunStatusType.REJECTED -> context.getString(R.string.alert_status_rejected)
+            RunStatusType.NEW -> context.getString(R.string.alert_status_new)
+            null -> alert.body
+        }
 
     fun notify(alerts: List<LocalAlert>) {
         if (alerts.isEmpty()) return
@@ -129,8 +140,8 @@ class AlertNotifier @Inject constructor(@ApplicationContext private val context:
             val notification = NotificationCompat.Builder(context, CHANNEL_FOLLOW)
                 .setSmallIcon(R.drawable.ic_stat_speedrun)
                 .setContentTitle("${title(alert.type)} · ${alert.title}")
-                .setContentText(alert.body)
-                .setStyle(NotificationCompat.BigTextStyle().bigText(alert.body))
+                .setContentText(body(alert))
+                .setStyle(NotificationCompat.BigTextStyle().bigText(body(alert)))
                 .setAutoCancel(true)
                 .setContentIntent(pending)
                 .setGroup(GROUP)

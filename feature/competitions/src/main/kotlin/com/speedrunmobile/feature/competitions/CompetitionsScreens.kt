@@ -1,6 +1,8 @@
 package com.speedrunmobile.feature.competitions
 
+import com.speedrunmobile.core.designsystem.component.FitText
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -86,7 +88,7 @@ fun CompetitionsScreen(navigator: AppNavigator, viewModel: CompetitionsViewModel
     var recording by remember { mutableStateOf<Challenge?>(null) }
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text(stringResource(R.string.comp_title)) }, navigationIcon = { BackButton(navigator::back) }) },
+        topBar = { TopAppBar(title = { Text(stringResource(R.string.comp_title), maxLines = 1, overflow = TextOverflow.Ellipsis) }, navigationIcon = { BackButton(navigator::back) }) },
         floatingActionButton = {
             if (tab == 0) ExtendedFloatingActionButton(onClick = { creating = true }, icon = { Icon(Icons.Rounded.Add, null) }, text = { Text(stringResource(R.string.comp_new_challenge)) })
             else ExtendedFloatingActionButton(onClick = { navigator.navigate(MultiTimerRoute) }, icon = { Icon(Icons.Rounded.Groups, null) }, text = { Text(stringResource(R.string.comp_new_race)) })
@@ -94,8 +96,8 @@ fun CompetitionsScreen(navigator: AppNavigator, viewModel: CompetitionsViewModel
     ) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             SecondaryTabRow(selectedTabIndex = tab) {
-                Tab(selected = tab == 0, onClick = { tab = 0 }, text = { Text(stringResource(R.string.comp_tab_challenges)) })
-                Tab(selected = tab == 1, onClick = { tab = 1 }, text = { Text(stringResource(R.string.comp_tab_races)) })
+                Tab(selected = tab == 0, onClick = { tab = 0 }, text = { FitText(stringResource(R.string.comp_tab_challenges)) })
+                Tab(selected = tab == 1, onClick = { tab = 1 }, text = { FitText(stringResource(R.string.comp_tab_races)) })
             }
             Text(stringResource(R.string.comp_disclaimer), style = MaterialTheme.typography.labelSmall, color = SpeedrunTheme.colors.local, modifier = Modifier.padding(16.dp, 8.dp))
             LazyColumn(contentPadding = PaddingValues(16.dp, 0.dp, 16.dp, 96.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -153,9 +155,10 @@ private fun ChallengeCard(c: Challenge, now: Long, onRecord: () -> Unit, onDelet
             }
             IconButton(onClick = onDelete) { Icon(Icons.Rounded.Delete, stringResource(R.string.comp_delete)) }
         }
-        Row {
-            Text(stringResource(R.string.comp_target_label, t(c.targetNanos)), style = TimerTextStyles.Row, modifier = Modifier.weight(1f))
-            Text(stringResource(R.string.comp_best, t(c.bestAttemptNanos)), style = TimerTextStyles.Row)
+        // Wraps to two lines on narrow screens / large fonts instead of breaking inside a time.
+        FlowRow(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(stringResource(R.string.comp_target_label, t(c.targetNanos)), style = TimerTextStyles.Row, maxLines = 1)
+            Text(stringResource(R.string.comp_best, t(c.bestAttemptNanos)), style = TimerTextStyles.Row, maxLines = 1)
         }
         Spacer(Modifier.height(6.dp))
         LinearProgressIndicator(
@@ -226,7 +229,7 @@ private fun CreateChallengeDialog(viewModel: CompetitionsViewModel, onDismiss: (
 fun RaceResultScreen(navigator: AppNavigator, viewModel: RaceResultViewModel = hiltViewModel()) {
     val race by viewModel.race.collectAsStateWithLifecycle()
     val r = race
-    Scaffold(topBar = { TopAppBar(title = { Text(r?.name ?: stringResource(R.string.comp_race_results)) }, navigationIcon = { BackButton(navigator::back) }) }) { padding ->
+    Scaffold(topBar = { TopAppBar(title = { Text(r?.name ?: stringResource(R.string.comp_race_results), maxLines = 1, overflow = TextOverflow.Ellipsis) }, navigationIcon = { BackButton(navigator::back) }) }) { padding ->
         if (r == null) return@Scaffold
         val winnerTime = r.participants.filter { it.place == 1 }.mapNotNull { it.finalNanos }.minOrNull()
         LazyColumn(Modifier.padding(padding).fillMaxSize(), contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -239,7 +242,7 @@ fun RaceResultScreen(navigator: AppNavigator, viewModel: RaceResultViewModel = h
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         PlaceBadge(p.place ?: 0)
                         Spacer(Modifier.width(12.dp))
-                        Text(p.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                        Text(p.name, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Column(horizontalAlignment = Alignment.End) {
                             Text(if (p.forfeited) stringResource(R.string.comp_forfeited) else t(p.finalNanos), style = TimerTextStyles.Segment)
                             if (r.mode == RaceMode.COMPETITIVE && p.finalNanos != null && winnerTime != null && p.finalNanos != winnerTime) {

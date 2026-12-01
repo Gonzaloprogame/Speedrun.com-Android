@@ -1,5 +1,7 @@
 package com.speedrunmobile.feature.home
 
+import androidx.compose.ui.unit.sp
+import com.speedrunmobile.core.designsystem.component.FitText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -216,7 +218,7 @@ private fun SearchPill(onClick: () -> Unit) {
     ) {
         Icon(Icons.Rounded.Search, contentDescription = null, tint = MaterialTheme.colorScheme.secondary)
         Spacer(Modifier.width(12.dp))
-        Text(stringResource(R.string.home_search_hint), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
+        Text(stringResource(R.string.home_search_hint), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
@@ -236,7 +238,7 @@ private fun QuickAction(icon: ImageVector, label: String, brush: Brush, modifier
         Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
             GradientIcon(icon, brush, size = 42.dp)
             Spacer(Modifier.height(8.dp))
-            Text(label, style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            FitText(label, style = MaterialTheme.typography.labelMedium, minFontSize = 8.sp)
         }
     }
 }
@@ -267,9 +269,9 @@ private fun RecordCard(rec: FeaturedRecord, navigator: AppNavigator) {
                 Text(rec.title, style = MaterialTheme.typography.titleMedium, color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Text(entry.run.playerNames(rec.board.players), style = MaterialTheme.typography.bodySmall, color = Color.White.copy(alpha = 0.75f), maxLines = 1)
             }
-            Text(
+            FitText(
                 entry.run.formattedTime(rec.board.timing, showMillis = false),
-                style = TimerTextStyles.Large.copy(brush = Brand.goldGradient),
+                style = TimerTextStyles.Large.copy(brush = Brand.goldGradient), minFontSize = 18.sp,
             )
         }
     }

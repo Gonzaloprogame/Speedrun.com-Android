@@ -118,7 +118,7 @@ fun SectionHeader(
         Box(Modifier.size(width = 4.dp, height = if (subtitle != null) 34.dp else 20.dp).clip(RoundedCornerShape(2.dp)).background(Brand.primaryGradient))
         Spacer(Modifier.width(Spacing.md))
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() }, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.semantics { heading() }, maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
         }
         if (actionLabel != null && onAction != null) {
@@ -235,9 +235,12 @@ fun InitialsPlaceholder(seed: String, modifier: Modifier = Modifier, showInitial
     BoxWithConstraints(modifier.background(Brand.gradientFor(seed)), contentAlignment = androidx.compose.ui.BiasAlignment(0f, verticalBias)) {
         if (!showInitials) return@BoxWithConstraints
         val size = (minOf(maxWidth, maxHeight).value * 0.36f).coerceIn(10f, 64f)
+        // Sized from the box (dp), not scaled by the user's font size: the initials are
+        // decorative and must always fit inside their avatar/cover.
+        val fontSize = with(LocalDensity.current) { size.dp.toSp() }
         Text(
             initialsOf(seed), color = Color.White.copy(alpha = 0.92f),
-            fontFamily = SpaceGrotesk, fontWeight = FontWeight.Bold, fontSize = size.sp, maxLines = 1,
+            fontFamily = SpaceGrotesk, fontWeight = FontWeight.Bold, fontSize = fontSize, maxLines = 1, softWrap = false,
         )
     }
 }
@@ -366,10 +369,12 @@ fun StatTile(
                 }
                 Spacer(Modifier.width(8.dp))
             }
-            Text(value, style = MaterialTheme.typography.titleLarge, color = accent, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            FitText(value, style = MaterialTheme.typography.titleLarge, color = accent, minFontSize = 12.sp)
         }
         Spacer(Modifier.height(2.dp))
-        Text(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
+        // One line that shrinks: long single words ("Moderadores", "Finalización") must never
+        // be broken in the middle on narrow tiles.
+        FitText(label, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, minFontSize = 8.sp)
     }
 }
 
@@ -391,7 +396,7 @@ fun GradientButton(
         modifier.pressScale(interaction).height(height).clip(shape)
             .background(if (enabled) brush else Brush.linearGradient(listOf(MaterialTheme.colorScheme.surfaceContainerHighest, MaterialTheme.colorScheme.surfaceContainerHigh)))
             .clickable(interaction, androidx.compose.material3.ripple(color = Color.White), enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(horizontal = Spacing.xl),
+            .padding(horizontal = if (height < 52.dp) Spacing.md else Spacing.lg),
         contentAlignment = Alignment.Center,
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -399,7 +404,7 @@ fun GradientButton(
                 Icon(icon, null, tint = if (enabled) Color.White else MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.width(8.dp))
             }
-            Text(text, style = textStyle, color = if (enabled) Color.White else MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1)
+            FitText(text, style = textStyle, color = if (enabled) Color.White else MaterialTheme.colorScheme.onSurfaceVariant, minFontSize = 10.sp)
         }
     }
 }

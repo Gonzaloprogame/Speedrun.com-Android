@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="lb_title">Leaderboards</string>
-    <string name="lb_pick_hint">Busca un juego para abrir sus clasificaciones</string>
+    <string name="lb_pick_hint">Buscar juego…</string>
     <string name="lb_favorite_categories">Categorías seguidas</string>
     <string name="lb_favorite_games">Juegos favoritos</string>
     <string name="lb_recent">Clasificaciones recientes</string>
@@ -31,7 +31,10 @@
     <string name="lb_date">A fecha de (AAAA-MM-DD)</string>
     <string name="lb_apply">Aplicar</string>
     <string name="lb_reset">Restablecer filtros</string>
-    <string name="lb_runs_count">%1$d runs</string>
+    <plurals name="lb_runs_count">
+        <item quantity="one">%1$d run</item>
+        <item quantity="other">%1$d runs</item>
+    </plurals>
     <string name="lb_empty_board">No hay runs en esta clasificación con los filtros seleccionados.</string>
     <string name="lb_date_invalid">Usa el formato AAAA-MM-DD</string>
     <string name="lb_follow">Seguir (avisos de récord mundial)</string>

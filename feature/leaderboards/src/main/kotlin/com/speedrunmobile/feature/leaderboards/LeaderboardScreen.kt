@@ -66,6 +66,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -169,7 +170,7 @@ fun LeaderboardScreen(navigator: AppNavigator, viewModel: LeaderboardViewModel =
                     if (rest.isNotEmpty()) {
                         item {
                             Text(
-                                stringResource(R.string.lb_runs_count, lb.entries.size), style = MaterialTheme.typography.labelLarge,
+                                pluralStringResource(R.plurals.lb_runs_count, lb.entries.size, lb.entries.size), style = MaterialTheme.typography.labelLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(start = 20.dp, top = 12.dp, bottom = 4.dp),
                             )
                         }
@@ -263,7 +264,7 @@ private fun LeaderboardHero(h: LeaderboardHeader?, lb: Leaderboard?) {
                 Spacer(Modifier.height(8.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     lb?.let { Pill(it.timing.label(), MaterialTheme.colorScheme.secondary) }
-                    lb?.let { Pill(stringResource(R.string.lb_runs_count, it.entries.size), MaterialTheme.colorScheme.primary) }
+                    lb?.let { Pill(pluralStringResource(R.plurals.lb_runs_count, it.entries.size, it.entries.size), MaterialTheme.colorScheme.primary) }
                 }
             }
         }

@@ -12,10 +12,20 @@
     <string name="splits_delete_msg">Segments, PB and the full attempt history will be deleted.</string>
     <string name="splits_empty_title">No split sets</string>
     <string name="splits_empty_msg">Create your route segments or import a LiveSplit file.</string>
-    <string name="splits_summary">%1$d segments · %2$d attempts</string>
+    <plurals name="splits_segments">
+        <item quantity="one">%1$d segment</item>
+        <item quantity="other">%1$d segments</item>
+    </plurals>
+    <plurals name="splits_attempts">
+        <item quantity="one">%1$d attempt</item>
+        <item quantity="other">%1$d attempts</item>
+    </plurals>
     <string name="splits_pb">PB %1$s</string>
     <string name="splits_sob">SoB %1$s</string>
-    <string name="splits_imported">Imported \"%1$s\" with %2$d attempts</string>
+    <plurals name="splits_imported">
+        <item quantity="one">Imported \"%1$s\" with %2$d attempt</item>
+        <item quantity="other">Imported \"%1$s\" with %2$d attempts</item>
+    </plurals>
     <string name="splits_exported">Exported</string>
     <string name="splits_import_error">Import failed: %1$s</string>
     <string name="splits_file_too_big">The file is too large (max 5 MB).</string>
@@ -29,7 +39,7 @@
     <string name="editor_segments">Segments</string>
     <string name="editor_add_segment">Add segment</string>
     <string name="editor_segment_name">Segment %1$d</string>
-    <string name="editor_pb_split">PB split (cumulative)</string>
+    <string name="editor_pb_split">PB split</string>
     <string name="editor_best_segment">Best segment</string>
     <string name="editor_move_up">Move up</string>
     <string name="editor_move_down">Move down</string>
@@ -38,5 +48,5 @@
     <string name="editor_name_required">A name is required</string>
     <string name="editor_segments_required">Add at least one segment with a name</string>
     <string name="editor_pb_order">PB splits must increase from one segment to the next</string>
-    <string name="editor_time_hint">Times: 1:23.45 or 1:02:03.4 — leave empty if unknown</string>
+    <string name="editor_time_hint">PB split = cumulative time. Format 1:23.45 or 1:02:03.4; leave empty if unknown</string>
 </resources>

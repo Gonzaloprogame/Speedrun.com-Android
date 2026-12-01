@@ -1,6 +1,6 @@
 # Roadmap
 
-Estado a 30/11/2026. "Verificado" significa compilado **y** cubierto por tests automáticos o
+Estado a 01/12/2026. "Verificado" significa compilado **y** cubierto por tests automáticos o
 comprobado contra la API real; lo que no se ha podido probar en un dispositivo se indica.
 
 ## Entorno de desarrollo usado
@@ -24,15 +24,32 @@ comprobado contra la API real; lo que no se ha podido probar en un dispositivo s
 | 6 | Estadísticas locales y oficiales, gráficos, comparación de intentos | ✅ Hecho · lógica con tests |
 | 7 | Seguimiento con WorkManager, avisos locales, notificaciones Android, notificaciones oficiales | ✅ Hecho · lógica de detección con tests |
 | 8 | Timer multijugador 2–4, competitivo/cooperativo, retos, historial de carreras | ✅ Hecho · lógica con tests |
-| 9 | Tests, lint, APK debug, AAB release, CI | ✅ 61 tests en verde, lint sin errores, APK/AAB generados |
+| 9 | Tests, lint, APK debug, AAB release, CI | ✅ 203 tests en verde, lint sin errores, APK/AAB generados |
+| 10 | Auditoría visual previa a publicación (31 pantallas × 5 configuraciones) y corrección de bugs de UI | ✅ 113 capturas revisadas; ver abajo |
 
 ## Pruebas
 
-- `./gradlew test`: 61 tests (dominio, red con fixtures reales, caché, Room/Robolectric,
-  rastreador, UI Compose del timer y del leaderboard).
+- `./gradlew test`: 203 tests (dominio, red con fixtures reales, caché, Room/Robolectric,
+  rastreador, UI Compose de timer, leaderboard, moderación, onboarding y capturas).
+- `-PuiAudit=true --tests '*ScreenAudit*'`: auditoría visual (113 capturas).
 - `-PliveApi=true`: 2 tests de integración contra `https://www.speedrun.com/api/v1` (pasan).
 - `lintDebug` en todos los módulos: 0 errores.
 - `:app:assembleDebug`, `:app:assembleRelease` (R8) y `:app:bundleRelease`: correctos.
+
+## Auditoría visual (01/12/2026)
+
+Corregido tras revisar todas las pantallas en móvil pequeño, fuente 130 % y 200 %, tema claro y tablet:
+- Textos partidos a mitad de palabra (pestañas, etiquetas de estadísticas, botones): `FitText`
+  de una línea que reduce el tamaño en lugar de cortar.
+- Tiempos grandes recortados (detalle de run, revisión, timer, carriles de carrera): ajuste automático.
+- Timer en pantallas bajas: modo compacto (lista de segmentos siempre visible).
+- Ajustes: chips de idioma/tema aplastados → `FlowRow`.
+- Carril abandonado en carreras seguía contando: ahora muestra DNF.
+- Plurales correctos (runs, pendientes, golds, retos, segmentos, intentos, seguidos).
+- Textos en inglés sin traducir ("exactly 1", "Race", estado de run en avisos, "splits").
+- Títulos largos en barras superiores, placeholders de búsqueda en dos líneas, iniciales que
+  escalaban con la fuente del sistema, editor de splits apretado, configuración de carrera con estilo
+  antiguo, navegación visible en pantallas de detalle, contenido estirado en tablet.
 
 ## Pendiente de verificar en dispositivo
 

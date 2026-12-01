@@ -77,7 +77,9 @@ desde *Ajustes → Acerca de*.
 - **Competiciones**: retos con tiempo objetivo y plazo (automáticos si se vinculan a splits) e
   historial de carreras. Siempre marcados como resultados locales.
 
-Español e inglés · tema oscuro (por defecto) y claro · móvil y tablet (barra flotante / rail).
+Español e inglés · tema oscuro (por defecto) y claro · móvil y tablet (barra flotante / rail,
+contenido centrado con ancho máximo legible) · adaptada a pantallas pequeñas y fuente del sistema
+hasta 200 % (textos que se ajustan en lugar de cortarse, timer compacto).
 
 **Diseño propio**: tipografías Space Grotesk (títulos) y JetBrains Mono (tiempos), degradados
 violeta→turquesa, cabeceras con la portada difuminada, podio para el top 3, tarjetas con borde
@@ -95,6 +97,7 @@ resplandor cambia según vayas por delante, por detrás o en récord.
 ./gradlew test                        # tests unitarios, Room, Compose UI (Robolectric)
 ./gradlew :core:data:testDebugUnitTest -PliveApi=true   # integración con la API real
 ./gradlew lintDebug
+./gradlew :app:testDebugUnitTest -PuiAudit=true --tests '*ScreenAudit*'  # auditoría visual
 ./gradlew :app:connectedDebugAndroidTest                # requiere dispositivo/emulador
 ```
 
@@ -124,6 +127,12 @@ speedrun.com. La app nunca pide contraseñas.
 - [ARCHITECTURE.md](ARCHITECTURE.md) — módulos, capas, flujo de datos, decisiones.
 - [API_DOCUMENTATION.md](API_DOCUMENTATION.md) — endpoints usados, caché, límites, errores.
 - [ROADMAP.md](ROADMAP.md) — fases, estado verificado y limitaciones conocidas.
+
+## Auditoría visual
+
+`ScreenAuditTest` (opt-in con `-PuiAudit=true`) renderiza las 31 pantallas con datos de prueba en
+5 configuraciones (oscuro/EN 411×891, ES 360×640 con fuente 130 %, tema claro, tablet horizontal
+1280×800 y fuente 200 %) y guarda 113 capturas en `app/build/outputs/audit/<config>/`.
 
 ## Licencias y uso de datos
 

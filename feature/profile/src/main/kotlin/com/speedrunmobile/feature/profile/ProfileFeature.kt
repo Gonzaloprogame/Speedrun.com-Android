@@ -50,6 +50,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
@@ -204,7 +205,7 @@ fun ProfileScreen(navigator: AppNavigator, viewModel: ProfileViewModel = hiltVie
                     }
                 }
             }
-            item { Shortcut(Icons.Rounded.Favorite, Brush.linearGradient(listOf(Brand.Pink, Brand.Violet)), stringResource(R.string.profile_favorites), stringResource(R.string.profile_followed, counts.first, counts.second, counts.third)) { navigator.navigate(FavoritesRoute) } }
+            item { Shortcut(Icons.Rounded.Favorite, Brush.linearGradient(listOf(Brand.Pink, Brand.Violet)), stringResource(R.string.profile_favorites), stringResource(R.string.profile_followed, pluralStringResource(R.plurals.profile_followed_games, counts.first, counts.first), pluralStringResource(R.plurals.profile_followed_categories, counts.second, counts.second), pluralStringResource(R.plurals.profile_followed_runners, counts.third, counts.third))) { navigator.navigate(FavoritesRoute) } }
             item { Shortcut(Icons.Rounded.PersonSearch, Brand.primaryGradient, stringResource(R.string.profile_find_runners), null) { navigator.navigate(UserSearchRoute) } }
             item { Shortcut(Icons.Rounded.ViewList, Brush.linearGradient(listOf(Brand.Teal, Color(0xFF2F80FF))), stringResource(R.string.profile_splits), null) { navigator.navigate(SplitsListRoute) } }
             item { Shortcut(Icons.Rounded.BarChart, Brush.linearGradient(listOf(Color(0xFF2F80FF), Brand.Violet)), stringResource(R.string.profile_statistics), null) { navigator.navigate(StatisticsRoute) } }

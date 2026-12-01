@@ -1,5 +1,6 @@
 package com.speedrunmobile.feature.leaderboards
 
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -50,11 +51,11 @@ fun LeaderboardsHomeScreen(navigator: AppNavigator, viewModel: LeaderboardsHomeV
     val recent by viewModel.recentBoards.collectAsStateWithLifecycle()
     val picker by viewModel.picker.collectAsStateWithLifecycle()
 
-    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.lb_title)) }) }) { padding ->
+    Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.lb_title), maxLines = 1, overflow = TextOverflow.Ellipsis) }) }) { padding ->
         Column(Modifier.padding(padding).fillMaxSize()) {
             OutlinedTextField(
                 value = query, onValueChange = viewModel::onQuery,
-                placeholder = { Text(stringResource(R.string.lb_pick_hint)) },
+                placeholder = { Text(stringResource(R.string.lb_pick_hint), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 leadingIcon = { Icon(Icons.Rounded.Search, null) },
                 trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { viewModel.onQuery("") }) { Icon(Icons.Rounded.Close, stringResource(UiR.string.ui_clear)) } },
                 singleLine = true, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),

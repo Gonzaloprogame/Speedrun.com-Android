@@ -25,9 +25,15 @@
     <string name="timer_pace">Current pace</string>
     <string name="timer_attempts">Attempts: %1$d</string>
     <string name="timer_saved_pb">New personal best! 🏆</string>
-    <string name="timer_saved_golds">Attempt saved · %1$d new golds</string>
+    <plurals name="timer_saved_golds">
+        <item quantity="one">Attempt saved · %1$d new gold</item>
+        <item quantity="other">Attempt saved · %1$d new golds</item>
+    </plurals>
     <string name="timer_saved">Attempt saved</string>
-    <string name="timer_saved_challenge">%1$d challenge(s) completed!</string>
+    <plurals name="timer_saved_challenge">
+        <item quantity="one">%1$d challenge completed!</item>
+        <item quantity="other">%1$d challenges completed!</item>
+    </plurals>
     <string name="timer_multiplayer">Multiplayer race</string>
     <string name="timer_paused">Paused</string>
     <string name="timer_local_note">Local timer · results are not submitted to speedrun.com</string>
@@ -53,6 +59,9 @@
     <string name="race_team_time">Team time</string>
     <string name="race_saved">Race saved to Competitions</string>
     <string name="race_forfeited">Forfeited</string>
+    <string name="race_dnf">DNF</string>
+    <string name="race_more_segments">More splits</string>
+    <string name="race_fewer_segments">Fewer splits</string>
     <string name="race_pause_all">Pause all</string>
     <string name="race_resume_all">Resume all</string>
     <string name="race_reset_all">Reset</string>

@@ -79,7 +79,7 @@ object SampleData {
         GameSummary("sms", "Super Mario Sunshine", "sms", "", null, 2002),
     )
 
-    private val names = listOf("Suigi", "Weegee", "Kanno", "Cheese", "Dowsky", "Puncayshun", "Taihou", "Akira", "Xiah", "Liam")
+    private val names = listOf("Suigi", "Weegee", "Kanno", "Cheese", "Dowsky", "ExtremelyLongRunnerName_2026", "Taihou", "Akira", "Xiah", "Liam")
     val users = names.mapIndexed { i, n ->
         User(
             "u$i", n, null, "https://www.speedrun.com/users/$n", "user", "2019-05-0${i % 9 + 1}T00:00:00Z", "es", listOf("Spain", "Japan", "Canada", "USA", "France")[i % 5],
@@ -116,6 +116,49 @@ object SampleData {
         examiner = users[9], variables = listOf(platformVar),
     )
 }
+
+/** Extra sample data for screenshot audits. */
+fun SampleData.personalBests(): List<com.speedrunmobile.core.model.RankedRun> = (0 until 8).map { i ->
+    val d = runDetail(i)
+    com.speedrunmobile.core.model.RankedRun(listOf(1, 2, 3, 5, 12, 40, 1, 7)[i], d.run, d.game, ruleset, d.category, null)
+}
+
+fun SampleData.splitSet(): com.speedrunmobile.core.model.SplitSet {
+    val s = 1_000_000_000L
+    val segs = listOf("Bob-omb Battlefield" to (58L to 56L), "Whomp's Fortress" to (150L to 88L), "Jolly Roger Bay" to (225L to 72L), "Bowser in the Dark World" to (300L to 70L), "Bowser in the Fire Sea and the very long segment name" to (420L to 115L))
+    return com.speedrunmobile.core.model.SplitSet(
+        1, "SM64 16 Star (RTA)", "Super Mario 64", "16 Star", null, null, 0, 42,
+        segs.mapIndexed { i, (n, t) -> com.speedrunmobile.core.model.Segment(i + 1L, n, i, t.first * s, t.second * s) }, 0, 0,
+    )
+}
+
+fun SampleData.attempts(): List<com.speedrunmobile.core.model.Attempt> {
+    val s = 1_000_000_000L
+    val rnd = java.util.Random(7)
+    return (0 until 30).map { a ->
+        val finished = a % 4 != 1
+        var cum = 0L
+        val segs = (0 until 5).map { i ->
+            val base = listOf(58L, 92L, 75L, 76L, 120L)[i]
+            val t = (base + rnd.nextInt(10)) * s
+            val reached = finished || i < 3
+            if (reached) cum += t
+            com.speedrunmobile.core.model.AttemptSegmentTime(i + 1L, i, if (reached) t else null, if (reached) cum else null)
+        }
+        com.speedrunmobile.core.model.Attempt(a + 1L, 1, 1_700_000_000_000L + a * 86_400_000L, 1_700_000_000_000L + a * 86_400_000L + 600_000, finished, if (finished) cum else null, 0, segs, false)
+    }
+}
+
+fun SampleData.races(): List<com.speedrunmobile.core.model.Race> = listOf(
+    com.speedrunmobile.core.model.Race(
+        1, "Friday night race", com.speedrunmobile.core.model.RaceMode.COMPETITIVE, 1_764_000_000_000L, listOf("Stage 1", "Stage 2"),
+        listOf(
+            com.speedrunmobile.core.model.RaceParticipant(0, "Ana", 95_400_000_000L, listOf(40_000_000_000L, 95_400_000_000L), false, 1),
+            com.speedrunmobile.core.model.RaceParticipant(1, "Luis", 101_200_000_000L, listOf(42_000_000_000L, 101_200_000_000L), false, 2),
+            com.speedrunmobile.core.model.RaceParticipant(2, "ExtremelyLongPlayerName", null, listOf(45_000_000_000L), true, null),
+        ),
+    ),
+)
 
 class FakeRunRepository(var details: List<RunDetail> = (0 until 12).map { SampleData.runDetail(it) }) : RunRepository {
     override suspend fun getRun(id: String, forceRefresh: Boolean): Resource<RunDetail> =

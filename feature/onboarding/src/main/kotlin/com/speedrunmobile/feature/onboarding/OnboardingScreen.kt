@@ -63,6 +63,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -98,8 +100,8 @@ private const val PAGES = 4
 
 /** First-launch introduction: welcome + language, how it works, toolkit, account linking. */
 @Composable
-fun OnboardingScreen(onOpenUrl: (String) -> Unit, viewModel: OnboardingViewModel = hiltViewModel()) {
-    val pager = rememberPagerState { PAGES }
+fun OnboardingScreen(onOpenUrl: (String) -> Unit, viewModel: OnboardingViewModel = hiltViewModel(), initialPage: Int = 0) {
+    val pager = rememberPagerState(initialPage = initialPage.coerceIn(0, PAGES - 1)) { PAGES }
     val scope = rememberCoroutineScope()
     val language by viewModel.language.collectAsStateWithLifecycle()
     val link by viewModel.link.collectAsStateWithLifecycle()
@@ -178,12 +180,16 @@ private fun PageDots(current: Int, modifier: Modifier) {
 /** Big icon with a soft halo, used as page illustration. */
 @Composable
 private fun Illustration(icon: ImageVector, brush: Brush, satellites: List<Pair<ImageVector, Brush>> = emptyList()) {
-    Box(Modifier.fillMaxWidth().height(190.dp), contentAlignment = Alignment.Center) {
-        Box(Modifier.size(180.dp).clip(CircleShape).background(Brush.radialGradient(listOf(Brand.Violet.copy(alpha = 0.25f), Color.Transparent))))
-        GradientIcon(icon, brush, size = 108.dp)
-        satellites.getOrNull(0)?.let { (i, b) -> GradientIcon(i, b, Modifier.align(Alignment.TopStart).padding(start = 48.dp, top = 18.dp), size = 46.dp) }
-        satellites.getOrNull(1)?.let { (i, b) -> GradientIcon(i, b, Modifier.align(Alignment.BottomEnd).padding(end = 44.dp, bottom = 14.dp), size = 52.dp) }
-        satellites.getOrNull(2)?.let { (i, b) -> GradientIcon(i, b, Modifier.align(Alignment.TopEnd).padding(end = 60.dp, top = 6.dp), size = 36.dp) }
+    // Smaller on short screens / large fonts so the language choice and the text stay visible
+    // without scrolling past a decorative image.
+    val config = LocalConfiguration.current
+    val k = if (config.screenHeightDp < 700 || LocalDensity.current.fontScale > 1.3f) 0.62f else 1f
+    Box(Modifier.fillMaxWidth().height(190.dp * k), contentAlignment = Alignment.Center) {
+        Box(Modifier.size(180.dp * k).clip(CircleShape).background(Brush.radialGradient(listOf(Brand.Violet.copy(alpha = 0.25f), Color.Transparent))))
+        GradientIcon(icon, brush, size = 108.dp * k)
+        satellites.getOrNull(0)?.let { (i, b) -> GradientIcon(i, b, Modifier.align(Alignment.TopStart).padding(start = 48.dp, top = 18.dp * k), size = 46.dp * k) }
+        satellites.getOrNull(1)?.let { (i, b) -> GradientIcon(i, b, Modifier.align(Alignment.BottomEnd).padding(end = 44.dp, bottom = 14.dp * k), size = 52.dp * k) }
+        satellites.getOrNull(2)?.let { (i, b) -> GradientIcon(i, b, Modifier.align(Alignment.TopEnd).padding(end = 60.dp, top = 6.dp * k), size = 36.dp * k) }
     }
 }
 

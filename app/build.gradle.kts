@@ -114,4 +114,12 @@ dependencies {
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(projects.core.testing)
+    testImplementation(libs.androidx.work.testing)
+    testImplementation(libs.androidx.navigation.testing)
+}
+
+// Visual audit of every screen (slow, opt-in): ./gradlew :app:testDebugUnitTest -PuiAudit=true --tests '*ScreenAudit*'
+tasks.withType<Test>().configureEach {
+    systemProperty("uiAudit", (project.findProperty("uiAudit") ?: "false").toString())
 }

@@ -95,12 +95,12 @@ import com.speedrunmobile.core.ui.R as UiR
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun GameDetailScreen(navigator: AppNavigator, viewModel: GameDetailViewModel = hiltViewModel()) {
+fun GameDetailScreen(navigator: AppNavigator, viewModel: GameDetailViewModel = hiltViewModel(), initialTab: Int = 0) {
     val state by viewModel.game.collectAsStateWithLifecycle()
     val favorite by viewModel.favorite.collectAsStateWithLifecycle()
     val records by viewModel.records.collectAsStateWithLifecycle()
     val canModerate by viewModel.canModerate.collectAsStateWithLifecycle()
-    var tab by rememberSaveable { mutableIntStateOf(0) }
+    var tab by rememberSaveable { mutableIntStateOf(initialTab) }
     var levelSheet by rememberSaveable { mutableStateOf<String?>(null) }
     val game = (state as? LoadState.Content)?.data
     val listState = rememberLazyListState()
@@ -130,7 +130,7 @@ fun GameDetailScreen(navigator: AppNavigator, viewModel: GameDetailViewModel = h
                     item {
                         val tabs = listOf(R.string.games_tab_overview, R.string.games_tab_categories, R.string.games_tab_levels, R.string.games_tab_variables, R.string.games_tab_records)
                         ScrollableTabRow(selectedTabIndex = tab, edgePadding = 16.dp, containerColor = Color.Transparent, divider = {}) {
-                            tabs.forEachIndexed { i, t -> Tab(selected = tab == i, onClick = { tab = i }, text = { Text(stringResource(t), style = MaterialTheme.typography.titleSmall) }) }
+                            tabs.forEachIndexed { i, t -> Tab(selected = tab == i, onClick = { tab = i }, text = { Text(stringResource(t), style = MaterialTheme.typography.titleSmall, maxLines = 1, softWrap = false) }) }
                         }
                     }
                     when (tab) {

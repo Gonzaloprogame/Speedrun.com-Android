@@ -2,7 +2,10 @@
 <resources>
     <string name="mod_overline">Moderation</string>
     <string name="mod_title">Pending runs</string>
-    <string name="mod_pending_count">%1$d pending</string>
+    <plurals name="mod_pending_count">
+        <item quantity="one">%1$d pending</item>
+        <item quantity="other">%1$d pending</item>
+    </plurals>
     <string name="mod_all_categories">All categories</string>
     <string name="mod_role_moderator">Moderator</string>
     <string name="mod_role_super">Super moderator</string>
@@ -70,4 +73,5 @@
     <string name="mod_unknown_moderator">a former moderator</string>
     <string name="mod_none_assigned_title">Nothing assigned here</string>
     <string name="mod_none_assigned_msg">No pending runs are assigned to this moderator right now.</string>
+    <string name="mod_splits">Splits</string>
 </resources>

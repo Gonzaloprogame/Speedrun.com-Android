@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -49,6 +50,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -90,7 +92,7 @@ fun SplitsListScreen(navigator: AppNavigator, viewModel: SplitsListViewModel = h
         viewModel.events.collect { e ->
             snackbar.showSnackbar(
                 when (e) {
-                    is SplitsEvent.Imported -> context.getString(R.string.splits_imported, e.name, e.attempts)
+                    is SplitsEvent.Imported -> context.resources.getQuantityString(R.plurals.splits_imported, e.attempts, e.name, e.attempts)
                     SplitsEvent.Exported -> context.getString(R.string.splits_exported)
                     is SplitsEvent.Error -> context.getString(R.string.splits_import_error, e.message ?: "?")
                     SplitsEvent.TooBig -> context.getString(R.string.splits_file_too_big)
@@ -102,7 +104,7 @@ fun SplitsListScreen(navigator: AppNavigator, viewModel: SplitsListViewModel = h
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.splits_title)) },
+                title = { Text(stringResource(R.string.splits_title), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = { BackButton(navigator::back) },
                 actions = {
                     IconButton(onClick = { importLauncher.launch(arrayOf("*/*")) }) { Icon(Icons.Rounded.FileDownload, stringResource(R.string.splits_import)) }
@@ -156,7 +158,7 @@ private fun SplitSetCard(set: SplitSet, onRun: () -> Unit, onEdit: () -> Unit, o
             Column(Modifier.weight(1f)) {
                 Text(set.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 Text(listOf(set.gameName, set.categoryName).filter { it.isNotBlank() }.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                Text(stringResource(R.string.splits_summary, set.segments.size, set.attemptCount), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(pluralStringResource(R.plurals.splits_segments, set.segments.size, set.segments.size) + " · " + pluralStringResource(R.plurals.splits_attempts, set.attemptCount, set.attemptCount), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             Column(horizontalAlignment = Alignment.End) {
                 set.pbNanos?.let { Text(stringResource(R.string.splits_pb, TimeFormat.formatTimer(it, 2)), style = TimerTextStyles.Row) }
@@ -185,7 +187,7 @@ fun SplitEditorScreen(navigator: AppNavigator, viewModel: SplitEditorViewModel =
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(if (viewModel.isNew) R.string.editor_title_new else R.string.editor_title_edit)) },
+                title = { Text(stringResource(if (viewModel.isNew) R.string.editor_title_new else R.string.editor_title_edit), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = { IconButton(onClick = navigator::back) { Icon(Icons.Rounded.Close, stringResource(UiR.string.ui_cancel)) } },
                 actions = { IconButton(onClick = viewModel::save) { Icon(Icons.Rounded.Check, stringResource(UiR.string.ui_save)) } },
             )
@@ -217,26 +219,33 @@ fun SplitEditorScreen(navigator: AppNavigator, viewModel: SplitEditorViewModel =
             }
             itemsIndexed(st.segments, key = { _, s -> s.key }) { index, seg ->
                 SrCard(Modifier.fillMaxWidth(), contentPadding = PaddingValues(12.dp)) {
+                    // Header with the actions, then a full-width name field: the name keeps
+                    // enough room on narrow screens instead of sharing a row with three buttons.
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        OutlinedTextField(
-                            seg.name, { v -> viewModel.updateSegment(seg.key) { it.copy(name = v.take(80)) } },
-                            label = { Text(stringResource(R.string.editor_segment_name, index + 1)) }, singleLine = true,
-                            isError = st.showErrors && seg.name.isBlank(), modifier = Modifier.weight(1f),
+                        Text(
+                            stringResource(R.string.editor_segment_name, index + 1), style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.secondary, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis,
                         )
                         IconButton(onClick = { viewModel.move(seg.key, -1) }, enabled = index > 0) { Icon(Icons.Rounded.ArrowUpward, stringResource(R.string.editor_move_up)) }
                         IconButton(onClick = { viewModel.move(seg.key, 1) }, enabled = index < st.segments.lastIndex) { Icon(Icons.Rounded.ArrowDownward, stringResource(R.string.editor_move_down)) }
                         IconButton(onClick = { viewModel.removeSegment(seg.key) }) { Icon(Icons.Rounded.Close, stringResource(R.string.editor_remove)) }
                     }
+                    OutlinedTextField(
+                        seg.name, { v -> viewModel.updateSegment(seg.key) { it.copy(name = v.take(80)) } },
+                        label = { Text(stringResource(R.string.editor_name)) }, singleLine = true,
+                        isError = st.showErrors && seg.name.isBlank(), modifier = Modifier.fillMaxWidth(),
+                    )
+                    Spacer(Modifier.height(6.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         val pbOk = viewModel.isTimeValid(seg.pbText)
                         val bestOk = viewModel.isTimeValid(seg.bestText)
                         OutlinedTextField(
                             seg.pbText, { v -> viewModel.updateSegment(seg.key) { it.copy(pbText = v.take(16)) } },
-                            label = { Text(stringResource(R.string.editor_pb_split)) }, singleLine = true, isError = !pbOk, modifier = Modifier.weight(1f),
+                            label = { Text(stringResource(R.string.editor_pb_split), maxLines = 1, overflow = TextOverflow.Ellipsis) }, singleLine = true, isError = !pbOk, modifier = Modifier.weight(1f),
                         )
                         OutlinedTextField(
                             seg.bestText, { v -> viewModel.updateSegment(seg.key) { it.copy(bestText = v.take(16)) } },
-                            label = { Text(stringResource(R.string.editor_best_segment)) }, singleLine = true, isError = !bestOk, modifier = Modifier.weight(1f),
+                            label = { Text(stringResource(R.string.editor_best_segment), maxLines = 1, overflow = TextOverflow.Ellipsis) }, singleLine = true, isError = !bestOk, modifier = Modifier.weight(1f),
                         )
                     }
                 }

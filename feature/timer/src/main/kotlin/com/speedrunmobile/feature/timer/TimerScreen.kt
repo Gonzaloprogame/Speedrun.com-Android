@@ -17,6 +17,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -66,14 +68,19 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.speedrunmobile.core.designsystem.component.FitText
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.speedrunmobile.core.common.TimeFormat
@@ -123,9 +130,9 @@ fun TimerScreen(navigator: AppNavigator, viewModel: TimerViewModel = hiltViewMod
     }
 
     val savedPb = stringResource(R.string.timer_saved_pb)
-    val savedGolds = saved?.let { stringResource(R.string.timer_saved_golds, it.newGolds) }
+    val savedGolds = saved?.let { pluralStringResource(R.plurals.timer_saved_golds, it.newGolds, it.newGolds) }
     val savedPlain = stringResource(R.string.timer_saved)
-    val savedChallenges = saved?.let { stringResource(R.string.timer_saved_challenge, it.challengesCompleted) }
+    val savedChallenges = saved?.let { pluralStringResource(R.plurals.timer_saved_challenge, it.challengesCompleted, it.challengesCompleted) }
     LaunchedEffect(saved) {
         val s = saved ?: return@LaunchedEffect
         val msg = buildString {
@@ -174,7 +181,12 @@ fun TimerScreen(navigator: AppNavigator, viewModel: TimerViewModel = hiltViewMod
         },
         snackbarHost = { SnackbarHost(snackbar) },
     ) { padding ->
-        Column(Modifier.padding(padding).fillMaxSize()) {
+      BoxWithConstraints(Modifier.padding(padding).fillMaxSize()) {
+        // Compact layout for short screens / large fonts: smaller time and button, fewer info
+        // lines, so the segment list keeps a usable height instead of collapsing to zero.
+        val fontScale = LocalDensity.current.fontScale
+        val compact = maxHeight < 620.dp || (fontScale > 1.25f && maxHeight < 900.dp)
+        Column(Modifier.fillMaxSize()) {
             if (hasSplits) {
                 Text(
                     stringResource(if (comparison == Comparison.PERSONAL_BEST) R.string.timer_vs_pb else R.string.timer_vs_best),
@@ -187,7 +199,7 @@ fun TimerScreen(navigator: AppNavigator, viewModel: TimerViewModel = hiltViewMod
                 }
                 LazyColumn(
                     state = listState,
-                    modifier = Modifier.weight(1f).padding(horizontal = 12.dp, vertical = 6.dp)
+                    modifier = Modifier.weight(1f).heightIn(min = if (compact) 0.dp else 120.dp).padding(horizontal = 12.dp, vertical = 6.dp)
                         .clip(MaterialTheme.shapes.large)
                         .background(MaterialTheme.colorScheme.surfaceContainerLow)
                         .border(1.dp, glassBorder(), MaterialTheme.shapes.large),
@@ -233,17 +245,22 @@ fun TimerScreen(navigator: AppNavigator, viewModel: TimerViewModel = hiltViewMod
                         if (state.phase == TimerPhase.RUNNING && prefs.timerHaptics) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                         viewModel.primary()
                     }
-                    .padding(horizontal = 16.dp, vertical = 8.dp)
+                    .padding(horizontal = 16.dp, vertical = if (compact) 2.dp else 8.dp)
                     .semantics { contentDescription = timerLabel },
                 horizontalAlignment = Alignment.End,
             ) {
                 if (state.phase == TimerPhase.PAUSED) Text(stringResource(R.string.timer_paused), style = MaterialTheme.typography.labelLarge, color = c.pending)
-                Text(timerLabel, style = TimerTextStyles.Main, color = timeColor, maxLines = 1)
+                // Shrinks to fit long times (1:23:45.67) on narrow screens instead of clipping.
+                FitText(
+                    timerLabel,
+                    style = if (compact) TimerTextStyles.Main.copy(fontSize = 44.sp) else TimerTextStyles.Main,
+                    color = timeColor, minFontSize = 24.sp,
+                )
                 if (hasSplits && state.isActive) {
                     Text(stringResource(R.string.timer_segment) + "  " + TimeFormat.formatTimer(summary.currentSegmentNanos, 1), style = TimerTextStyles.Row, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            if (hasSplits) InfoPanel(summary.previousSegmentDeltaNanos, summary.pbNanos, summary.sumOfBestNanos, summary.bestPossibleNanos, summary.currentPaceNanos, decimals, set?.attemptCount ?: 0)
+            if (hasSplits) InfoPanel(summary.previousSegmentDeltaNanos, summary.pbNanos, summary.sumOfBestNanos, summary.bestPossibleNanos, summary.currentPaceNanos, decimals, set?.attemptCount ?: 0, compact)
             Controls(
                 phase = state.phase,
                 canUndo = state.splits.isNotEmpty(),
@@ -256,9 +273,15 @@ fun TimerScreen(navigator: AppNavigator, viewModel: TimerViewModel = hiltViewMod
                 onUndo = viewModel::undo,
                 onSkip = viewModel::skip,
                 onReset = { if (state.phase == TimerPhase.NOT_STARTED) Unit else confirmReset = true },
+                compact = compact,
             )
-            Text(stringResource(R.string.timer_local_note), style = MaterialTheme.typography.labelSmall, color = SpeedrunTheme.colors.local, modifier = Modifier.align(Alignment.CenterHorizontally).padding(bottom = 6.dp))
+            Text(
+                stringResource(R.string.timer_local_note), style = MaterialTheme.typography.labelSmall, color = SpeedrunTheme.colors.local,
+                textAlign = TextAlign.Center, maxLines = 2, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 6.dp),
+            )
         }
+      }
     }
 
     if (confirmReset) {
@@ -296,7 +319,7 @@ private fun SegmentLine(row: SegmentRow, decimals: Int) {
         Text(
             when {
                 row.isSkipped -> "—"
-                shown != null -> TimeFormat.formatTimer(shown, if (row.splitNanos != null) decimals.coerceAtMost(2) else 0)
+                shown != null -> TimeFormat.formatTimer(shown, decimals.coerceAtMost(2))
                 else -> "-"
             },
             style = TimerTextStyles.Row,
@@ -306,7 +329,7 @@ private fun SegmentLine(row: SegmentRow, decimals: Int) {
 }
 
 @Composable
-private fun InfoPanel(prevDelta: Long?, pb: Long?, sob: Long?, bpt: Long?, pace: Long?, decimals: Int, attempts: Int) {
+private fun InfoPanel(prevDelta: Long?, pb: Long?, sob: Long?, bpt: Long?, pace: Long?, decimals: Int, attempts: Int, compact: Boolean) {
     val c = SpeedrunTheme.colors
     Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
         @Composable
@@ -319,6 +342,7 @@ private fun InfoPanel(prevDelta: Long?, pb: Long?, sob: Long?, bpt: Long?, pace:
         line(stringResource(R.string.timer_prev_segment), prevDelta?.let { TimeFormat.formatDelta(it, 1) }, if ((prevDelta ?: 0) < 0) c.ahead else if ((prevDelta ?: 0) > 0) c.behind else MaterialTheme.colorScheme.onSurface)
         line(stringResource(R.string.timer_pb), pb?.let { TimeFormat.formatTimer(it, decimals) })
         line(stringResource(R.string.timer_sob), sob?.let { TimeFormat.formatTimer(it, decimals) }, c.gold)
+        if (compact) return@Column
         line(stringResource(R.string.timer_bpt), bpt?.let { TimeFormat.formatTimer(it, decimals) })
         line(stringResource(R.string.timer_pace), pace?.let { TimeFormat.formatTimer(it, decimals) })
         Text(stringResource(R.string.timer_attempts, attempts), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -335,8 +359,9 @@ private fun Controls(
     onUndo: () -> Unit,
     onSkip: () -> Unit,
     onReset: () -> Unit,
+    compact: Boolean,
 ) {
-    Column(Modifier.fillMaxWidth().padding(16.dp)) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = if (compact) 6.dp else 16.dp)) {
         GradientButton(
             text = stringResource(
                 when (phase) {
@@ -350,10 +375,10 @@ private fun Controls(
             enabled = phase != TimerPhase.FINISHED,
             brush = if (phase == TimerPhase.NOT_STARTED || phase == TimerPhase.PAUSED) Brush.linearGradient(listOf(Brand.Teal, Color(0xFF2F80FF))) else Brand.primaryGradient,
             modifier = Modifier.fillMaxWidth(),
-            height = 84.dp,
+            height = if (compact) 60.dp else 84.dp,
             textStyle = MaterialTheme.typography.headlineSmall,
         )
-        Spacer(Modifier.height(12.dp))
+        Spacer(Modifier.height(if (compact) 4.dp else 12.dp))
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
             FilledTonalIconButton(onClick = onPause, enabled = phase == TimerPhase.RUNNING || phase == TimerPhase.PAUSED) {
                 Icon(if (phase == TimerPhase.PAUSED) Icons.Rounded.PlayArrow else Icons.Rounded.Pause, stringResource(if (phase == TimerPhase.PAUSED) R.string.timer_resume else R.string.timer_pause))

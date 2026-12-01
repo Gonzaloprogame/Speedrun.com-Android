@@ -1,5 +1,6 @@
 package com.speedrunmobile.feature.moderation
 
+import com.speedrunmobile.core.designsystem.component.FitText
 import androidx.compose.foundation.background
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.icons.rounded.Block
@@ -48,6 +49,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -140,8 +142,8 @@ fun ModerationQueueScreen(navigator: AppNavigator, viewModel: ModerationQueueVie
                     }
                     item {
                         SecondaryTabRow(selectedTabIndex = tab.ordinal, containerColor = Color.Transparent, modifier = Modifier.padding(top = 8.dp)) {
-                            Tab(selected = tab == ModerationTab.PENDING, onClick = { viewModel.selectTab(ModerationTab.PENDING) }, text = { Text(stringResource(R.string.mod_tab_pending)) })
-                            Tab(selected = tab == ModerationTab.REVIEWED, onClick = { viewModel.selectTab(ModerationTab.REVIEWED) }, text = { Text(stringResource(R.string.mod_tab_reviewed)) })
+                            Tab(selected = tab == ModerationTab.PENDING, onClick = { viewModel.selectTab(ModerationTab.PENDING) }, text = { FitText(stringResource(R.string.mod_tab_pending)) })
+                            Tab(selected = tab == ModerationTab.REVIEWED, onClick = { viewModel.selectTab(ModerationTab.REVIEWED) }, text = { FitText(stringResource(R.string.mod_tab_reviewed)) })
                         }
                     }
                     if (categories.size > 1 && tab == ModerationTab.PENDING) {
@@ -169,7 +171,7 @@ fun ModerationQueueScreen(navigator: AppNavigator, viewModel: ModerationQueueVie
                         }
                         item {
                             Row(Modifier.padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                                if (!queue.loadingInitial) Pill(stringResource(R.string.mod_pending_count, queue.items.size) + if (!queue.endReached) "+" else "", Brand.Pink)
+                                if (!queue.loadingInitial) Pill(pluralStringResource(R.plurals.mod_pending_count, queue.items.size, queue.items.size) + if (!queue.endReached) "+" else "", Brand.Pink)
                                 FreshnessBanner(queue.freshness, onRefresh = viewModel::refresh)
                             }
                         }

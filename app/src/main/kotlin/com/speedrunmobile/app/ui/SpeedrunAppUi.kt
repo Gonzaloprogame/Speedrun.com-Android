@@ -1,6 +1,10 @@
 package com.speedrunmobile.app.ui
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,7 +30,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -70,6 +76,8 @@ private data class TopLevel(
     val selectedIcon: ImageVector,
 )
 
+private val MAX_CONTENT_WIDTH = 840.dp
+
 private val topLevels = listOf(
     TopLevel(HomeRoute, HomeRoute::class, R.string.nav_home, Icons.Outlined.Home, Icons.Rounded.Home),
     TopLevel(GamesRoute, GamesRoute::class, R.string.nav_games, Icons.Outlined.SportsEsports, Icons.Rounded.SportsEsports),
@@ -97,42 +105,18 @@ fun SpeedrunAppUi(navController: NavHostController = rememberNavController()) {
         }
     }
 
-    Scaffold(
-        contentWindowInsets = WindowInsets(0),
-        bottomBar = {
-            if (!wide) {
-                FloatingNavBar(
-                    topLevels.map { item ->
-                        NavItem(
-                            label = stringResource(item.label), icon = item.icon, selectedIcon = item.selectedIcon,
-                            selected = destination?.hierarchy?.any { it.hasRoute(item.routeClass) } == true,
-                            onClick = { select(item) },
-                        )
-                    },
-                )
-            }
-        },
-    ) { padding ->
-        // consumeWindowInsets: inner screens must not add the navigation-bar inset a second time.
-        Row(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
-            if (wide) {
-                NavigationRail(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
-                    topLevels.forEach { item ->
-                        val selected = destination?.hierarchy?.any { it.hasRoute(item.routeClass) } == true
-                        NavigationRailItem(
-                            selected = selected,
-                            onClick = { select(item) },
-                            icon = { Icon(if (selected) item.selectedIcon else item.icon, contentDescription = null) },
-                            label = { Text(stringResource(item.label)) },
-                            colors = NavigationRailItemDefaults.colors(
-                                selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
-                            ),
-                        )
-                    }
-                }
-            }
-            NavHost(navController = navController, startDestination = HomeRoute, modifier = Modifier.weight(1f)) {
+    val items = topLevels.map { item ->
+        NavItem(
+            label = stringResource(item.label), icon = item.icon, selectedIcon = item.selectedIcon,
+            selected = destination?.hierarchy?.any { it.hasRoute(item.routeClass) } == true,
+            onClick = { select(item) },
+        )
+    }
+    // Navigation is only shown on the five top-level destinations; detail screens get the full
+    // height (and screens with their own bottom action bar, like run review, don't stack two bars).
+    val onTopLevel = destination == null || items.any { it.selected }
+    AppScaffold(items = items, showNavigation = onTopLevel, wide = wide) { contentModifier ->
+            NavHost(navController = navController, startDestination = HomeRoute, modifier = contentModifier) {
                 homeGraph(navigator)
                 gamesGraph(navigator)
                 categoriesGraph(navigator)
@@ -148,6 +132,49 @@ fun SpeedrunAppUi(navController: NavHostController = rememberNavController()) {
                 statisticsGraph(navigator)
                 competitionsGraph(navigator)
                 moderationGraph(navigator)
+            }
+    }
+}
+
+/**
+ * Shared shell: floating bottom bar on phones, navigation rail on wide screens (>= 600dp).
+ * [content] receives the modifier to apply to the destination container.
+ */
+@Composable
+fun AppScaffold(
+    items: List<NavItem>,
+    showNavigation: Boolean,
+    wide: Boolean,
+    content: @Composable (Modifier) -> Unit,
+) {
+    Scaffold(
+        contentWindowInsets = WindowInsets(0),
+        bottomBar = { if (!wide && showNavigation) FloatingNavBar(items) },
+    ) { padding ->
+        // consumeWindowInsets: inner screens must not add the navigation-bar inset a second time.
+        Row(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
+            if (wide && showNavigation) {
+                NavigationRail(containerColor = MaterialTheme.colorScheme.surfaceContainerLow) {
+                    Spacer(Modifier.weight(1f))
+                    items.forEach { item ->
+                        NavigationRailItem(
+                            selected = item.selected,
+                            onClick = item.onClick,
+                            icon = { Icon(if (item.selected) item.selectedIcon else item.icon, contentDescription = null) },
+                            label = { Text(item.label, maxLines = 1) },
+                            colors = NavigationRailItemDefaults.colors(
+                                selectedIconColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                                indicatorColor = MaterialTheme.colorScheme.primaryContainer,
+                            ),
+                        )
+                    }
+                    Spacer(Modifier.weight(1f))
+                }
+            }
+            // On tablets the content is centered with a readable maximum width instead of
+            // stretching lists, forms and hero headers across the whole landscape screen.
+            Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.TopCenter) {
+                content(if (wide) Modifier.widthIn(max = MAX_CONTENT_WIDTH).fillMaxSize() else Modifier.fillMaxSize())
             }
         }
     }

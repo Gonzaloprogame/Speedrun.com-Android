@@ -97,5 +97,6 @@ run 30 min, usuario 1 h, PBs 15 min, plataformas/regiones 7 días, perfil 10 min
 | Red con respuestas reales capturadas, MockWebServer, interceptores | `core/network/src/test` |
 | Caché, deduplicación, rastreador de seguimiento, Room en memoria (Robolectric) | `core/data/src/test` |
 | Integración con la API real (opt-in `-PliveApi=true`) | `core/data/.../LiveApiIntegrationTest.kt` |
-| UI Compose (Robolectric) con capturas | `feature/timer`, `feature/leaderboards` |
+| UI Compose (Robolectric) con capturas | `feature/*/src/test` |
+| Auditoría visual de todas las pantallas (opt-in `-PuiAudit=true`) | `app/src/test/.../audit/ScreenAuditTest.kt` |
 | Instrumentada (dispositivo) | `app/src/androidTest` |

@@ -42,6 +42,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.speedrunmobile.core.common.TimeFormat
@@ -50,6 +51,7 @@ import com.speedrunmobile.core.designsystem.component.Pill
 import com.speedrunmobile.core.designsystem.component.RemoteImage
 import com.speedrunmobile.core.designsystem.component.SectionHeader
 import com.speedrunmobile.core.designsystem.component.SrCard
+import com.speedrunmobile.core.designsystem.component.FitText
 import com.speedrunmobile.core.designsystem.theme.TimerTextStyles
 import com.speedrunmobile.core.model.Player
 import com.speedrunmobile.core.model.RunDetail
@@ -111,10 +113,10 @@ private fun RunContent(d: RunDetail, freshness: com.speedrunmobile.core.ui.Fresh
                         }
                     }
                     Spacer(Modifier.height(14.dp))
-                    Text(
+                    FitText(
                         TimeFormat.formatMillis(run.times.primaryMillis, showMs || run.times.primaryMillis % 1000 != 0L),
                         style = TimerTextStyles.Main.copy(fontSize = TimerTextStyles.Main.fontSize * 0.85f, brush = Brand.primaryGradient),
-                        maxLines = 1,
+                        minFontSize = 24.sp,
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                         Pill(run.status.type.label(), run.status.type.color())
@@ -152,7 +154,7 @@ private fun RunContent(d: RunDetail, freshness: com.speedrunmobile.core.ui.Fresh
                 InfoRow(stringResource(R.string.run_platform), d.platform?.name ?: run.platformId ?: "—")
                 InfoRow(stringResource(R.string.run_region), d.region?.name ?: run.regionId ?: "—")
                 InfoRow(stringResource(R.string.run_emulator), if (run.emulated) yes else no)
-                d.game?.let { g -> InfoRow(g.name, stringResource(UiR.string.ui_more), onClick = { navigator.navigate(GameDetailRoute(g.id)) }) }
+                d.game?.let { g -> InfoRow(stringResource(R.string.run_game), g.name + " ›", onClick = { navigator.navigate(GameDetailRoute(g.id)) }) }
             }
         }
         if (run.values.isNotEmpty()) {

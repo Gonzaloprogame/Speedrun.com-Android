@@ -36,7 +36,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.speedrunmobile.core.designsystem.component.FitText
 import com.speedrunmobile.core.designsystem.theme.Brand
+import androidx.compose.ui.unit.sp
 import com.speedrunmobile.core.designsystem.theme.glassBorder
 
 data class NavItem(val label: String, val icon: ImageVector, val selectedIcon: ImageVector, val selected: Boolean, val onClick: () -> Unit)
@@ -83,6 +85,6 @@ private fun NavCell(item: NavItem, modifier: Modifier) {
             )
         }
         Spacer(Modifier.height(4.dp))
-        Text(item.label, style = MaterialTheme.typography.labelSmall, color = labelColor, maxLines = 1)
+        FitText(item.label, style = MaterialTheme.typography.labelSmall, color = labelColor, minFontSize = 7.sp, modifier = Modifier.padding(horizontal = 2.dp))
     }
 }
