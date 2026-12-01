@@ -47,4 +47,5 @@
     <string name="set_license_link">View CC BY-NC 4.0 license</string>
     <string name="set_api_docs">speedrun.com API documentation</string>
     <string name="set_show_intro">Show the introduction again</string>
+    <string name="set_privacy_policy">Privacy policy</string>
 </resources>

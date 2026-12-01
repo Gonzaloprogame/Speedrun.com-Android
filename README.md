@@ -7,6 +7,13 @@ para practicar (cronómetro con splits, estadísticas, retos y carreras locales)
 > Proyecto independiente. No está afiliado ni respaldado por speedrun.com. Los datos de la API se
 > publican bajo **CC BY-NC 4.0**; imágenes y vídeos pertenecen a sus propietarios.
 
+## Descargar
+
+La app se distribuye como **APK firmado en [GitHub Releases](../../releases)** (Android 8.0 o
+superior): descarga `SpeedrunMobile-<versión>.apk`, ábrelo y permite *Instalar apps desconocidas*
+cuando Android lo pida. Las actualizaciones se instalan encima conservando tus datos. Cómo publicar
+una versión: [docs/RELEASING.md](docs/RELEASING.md).
+
 | Inicio | Inicio (claro) | Juegos | Ficha de juego |
 |---|---|---|---|
 | ![Home](docs/screenshots/home_dark.png) | ![Home claro](docs/screenshots/home_light.png) | ![Juegos](docs/screenshots/games_catalog.png) | ![Juego](docs/screenshots/game_detail.png) |
@@ -103,8 +110,9 @@ resplandor cambia según vayas por delante, por detrás o en récord.
 
 ### Firma de release
 
-El AAB/APK de release se genera **sin firmar** salvo que exista `keystore.properties` (no
-versionado) en la raíz:
+El APK/AAB de release se firma si existe `keystore.properties` (no versionado) en la raíz; si no,
+se genera sin firmar. Las releases de GitHub se firman en CI con secretos del repositorio
+(ver [docs/RELEASING.md](docs/RELEASING.md)):
 
 ```properties
 storeFile=release.keystore
@@ -127,6 +135,12 @@ speedrun.com. La app nunca pide contraseñas.
 - [ARCHITECTURE.md](ARCHITECTURE.md) — módulos, capas, flujo de datos, decisiones.
 - [API_DOCUMENTATION.md](API_DOCUMENTATION.md) — endpoints usados, caché, límites, errores.
 - [ROADMAP.md](ROADMAP.md) — fases, estado verificado y limitaciones conocidas.
+- [docs/RELEASING.md](docs/RELEASING.md) — firma y publicación de versiones en GitHub Releases.
+- Política de privacidad: en la app (*Ajustes → Acerca de*) y en
+  [docs/privacy-policy.html](docs/privacy-policy.html).
+- [docs/play-store/](docs/play-store/) — ficha, formularios y gráficos por si se publica en Google
+  Play en el futuro (las capturas usan datos de demostración ficticios; se generan con
+  `./gradlew :app:testDebugUnitTest -PstoreAssets=true --tests '*Store*' --tests '*ScreenAudit*'`).
 
 ## Auditoría visual
 

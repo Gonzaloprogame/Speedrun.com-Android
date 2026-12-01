@@ -26,6 +26,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.work.testing.WorkManagerTestInitHelper
+import com.speedrunmobile.app.R
 import com.speedrunmobile.app.ui.AppScaffold
 import com.speedrunmobile.app.ui.NavItem
 import com.speedrunmobile.core.designsystem.theme.SpeedrunTheme
@@ -126,7 +127,17 @@ import java.io.File
 import java.util.concurrent.TimeUnit
 
 /** Rendering configuration of the audit. */
-data class AuditConfig(val qualifiers: String, val dark: Boolean, val fontScale: Float, val onlyScreens: Set<String>? = null)
+data class AuditConfig(
+    val qualifiers: String,
+    val dark: Boolean,
+    val fontScale: Float,
+    val onlyScreens: Set<String>? = null,
+    /** Google Play screenshots: fictional demo data, opt-in with -PstoreAssets=true. */
+    val store: Boolean = false,
+)
+
+private val STORE_PHONE = setOf("onboarding", "home", "leaderboard", "game_detail", "timer_finished", "split_stats", "multitimer_race", "moderation_queue")
+private val STORE_TABLET = setOf("home", "leaderboard", "game_detail", "timer_finished")
 
 private val CORE = setOf("home", "games", "game_detail", "leaderboard", "run_detail", "timer_finished", "settings", "profile_linked", "onboarding", "moderation_review")
 
@@ -136,6 +147,10 @@ val AUDIT_CONFIGS = linkedMapOf(
     "3_light_es" to AuditConfig("es-w411dp-h891dp-xxhdpi", dark = false, fontScale = 1f),
     "4_tablet_land" to AuditConfig("en-w1280dp-h800dp-land-xhdpi", dark = true, fontScale = 1f, onlyScreens = CORE),
     "5_font200" to AuditConfig("en-w411dp-h891dp-xxhdpi", dark = true, fontScale = 2f, onlyScreens = CORE),
+    "store_phone_es" to AuditConfig("es-w360dp-h720dp-xxhdpi", dark = true, fontScale = 1f, onlyScreens = STORE_PHONE, store = true),
+    "store_phone_en" to AuditConfig("en-w360dp-h720dp-xxhdpi", dark = true, fontScale = 1f, onlyScreens = STORE_PHONE, store = true),
+    "store_tablet_es" to AuditConfig("es-w960dp-h600dp-land-xhdpi", dark = true, fontScale = 1f, onlyScreens = STORE_TABLET, store = true),
+    "store_tablet_en" to AuditConfig("en-w960dp-h600dp-land-xhdpi", dark = true, fontScale = 1f, onlyScreens = STORE_TABLET, store = true),
 )
 
 private class Nav : AppNavigator {
@@ -177,8 +192,14 @@ class ScreenAuditTest(private val screen: String, private val configName: String
     private val wall = FakeWallClock(1_764_600_000_000L)
 
     @Test fun capture() {
-        assumeTrue("UI audit disabled (use -PuiAudit=true)", System.getProperty("uiAudit") == "true")
         val cfg = AUDIT_CONFIGS.getValue(configName)
+        if (cfg.store) assumeTrue("Store assets disabled (use -PstoreAssets=true)", System.getProperty("storeAssets") == "true")
+        else assumeTrue("UI audit disabled (use -PuiAudit=true)", System.getProperty("uiAudit") == "true")
+        SampleData.demo = cfg.store
+        try { render(cfg) } finally { SampleData.demo = false }
+    }
+
+    private fun render(cfg: AuditConfig) {
         RuntimeEnvironment.setQualifiers(cfg.qualifiers)
         val context = ApplicationProvider.getApplicationContext<Application>()
         WorkManagerTestInitHelper.initializeTestWorkManager(context)
@@ -200,7 +221,7 @@ class ScreenAuditTest(private val screen: String, private val configName: String
                 val view = activity.window.decorView
                 val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
                 view.draw(android.graphics.Canvas(bitmap))
-                File("build/outputs/audit/$configName").apply { mkdirs() }.resolve("$screen.png").outputStream().use {
+                File(if (cfg.store) "build/outputs/store/$configName" else "build/outputs/audit/$configName").apply { mkdirs() }.resolve("$screen.png").outputStream().use {
                     bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
                 }
             }
@@ -227,7 +248,8 @@ class ScreenAuditTest(private val screen: String, private val configName: String
     private fun shell(selected: Int, body: @Composable () -> Unit): @Composable () -> Unit {
       usesShell = true
       return {
-        val labels = listOf("Home", "Games", "Rankings", "Timer", "Profile")
+        val labels = listOf(R.string.nav_home, R.string.nav_games, R.string.nav_leaderboards, R.string.nav_timer, R.string.nav_profile)
+            .map { androidx.compose.ui.res.stringResource(it) }
         val icons = listOf(
             Icons.Outlined.Home to Icons.Rounded.Home, Icons.Outlined.SportsEsports to Icons.Rounded.SportsEsports,
             Icons.Outlined.Leaderboard to Icons.Rounded.Leaderboard, Icons.Outlined.Timer to Icons.Rounded.Timer,
@@ -239,7 +261,7 @@ class ScreenAuditTest(private val screen: String, private val configName: String
     }
 
     private fun prefs(linked: Boolean = false) = FakePreferencesRepository(
-        UserPreferences(linkedUserId = if (linked) "me" else null, linkedUserName = if (linked) "Suigi" else null, notificationsEnabled = true),
+        UserPreferences(linkedUserId = if (linked) "me" else null, linkedUserName = if (linked) SampleData.users[0].name else null, notificationsEnabled = true),
     )
 
     private fun games() = FakeGameRepository(mapOf("sm64" to SampleData.game)).apply {
@@ -249,17 +271,20 @@ class ScreenAuditTest(private val screen: String, private val configName: String
 
     private fun favorites() = FakeFavoritesRepository().also {
         runBlocking {
-            it.add(Favorite(FavoriteType.GAME, "celeste", "Celeste", "2018", null, "celeste", null, true, 0))
-            it.add(Favorite(FavoriteType.CATEGORY, "c70", "Super Mario 64 · 70 Star", "Super Mario 64", null, "sm64", null, true, 1))
-            it.add(Favorite(FavoriteType.USER, "u1", "Weegee", "Japan", null, null, null, false, 2))
-            it.add(Favorite(FavoriteType.RUN, "feed0", "Super Mario 64 · 120 Star · 16:40.000", "Suigi", null, "sm64", null, true, 3))
+            val g = SampleData.game.name
+            val c = SampleData.categories
+            val u = SampleData.users
+            it.add(Favorite(FavoriteType.GAME, "celeste", SampleData.summaries[1].name, "2018", null, "celeste", null, true, 0))
+            it.add(Favorite(FavoriteType.CATEGORY, "c70", "$g · ${c[1].name}", g, null, "sm64", null, true, 1))
+            it.add(Favorite(FavoriteType.USER, "u1", u[1].name, "Japan", null, null, null, false, 2))
+            it.add(Favorite(FavoriteType.RUN, "feed0", "$g · ${c[0].name} · 16:40.000", u[0].name, null, "sm64", null, true, 3))
         }
     }
 
     private fun history() = FakeHistoryRepository().also {
         runBlocking {
-            it.record(HistoryItem(HistoryType.GAME, "hk", "Hollow Knight", "2017", null, "hk", viewedAtMillis = 1_764_500_000_000L))
-            it.record(HistoryItem(HistoryType.RUN, "feed1", "Celeste · 70 Star · 28:51.337", "Weegee", null, "celeste", viewedAtMillis = 1_764_400_000_000L))
+            it.record(HistoryItem(HistoryType.GAME, "hk", SampleData.summaries[2].name, "2017", null, "hk", viewedAtMillis = 1_764_500_000_000L))
+            it.record(HistoryItem(HistoryType.RUN, "feed1", "${SampleData.summaries[1].name} · ${SampleData.categories[1].name} · 28:51.337", SampleData.users[1].name, null, "celeste", viewedAtMillis = 1_764_400_000_000L))
         }
     }
 
@@ -270,7 +295,7 @@ class ScreenAuditTest(private val screen: String, private val configName: String
             SampleData.attempts().forEach { a ->
                 repo.attempts.value = repo.attempts.value + a.copy(splitSetId = id, segmentTimes = a.segmentTimes.mapIndexed { i, st -> st.copy(segmentId = saved.segments[i].id) })
             }
-            repo.save(saved.copy(name = "Celeste Any% — practice", gameName = "Celeste", categoryName = "Any%", id = 0, segments = saved.segments.take(3).map { it.copy(id = 0) }, attemptCount = 3))
+            repo.save(saved.copy(name = "${SampleData.summaries[1].name} Any% — practice", gameName = SampleData.summaries[1].name, categoryName = "Any%", id = 0, segments = saved.segments.take(3).map { it.copy(id = 0) }, attemptCount = 3))
         }
     }
 
@@ -328,7 +353,10 @@ class ScreenAuditTest(private val screen: String, private val configName: String
             "multitimer_setup" -> { val vm = MultiTimerViewModel(FakeRaceRepository(), splits(), clock, wall).also { it.setPlayers(3) }; { MultiTimerScreen(nav, vm) } }
             "multitimer_race" -> {
                 val vm = MultiTimerViewModel(FakeRaceRepository(), splits(), clock, wall).also {
-                    it.setPlayers(4); it.setPlayerName(3, "ExtremelyLongPlayerName"); it.setSegmentCount(3); it.start { i -> "Player $i" }
+                    it.setPlayers(4)
+                    if (SampleData.demo) listOf("Nova", "Kairo", "Mika", "Juno").forEachIndexed { i, n -> it.setPlayerName(i, n) }
+                    else it.setPlayerName(3, "ExtremelyLongPlayerName")
+                    it.setSegmentCount(3); it.start { i -> "Player $i" }
                     clock.advanceSeconds(65.0); it.split(0); it.split(1); clock.advanceSeconds(12.0); it.forfeit(2)
                 }
                 ;{ MultiTimerScreen(nav, vm) }

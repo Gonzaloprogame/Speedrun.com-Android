@@ -40,47 +40,60 @@ import kotlinx.coroutines.flow.update
 
 /** Realistic sample data for UI tests and screenshots (fictional runners and times). */
 object SampleData {
+    /**
+     * Store screenshots: when true, every name (game, categories, levels, platforms, runners,
+     * segments) is fictional, so marketing images never use third-party games or attribute
+     * invented times to real people. Tests keep the default (false).
+     */
+    @Volatile var demo: Boolean = false
+
+    private fun pick(real: String, fictional: String) = if (demo) fictional else real
+    private val gameName get() = pick("Super Mario 64", "Pixel Quest")
+    private val platformName get() = pick("Nintendo 64", "Console")
+
     val ruleset = Ruleset(showMilliseconds = true, requireVerification = true, requireVideo = true, runTimes = listOf(TimingMethod.REALTIME), defaultTime = TimingMethod.REALTIME, emulatorsAllowed = true)
 
-    val platformVar = Variable(
+    val platformVar get() = Variable(
         "pv", "Platform", null, VariableScope.GLOBAL, null, mandatory = true, userDefined = false, obsoletes = true,
-        values = listOf(VariableValue("n64", "N64", null, false), VariableValue("vc", "VC", null, false), VariableValue("emu", "EMU", null, false)),
+        values = listOf(VariableValue("n64", pick("N64", "Console"), null, false), VariableValue("vc", pick("VC", "PC"), null, false), VariableValue("emu", "EMU", null, false)),
         defaultValueId = null, isSubcategory = true,
     )
 
-    val categories = listOf(
-        Category("c120", "120 Star", "", CategoryType.PER_GAME, "Collect all 120 stars.", "exactly", 1, false, "sm64"),
-        Category("c70", "70 Star", "", CategoryType.PER_GAME, "Beat the game with 70 stars.", "exactly", 1, false, "sm64"),
-        Category("c16", "16 Star", "", CategoryType.PER_GAME, null, "exactly", 1, false, "sm64"),
-        Category("c1", "1 Star", "", CategoryType.PER_GAME, null, "exactly", 1, false, "sm64"),
-        Category("c0", "0 Star", "", CategoryType.PER_GAME, null, "exactly", 1, false, "sm64"),
+    val categories get() = listOf(
+        Category("c120", pick("120 Star", "100%"), "", CategoryType.PER_GAME, pick("Collect all 120 stars.", "Collect every gem and beat the game."), "exactly", 1, false, "sm64"),
+        Category("c70", pick("70 Star", "Any%"), "", CategoryType.PER_GAME, pick("Beat the game with 70 stars.", "Beat the game as fast as possible."), "exactly", 1, false, "sm64"),
+        Category("c16", pick("16 Star", "Low%"), "", CategoryType.PER_GAME, null, "exactly", 1, false, "sm64"),
+        Category("c1", pick("1 Star", "Glitchless"), "", CategoryType.PER_GAME, null, "exactly", 1, false, "sm64"),
+        Category("c0", pick("0 Star", "All Bosses"), "", CategoryType.PER_GAME, null, "exactly", 1, false, "sm64"),
         Category("cstage", "Stage RTA", "", CategoryType.PER_LEVEL, null, null, null, false, "sm64"),
     )
 
-    val game = Game(
-        "sm64", "Super Mario 64", null, "sm64", "https://www.speedrun.com/sm64", "1996-06-23", 1996, "2014-11-25T06:26:36Z", ruleset,
-        listOf(NamedRef("p1", "Nintendo 64"), NamedRef("p2", "Wii Virtual Console"), NamedRef("p3", "Wii U Virtual Console")),
+    val game get() = Game(
+        "sm64", gameName, null, pick("sm64", "pq"), "https://www.speedrun.com/sm64", "1996-06-23", 1996, "2014-11-25T06:26:36Z", ruleset,
+        listOf(NamedRef("p1", platformName), NamedRef("p2", pick("Wii Virtual Console", "PC")), NamedRef("p3", pick("Wii U Virtual Console", "Handheld"))),
         listOf(NamedRef("r1", "USA / NTSC"), NamedRef("r2", "JPN / NTSC")), listOf("p1", "p2", "p3"), listOf("r1", "r2"),
         (1..14).associate { "m$it" to "moderator" }, null, null, "https://discord.gg/x",
         categories = categories,
-        levels = listOf(Level("l1", "Bob-omb Battlefield", "", null), Level("l2", "Whomp's Fortress", "", null)),
+        levels = listOf(Level("l1", pick("Bob-omb Battlefield", "Forest Path"), "", null), Level("l2", pick("Whomp's Fortress", "Crystal Cave"), "", null)),
         variables = listOf(platformVar),
     )
 
-    val summaries = listOf(
-        GameSummary("sm64", "Super Mario 64", "sm64", "", null, 1996),
-        GameSummary("celeste", "Celeste", "celeste", "", null, 2018),
-        GameSummary("hk", "Hollow Knight", "hk", "", null, 2017),
-        GameSummary("oot", "The Legend of Zelda: Ocarina of Time", "oot", "", null, 1998),
-        GameSummary("mc", "Minecraft: Java Edition", "mc", "", null, 2011),
-        GameSummary("portal", "Portal", "portal", "", null, 2007),
-        GameSummary("smo", "Super Mario Odyssey", "smo", "", null, 2017),
-        GameSummary("spyro", "Spyro the Dragon", "spyro", "", null, 1998),
-        GameSummary("sms", "Super Mario Sunshine", "sms", "", null, 2002),
+    val summaries get() = listOf(
+        GameSummary("sm64", gameName, "sm64", "", null, 1996),
+        GameSummary("celeste", pick("Celeste", "Neon Drift"), "celeste", "", null, 2018),
+        GameSummary("hk", pick("Hollow Knight", "Hollow Spire"), "hk", "", null, 2017),
+        GameSummary("oot", pick("The Legend of Zelda: Ocarina of Time", "Sky Temple Saga"), "oot", "", null, 1998),
+        GameSummary("mc", pick("Minecraft: Java Edition", "Blocky Worlds"), "mc", "", null, 2011),
+        GameSummary("portal", pick("Portal", "Gravity Lab"), "portal", "", null, 2007),
+        GameSummary("smo", pick("Super Mario Odyssey", "Star Courier"), "smo", "", null, 2017),
+        GameSummary("spyro", pick("Spyro the Dragon", "Dragonfly"), "spyro", "", null, 1998),
+        GameSummary("sms", pick("Super Mario Sunshine", "Sunset Isles"), "sms", "", null, 2002),
     )
 
-    private val names = listOf("Suigi", "Weegee", "Kanno", "Cheese", "Dowsky", "ExtremelyLongRunnerName_2026", "Taihou", "Akira", "Xiah", "Liam")
-    val users = names.mapIndexed { i, n ->
+    private val names get() =
+        if (demo) listOf("Nova", "Kairo", "Mika", "Juno", "Rexa", "Lumi", "Taro", "Vexa", "Ari", "Zed")
+        else listOf("Suigi", "Weegee", "Kanno", "Cheese", "Dowsky", "ExtremelyLongRunnerName_2026", "Taihou", "Akira", "Xiah", "Liam")
+    val users get() = names.mapIndexed { i, n ->
         User(
             "u$i", n, null, "https://www.speedrun.com/users/$n", "user", "2019-05-0${i % 9 + 1}T00:00:00Z", "es", listOf("Spain", "Japan", "Canada", "USA", "France")[i % 5],
             null, if (i % 3 == 0) "He/Him" else null, null, null,
@@ -92,7 +105,7 @@ object SampleData {
     fun run(id: String, user: Int, millis: Long, date: String, game: String = "sm64", category: String = "c70", status: RunStatusType = RunStatusType.VERIFIED) = Run(
         id, "https://www.speedrun.com/run/$id", game, category, null, listOf(PlayerRef.UserRef(users[user].id, users[user].name)), date, "${date}T12:00:00Z",
         RunTimes(millis, millis, null, null), "p1", "r1", false, RunStatus(status, "u9", "${date}T18:00:00Z", null),
-        listOf("https://www.youtube.com/watch?v=dQw4w9WgXcQ"), null, "Pretty happy with this one, lost some time in BitFS.", null, mapOf("pv" to "n64"),
+        listOf("https://www.youtube.com/watch?v=dQw4w9WgXcQ"), null, pick("Pretty happy with this one, lost some time in BitFS.", "Clean run, lost a second on the last boss."), null, mapOf("pv" to "n64"),
     )
 
     fun leaderboard(values: Map<String, String> = mapOf("pv" to "n64")): Leaderboard {
@@ -102,7 +115,7 @@ object SampleData {
             "https://www.speedrun.com/sm64", "sm64", "c70", null, TimingMethod.REALTIME,
             entries = base.mapIndexed { i, t -> LeaderboardEntry(i + 1, run("r$i", i, t + offset, "202${6 - i % 5}-0${i % 9 + 1}-1${i % 9}")) },
             players = users.associate { it.id to Player.Registered(it) },
-            platforms = mapOf("p1" to Platform("p1", "Nintendo 64", 1996)), regions = mapOf("r1" to Region("r1", "USA / NTSC")),
+            platforms = mapOf("p1" to Platform("p1", platformName, 1996)), regions = mapOf("r1" to Region("r1", "USA / NTSC")),
             variables = listOf(platformVar), appliedValues = values,
             category = categories[1], game = game.toSummary(),
         )
@@ -112,7 +125,7 @@ object SampleData {
         run = run("feed$i", i % users.size, 1_000_000L + i * 731_337L, "2026-11-2${i % 9}", game = summaries[gameIndex].id, status = if (i == 2) RunStatusType.NEW else RunStatusType.VERIFIED),
         game = summaries[gameIndex], gameRuleset = ruleset,
         category = categories[i % 5], level = null, players = listOf(Player.Registered(users[i % users.size])),
-        platform = Platform("p1", "Nintendo 64", 1996), region = Region("r1", "USA / NTSC"),
+        platform = Platform("p1", platformName, 1996), region = Region("r1", "USA / NTSC"),
         examiner = users[9], variables = listOf(platformVar),
     )
 }
@@ -125,9 +138,11 @@ fun SampleData.personalBests(): List<com.speedrunmobile.core.model.RankedRun> = 
 
 fun SampleData.splitSet(): com.speedrunmobile.core.model.SplitSet {
     val s = 1_000_000_000L
-    val segs = listOf("Bob-omb Battlefield" to (58L to 56L), "Whomp's Fortress" to (150L to 88L), "Jolly Roger Bay" to (225L to 72L), "Bowser in the Dark World" to (300L to 70L), "Bowser in the Fire Sea and the very long segment name" to (420L to 115L))
+    val names = if (demo) listOf("Forest Path", "Crystal Cave", "Sky Bridge", "Lava Keep", "Final Boss")
+    else listOf("Bob-omb Battlefield", "Whomp's Fortress", "Jolly Roger Bay", "Bowser in the Dark World", "Bowser in the Fire Sea and the very long segment name")
+    val segs = names.zip(listOf(58L to 56L, 150L to 88L, 225L to 72L, 300L to 70L, 420L to 115L))
     return com.speedrunmobile.core.model.SplitSet(
-        1, "SM64 16 Star (RTA)", "Super Mario 64", "16 Star", null, null, 0, 42,
+        1, if (demo) "Pixel Quest Any%" else "SM64 16 Star (RTA)", if (demo) "Pixel Quest" else "Super Mario 64", if (demo) "Any%" else "16 Star", null, null, 0, 42,
         segs.mapIndexed { i, (n, t) -> com.speedrunmobile.core.model.Segment(i + 1L, n, i, t.first * s, t.second * s) }, 0, 0,
     )
 }

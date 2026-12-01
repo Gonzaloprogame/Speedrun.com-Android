@@ -26,6 +26,7 @@ import kotlinx.serialization.Serializable
 // Personal
 @Serializable data object FavoritesRoute
 @Serializable data object SettingsRoute
+@Serializable data object PrivacyPolicyRoute
 @Serializable data object NotificationsRoute
 
 // Moderation (game moderators verify submitted runs)

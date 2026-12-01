@@ -122,4 +122,5 @@ dependencies {
 // Visual audit of every screen (slow, opt-in): ./gradlew :app:testDebugUnitTest -PuiAudit=true --tests '*ScreenAudit*'
 tasks.withType<Test>().configureEach {
     systemProperty("uiAudit", (project.findProperty("uiAudit") ?: "false").toString())
+    systemProperty("storeAssets", (project.findProperty("storeAssets") ?: "false").toString())
 }

@@ -9,6 +9,8 @@ build/
 .cxx
 .kotlin/
 *.keystore
+*.jks
+*.jks.base64.txt
 !debug.keystore
 keystore.properties
 /dist/

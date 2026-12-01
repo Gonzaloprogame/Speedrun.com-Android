@@ -2,6 +2,7 @@ package com.speedrunmobile.feature.settings
 
 import androidx.compose.ui.text.style.TextOverflow
 import android.Manifest
+import com.speedrunmobile.core.navigation.PrivacyPolicyRoute
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -223,6 +224,7 @@ fun SettingsScreen(navigator: AppNavigator, viewModel: SettingsViewModel = hiltV
                     OutlinedButton(onClick = viewModel::replayIntroduction) { Text(stringResource(R.string.set_show_intro)) }
                     Text(stringResource(R.string.set_attribution), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Text(stringResource(R.string.set_no_ai), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    TextButton(onClick = { navigator.navigate(PrivacyPolicyRoute) }) { Text(stringResource(R.string.set_privacy_policy)) }
                     TextButton(onClick = { navigator.openExternal(LICENSE_URL) }) { Text(stringResource(R.string.set_license_link)) }
                     TextButton(onClick = { navigator.openExternal(API_DOCS_URL) }) { Text(stringResource(R.string.set_api_docs)) }
                 }
@@ -265,4 +267,5 @@ private fun SwitchRow(title: String, subtitle: String?, checked: Boolean, onChan
 
 fun NavGraphBuilder.settingsGraph(navigator: AppNavigator) {
     composable<SettingsRoute> { SettingsScreen(navigator) }
+    composable<PrivacyPolicyRoute> { PrivacyPolicyScreen(navigator) }
 }

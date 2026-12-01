@@ -26,6 +26,7 @@ comprobado contra la API real; lo que no se ha podido probar en un dispositivo s
 | 8 | Timer multijugador 2–4, competitivo/cooperativo, retos, historial de carreras | ✅ Hecho · lógica con tests |
 | 9 | Tests, lint, APK debug, AAB release, CI | ✅ 203 tests en verde, lint sin errores, APK/AAB generados |
 | 10 | Auditoría visual previa a publicación (31 pantallas × 5 configuraciones) y corrección de bugs de UI | ✅ 113 capturas revisadas; ver abajo |
+| 11 | Distribución: APK firmado en GitHub Releases (workflow por tag), política de privacidad en la app y en HTML, ficha y gráficos para una futura publicación en Play | ✅ APK 1.0.0 firmado; R8 conserva serializadores, Retrofit, Room y rutas (comprobado en el mapping) |
 
 ## Pruebas
 
@@ -57,8 +58,9 @@ Corregido tras revisar todas las pantallas en móvil pequeño, fuente 130 % y 20
 - Permiso y entrega real de notificaciones; ejecución periódica del worker.
 - Selectores de archivo SAF (importar/exportar `.lss`).
 - Cambio de idioma en caliente (AppCompat per-app locales) y tema claro.
-- Build de release minificada en ejecución (reglas R8 para kotlinx.serialization y Retrofit
-  incluidas, pero no probadas en dispositivo).
+- Build de release minificada en ejecución: R8 conserva serializadores, interfaz Retrofit, Room y
+  rutas (comprobado en el `mapping.txt` y el dex), pero falta ejecutarla en un dispositivo
+  (lista de comprobación en `docs/play-store/README.md`, sección 8).
 
 ## Limitaciones conocidas / siguientes pasos
 
@@ -73,4 +75,6 @@ Corregido tras revisar todas las pantallas en móvil pequeño, fuente 130 % y 20
 - Envío de runs a speedrun.com (`POST /runs`) no implementado: requiere un flujo de formulario y
   validación por juego; los resultados locales nunca se presentan como oficiales.
 - Diseños de dos paneles para tablet (actualmente: navigation rail + listas adaptadas).
-- Firma de release: añadir `keystore.properties` para generar artefactos firmados.
+- Firma: la clave de firma vive fuera del repositorio; CI firma con secretos (`docs/RELEASING.md`).
+- Aviso de nuevas versiones dentro de la app: no implementado (con el repositorio privado la API
+  de releases requiere autenticación); se puede usar Obtainium si el repositorio es público.
