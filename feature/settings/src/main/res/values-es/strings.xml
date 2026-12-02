@@ -51,4 +51,6 @@
     <string name="set_videos">Vídeos</string>
     <string name="set_in_app_video">Reproducir vídeos de YouTube en la app</string>
     <string name="set_in_app_video_desc">Las runs con enlace de YouTube se ven aquí con el reproductor oficial de YouTube. Desactivado: se abren en YouTube o en el navegador.</string>
+    <string name="set_timer_keys">Botones físicos</string>
+    <string name="set_timer_keys_desc">Subir volumen, botón de auriculares, mandos Bluetooth e Intro/Espacio: split. Bajar volumen: deshacer. Solo con el timer en pantalla.</string>
 </resources>

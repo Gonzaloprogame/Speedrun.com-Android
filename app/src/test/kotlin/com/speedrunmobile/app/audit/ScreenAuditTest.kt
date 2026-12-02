@@ -178,7 +178,7 @@ class ScreenAuditTest(private val screen: String, private val configName: String
         val SCREENS = listOf(
             "onboarding", "onboarding_login", "home", "search", "games", "game_detail", "game_detail_categories", "category",
             "leaderboards_home", "leaderboard", "run_detail", "user_search", "user_profile", "profile", "profile_linked",
-            "favorites", "settings", "notifications", "timer_idle", "timer_finished", "multitimer_setup", "multitimer_race",
+            "favorites", "settings", "notifications", "timer_idle", "timer_finished", "timer_video", "multitimer_setup", "multitimer_race",
             "splits", "split_editor", "statistics", "split_stats", "competitions", "race_result",
             "moderation_queue", "moderation_reviewed", "moderation_review",
         )
@@ -366,6 +366,14 @@ class ScreenAuditTest(private val screen: String, private val configName: String
                     segments.take((k - 1).coerceAtMost(5) + if (k == 6) 1 else 0).forEach { clock.advanceSeconds(it); vm.primary() }
                     if (k < 6) clock.advanceSeconds(partial[k])
                 }
+                shell(3) { TimerScreen(nav, vm) }
+            }
+            "timer_video" -> {
+                val vm = TimerViewModel(
+                    handle("splitSetId" to 1L, "videoUrl" to "https://youtu.be/dQw4w9WgXcQ?t=95"), splits(), FakeTimerSessionRepository(), FakeChallengeRepository(),
+                    clock, wall, FakePreferencesRepository(UserPreferences(timerHardwareKeys = true)), scope,
+                )
+                ShadowLooper.idleMainLooper()
                 shell(3) { TimerScreen(nav, vm) }
             }
             "multitimer_setup" -> { val vm = MultiTimerViewModel(FakeRaceRepository(), splits(), clock, wall).also { it.setPlayers(3) }; { MultiTimerScreen(nav, vm) } }

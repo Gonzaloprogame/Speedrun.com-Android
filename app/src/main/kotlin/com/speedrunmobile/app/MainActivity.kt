@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.KeyEvent
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
@@ -19,6 +20,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.speedrunmobile.app.ui.SpeedrunAppUi
 import com.speedrunmobile.core.designsystem.theme.SpeedrunTheme
 import com.speedrunmobile.core.model.AppLanguage
+import com.speedrunmobile.core.ui.input.HardwareKeyDispatcher
 import com.speedrunmobile.core.ui.video.LocalInAppVideo
 import com.speedrunmobile.core.model.ThemeMode
 import com.speedrunmobile.feature.onboarding.OnboardingScreen
@@ -53,6 +55,10 @@ class MainActivity : AppCompatActivity() {
             }
         }
     }
+
+    /** Physical buttons (volume, headset, Bluetooth remotes) can drive the timer while it is shown. */
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean =
+        HardwareKeyDispatcher.dispatch(event) || super.dispatchKeyEvent(event)
 
     /** Opens only https links in the browser (used by the introduction). */
     private fun openWebLink(url: String) {

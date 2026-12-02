@@ -52,10 +52,19 @@ class TimerViewModel @Inject constructor(
     private val challenges: ChallengeRepository,
     private val monotonic: MonotonicClock,
     private val wall: WallClock,
-    preferences: PreferencesRepository,
+    private val preferences: PreferencesRepository,
     @ApplicationScope private val appScope: CoroutineScope,
 ) : ViewModel() {
-    private val requestedSetId = savedStateHandle.toRoute<TimerRoute>().splitSetId
+    private val route = savedStateHandle.toRoute<TimerRoute>()
+    private val requestedSetId = route.splitSetId
+    private val handle = savedStateHandle
+
+    /** YouTube link of the floating reference video (survives rotation via SavedStateHandle). */
+    val referenceVideo: StateFlow<String?> = savedStateHandle.getStateFlow(KEY_REFERENCE_VIDEO, route.videoUrl)
+
+    fun setReferenceVideo(url: String?) { handle[KEY_REFERENCE_VIDEO] = url?.trim()?.takeIf { it.isNotEmpty() } }
+
+    fun setHardwareKeys(enabled: Boolean) = viewModelScope.launch { preferences.setTimerHardwareKeys(enabled) }
 
     val prefs: StateFlow<UserPreferences> = preferences.preferences.stateIn(viewModelScope, SharingStarted.Eagerly, UserPreferences())
     val splitSets = splits.observeSplitSets().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
@@ -189,5 +198,9 @@ class TimerViewModel @Inject constructor(
         // Application scope: the write completes even if the screen is closed right after.
         // A single-lane dispatcher keeps writes in order, so the last state always wins.
         appScope.launch(persistDispatcher) { sessions.save(session) }
+    }
+
+    private companion object {
+        const val KEY_REFERENCE_VIDEO = "reference_video"
     }
 }

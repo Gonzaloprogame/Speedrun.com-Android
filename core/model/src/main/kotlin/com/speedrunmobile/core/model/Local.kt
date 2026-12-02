@@ -58,6 +58,8 @@ data class UserPreferences(
     val timerShowMillis: Boolean = false,
     val timerKeepScreenOn: Boolean = true,
     val timerHaptics: Boolean = true,
+    /** Volume keys, headset buttons and Bluetooth remotes control the timer while it is shown. */
+    val timerHardwareKeys: Boolean = false,
     val wifiOnlySync: Boolean = false,
     /** Play YouTube run videos inside the app (official embedded player) instead of opening them. */
     val inAppVideo: Boolean = true,

@@ -51,4 +51,26 @@
     <string name="ui_video_error_offline">No connection: the video can\'t be loaded.</string>
     <string name="ui_video_error_generic">The video couldn\'t be played.</string>
     <string name="ui_video_error_hint">Use “Open in YouTube” below.</string>
+    <string name="ui_video_reference">Reference video</string>
+    <string name="ui_video_bigger">Bigger</string>
+    <string name="ui_video_smaller">Smaller</string>
+    <string name="ui_video_close">Close video</string>
+    <string name="ui_video_practice">Practise with this video</string>
+    <string name="share_my_pb">MY PB</string>
+    <string name="share_official_run">SPEEDRUN.COM RUN</string>
+    <string name="share_sum_of_best">Sum of best</string>
+    <string name="share_attempts">Attempts</string>
+    <string name="share_segments">Segments</string>
+    <string name="share_col_segment">SEGMENT</string>
+    <string name="share_col_best">BEST</string>
+    <string name="share_col_pb">PB</string>
+    <string name="share_local_note">Local result · not an official speedrun.com record</string>
+    <string name="share_made_with">Made with Speedrun Mobile</string>
+    <string name="share_verified">Verified on speedrun.com</string>
+    <string name="share_pending">Pending verification</string>
+    <string name="share_data_note">Data from speedrun.com (CC BY-NC 4.0)</string>
+    <string name="share_title">Share</string>
+    <string name="share_preview">Image preview</string>
+    <string name="share_action">Share</string>
+    <string name="share_pb_action">Share PB</string>
 </resources>

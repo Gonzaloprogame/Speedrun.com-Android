@@ -29,6 +29,8 @@ You can link your account by pasting your personal speedrun.com API key. The app
 
 The app stores locally: your preferences (language, theme, timer), favorites and followed items, history of visited games, runs, runners and leaderboards, a cache of API responses for offline use, your split sets, attempts, local challenges and races, and the state of the running timer. This data is not sent to the developer.
 
+If you share a card of your PB or of a run, the image is generated on the device and only sent to the app you pick in the share sheet.
+
 If Android backup is enabled, the system may include this local data (never the API key) in your Google account backup, depending on your settings.
 
 ## Permissions

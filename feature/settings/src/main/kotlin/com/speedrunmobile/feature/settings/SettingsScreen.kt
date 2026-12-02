@@ -201,6 +201,7 @@ fun SettingsScreen(navigator: AppNavigator, viewModel: SettingsViewModel = hiltV
             item { SwitchRow(stringResource(R.string.set_timer_ms), null, prefs.timerShowMillis, viewModel::setTimerMillis) }
             item { SwitchRow(stringResource(R.string.set_timer_screen), null, prefs.timerKeepScreenOn, viewModel::setKeepScreenOn) }
             item { SwitchRow(stringResource(R.string.set_timer_haptics), null, prefs.timerHaptics, viewModel::setHaptics) }
+            item { SwitchRow(stringResource(R.string.set_timer_keys), stringResource(R.string.set_timer_keys_desc), prefs.timerHardwareKeys, viewModel::setHardwareKeys) }
 
             // ---- Videos
             item { SectionHeader(stringResource(R.string.set_videos)) }

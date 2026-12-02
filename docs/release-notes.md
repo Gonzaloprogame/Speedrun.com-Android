@@ -2,21 +2,23 @@
   <img src="https://raw.githubusercontent.com/Gonzaloprogame/Speedrun.com-Android/main/docs/play-store/graphics/feature-graphic-es.png" alt="Speedrun Mobile" width="100%">
 </p>
 
-## ▶️ Speedrun Mobile 1.0.1: los vídeos de las runs, dentro de la app
+## 🎮 Speedrun Mobile 1.0.2: practica como un pro
 
 ### Novedades
-- **Mira los vídeos de YouTube sin salir de la app**, en el detalle de una run y en la revisión de moderación:
-  - se usa el reproductor oficial de YouTube;
-  - respeta el segundo de inicio del enlace;
-  - tiene pantalla completa en horizontal.
-- **Para moderadores:** revisa la prueba en vídeo y verifica o rechaza en la misma pantalla.
-- **Privacidad:** no se carga nada de YouTube hasta que pulsas «Ver aquí».
-- Si el autor no permite verlo fuera de YouTube, la app te lo dice, y «Abrir en YouTube» siempre está a mano.
-- Twitch y otros enlaces se siguen abriendo fuera.
-- Nuevo ajuste en *Ajustes → Vídeos* para desactivarlo.
+- **🎮 Haz split sin tocar la pantalla.**
+  - **Split:** subir volumen, el botón de los auriculares, un mando Bluetooth, un clicker o Intro.
+  - **Deshacer:** bajar volumen.
+  - Actívalo en *Ajustes → Timer → Botones físicos* o desde el menú del cronómetro. El volumen no cambia mientras cronometras.
+- **🎬 El récord del mundo flotando sobre tu cronómetro.**
+  - En cualquier run, pulsa **«Practicar con este vídeo»** y aparecerá en un reproductor que puedes arrastrar, agrandar o cerrar.
+  - También puedes pegar cualquier enlace de YouTube desde el menú del cronómetro.
+- **📸 Tarjetas para compartir.**
+  - Al conseguir un PB, pulsa **«Compartir PB»**.
+  - También puedes compartir cualquier run de speedrun.com desde su detalle.
+  - Las tarjetas de PB indican que son un resultado local, no un récord oficial.
 
 ### 📲 Instalar o actualizar
-Descarga **`SpeedrunMobile-1.0.1.apk`** (abajo, en *Assets*) e instálalo encima de la versión anterior: tus datos se conservan. Requiere Android 8.0 o superior.
+Descarga **`SpeedrunMobile-1.0.2.apk`** (abajo, en *Assets*) e instálalo encima de la versión anterior: tus datos se conservan. Requiere Android 8.0 o superior.
 
 <details>
 <summary>🔏 Verificar el APK</summary>
@@ -28,12 +30,10 @@ Certificado de firma (SHA-256), igual en todas las versiones:
 <details>
 <summary>🇬🇧 English</summary>
 
-**Speedrun Mobile 1.0.1.** YouTube run videos now play inside the app, both in run details and in moderator review:
-- the official YouTube player is used;
-- the link's start time is respected;
-- landscape fullscreen is supported.
-
-Nothing loads from YouTube until you tap "Watch here". Twitch and other links still open outside. You can turn this off in *Settings → Videos*. Install the APK over the previous version: your data is kept.
+**Speedrun Mobile 1.0.2**
+- **Split with physical buttons:** volume up, headset button, Bluetooth remotes, clickers or Enter. Volume down undoes the last split. Turn it on in *Settings → Timer → Physical buttons*.
+- **Floating reference video:** on any run, tap **"Practise with this video"** to keep it, for example the world record, floating over the timer.
+- **Share cards:** share your new PB, or any speedrun.com run. PB cards are labelled as local results.
 </details>
 
 ---

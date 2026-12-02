@@ -29,6 +29,8 @@ Puedes vincular tu cuenta pegando tu API Key personal de speedrun.com. La app nu
 
 La app guarda localmente: tus preferencias (idioma, tema, timer), favoritos y elementos seguidos, historial de juegos, runs, corredores y leaderboards visitados, una caché de respuestas de la API para usarla sin conexión, tus conjuntos de splits, intentos, retos y carreras locales, y el estado del timer en curso. Estos datos no se envían al desarrollador.
 
+Si compartes una tarjeta de tu PB o de una run, la imagen se genera en el dispositivo y solo se envía a la app que elijas en el menú de compartir.
+
 Si tienes activada la copia de seguridad de Android, el sistema puede incluir estos datos locales (nunca la API Key) en la copia de tu cuenta de Google, según tu configuración.
 
 ## Permisos

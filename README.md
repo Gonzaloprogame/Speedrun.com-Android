@@ -74,6 +74,9 @@ anuncios y sin seguimiento.
 - Cronómetro de **alta precisión**: no se desvía al bloquear la pantalla y recupera el tiempo si se cierra la app.
 - Comparación con tu **PB** o tus **mejores segmentos**, deltas en directo, *golds*, suma de mejores y mejor tiempo posible.
 - Editor de splits e importación/exportación **LiveSplit (`.lss`)**.
+- **Split con botones físicos:** volumen, auriculares, mandos Bluetooth y teclado.
+- **Vídeo de referencia flotante** (por ejemplo, el WR) mientras practicas.
+- **Tarjetas para compartir** tu PB o una run, en imagen.
 
 </td>
 </tr>

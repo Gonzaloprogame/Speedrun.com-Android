@@ -107,7 +107,7 @@ private fun Context.findActivity(): Activity? = when (this) {
  */
 @SuppressLint("SetJavaScriptEnabled")
 @Composable
-fun YouTubePlayer(video: YouTubeVideo, onOpenExternal: () -> Unit, modifier: Modifier = Modifier) {
+fun YouTubePlayer(video: YouTubeVideo, onOpenExternal: () -> Unit, modifier: Modifier = Modifier, square: Boolean = false) {
     val context = LocalContext.current
     val origin = "https://${context.packageName}"
     var problem by remember(video) { mutableStateOf<PlayerProblem?>(null) }
@@ -169,7 +169,7 @@ fun YouTubePlayer(video: YouTubeVideo, onOpenExternal: () -> Unit, modifier: Mod
         }
     }
 
-    Box(modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(MaterialTheme.shapes.large).background(Color.Black)) {
+    Box(modifier.fillMaxWidth().aspectRatio(16f / 9f).then(if (square) Modifier else Modifier.clip(MaterialTheme.shapes.large)).background(Color.Black)) {
         val p = problem
         if (p == null) {
             AndroidView(factory = { webView }, modifier = Modifier.fillMaxSize())

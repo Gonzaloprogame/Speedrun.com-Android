@@ -11,7 +11,8 @@ import kotlinx.serialization.Serializable
 @Serializable data object HomeRoute
 @Serializable data object GamesRoute
 @Serializable data object LeaderboardsRoute
-@Serializable data class TimerRoute(val splitSetId: Long = 0L)
+/** [videoUrl]: optional YouTube link shown as a floating reference video (e.g. the world record). */
+@Serializable data class TimerRoute(val splitSetId: Long = 0L, val videoUrl: String? = null)
 @Serializable data object ProfileRoute
 
 // Data features

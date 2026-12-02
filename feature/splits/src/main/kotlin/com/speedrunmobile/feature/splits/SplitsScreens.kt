@@ -1,5 +1,7 @@
 package com.speedrunmobile.feature.splits
 
+import com.speedrunmobile.core.ui.share.ShareCardDialog
+import com.speedrunmobile.core.ui.share.ShareCard
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -153,6 +155,8 @@ fun SplitsListScreen(navigator: AppNavigator, viewModel: SplitsListViewModel = h
 @Composable
 private fun SplitSetCard(set: SplitSet, onRun: () -> Unit, onEdit: () -> Unit, onStats: () -> Unit, onExport: () -> Unit, onDelete: () -> Unit) {
     var menu by remember { mutableStateOf(false) }
+    var share by remember { mutableStateOf<ShareCard?>(null) }
+    share?.let { ShareCardDialog(it, onDismiss = { share = null }) }
     SrCard(Modifier.fillMaxWidth(), onClick = onRun) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
@@ -171,6 +175,9 @@ private fun SplitSetCard(set: SplitSet, onRun: () -> Unit, onEdit: () -> Unit, o
                     DropdownMenuItem(text = { Text(stringResource(R.string.splits_edit)) }, onClick = { menu = false; onEdit() })
                     DropdownMenuItem(text = { Text(stringResource(R.string.splits_stats)) }, onClick = { menu = false; onStats() })
                     DropdownMenuItem(text = { Text(stringResource(R.string.splits_export)) }, onClick = { menu = false; onExport() })
+                    ShareCard.fromSplitSet(set)?.let { card ->
+                        DropdownMenuItem(text = { Text(stringResource(UiR.string.share_pb_action)) }, onClick = { menu = false; share = card })
+                    }
                     DropdownMenuItem(text = { Text(stringResource(R.string.splits_delete)) }, onClick = { menu = false; onDelete() })
                 }
             }

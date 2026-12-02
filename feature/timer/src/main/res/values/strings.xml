@@ -66,4 +66,12 @@
     <string name="race_resume_all">Resume all</string>
     <string name="race_reset_all">Reset</string>
     <string name="race_local_note">Local race · private result, not an official ranking</string>
+    <string name="timer_reference_video">Reference video…</string>
+    <string name="timer_hardware_keys">Physical buttons</string>
+    <string name="timer_keys_hint">🎮 Vol+ / Enter: split · Vol−: undo</string>
+    <string name="timer_reference_hint">Paste a YouTube link (for example, the world record) to watch it floating over the timer. Tip: on a run, tap “Practise with this video”.</string>
+    <string name="timer_reference_link">YouTube link</string>
+    <string name="timer_reference_invalid">Not a YouTube video link</string>
+    <string name="timer_reference_show">Show</string>
+    <string name="timer_reference_remove">Remove</string>
 </resources>

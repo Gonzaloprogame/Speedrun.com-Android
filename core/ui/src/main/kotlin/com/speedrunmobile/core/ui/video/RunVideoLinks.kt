@@ -19,6 +19,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.PlayCircle
+import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -60,6 +61,7 @@ fun RunVideoLinks(
     onOpenExternal: (String) -> Unit,
     externalLabel: @Composable (link: String) -> String,
     modifier: Modifier = Modifier,
+    onPractice: ((String) -> Unit)? = null,
 ) {
     val inApp = LocalInAppVideo.current
     var playing by rememberSaveable(links) { mutableStateOf(-1) }
@@ -84,6 +86,13 @@ fun RunVideoLinks(
                         TextButton(onClick = { onOpenExternal(link) }) {
                             Icon(Icons.AutoMirrored.Rounded.OpenInNew, null, Modifier.size(18.dp)); Spacer(Modifier.width(6.dp))
                             Text(stringResource(R.string.ui_video_open_youtube))
+                        }
+                    }
+                    if (onPractice != null) {
+                        // Opens the timer with this run floating as a reference video.
+                        OutlinedButton(onClick = { onPractice(link) }, modifier = Modifier.fillMaxWidth()) {
+                            Icon(Icons.Rounded.Timer, null); Spacer(Modifier.width(8.dp))
+                            Text(stringResource(R.string.ui_video_practice), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }
