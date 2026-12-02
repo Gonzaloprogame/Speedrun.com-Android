@@ -1,5 +1,15 @@
 # Cambios
 
+## 1.0.3
+
+- **Arreglado: la sesión de speedrun.com ya no se cierra sola.** Antes, tras cerrar la app o pasar
+  un rato en segundo plano, Perfil y Ajustes aparecían sin vincular aunque la API Key seguía
+  guardada: la app no la cargaba al arrancar de nuevo. Ahora se carga mientras se muestra la
+  pantalla de inicio.
+- **Más protección para la API Key.** Un fallo pasajero del almacén seguro de Android (por ejemplo,
+  justo después de encender el móvil) ya no la borra: se reintenta. Solo se elimina si es
+  imposible descifrarla, y en ese caso también se quita el «Vinculado como».
+
 ## 1.0.2
 
 - **Botones físicos para el cronómetro.** Con el ajuste *Ajustes → Timer → Botones físicos*, o

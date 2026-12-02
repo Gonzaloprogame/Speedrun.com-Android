@@ -79,7 +79,10 @@ interface UserRepository {
  * the `X-API-Key` header. There is no OAuth: the user copies the key from their settings page.
  */
 interface AccountRepository {
+    /** Whether a key is stored. Collecting it loads the stored key first (survives process death). */
     val hasApiKey: Flow<Boolean>
+    /** Loads the stored key at app start, so the session is already known when the UI appears. */
+    suspend fun restoreSession() {}
     /** Validates the key against `GET /profile`; stores it encrypted only if valid. */
     suspend fun linkWithApiKey(apiKey: String): Outcome<User>
     /** Deletes the stored key and linked profile locally. */

@@ -1,5 +1,9 @@
 package com.speedrunmobile.core.data.repository
 
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emitAll
+import kotlinx.coroutines.flow.flow
 import com.speedrunmobile.core.common.AppError
 import com.speedrunmobile.core.common.AppException
 import com.speedrunmobile.core.common.InputValidation
@@ -256,9 +260,20 @@ class AccountRepositoryImpl @Inject constructor(
     private val prefs: PreferencesDataSource,
 ) : AccountRepository {
 
-    override val hasApiKey: Flow<Boolean> = keyHolder.key.map { !it.isNullOrBlank() }
+    // Before 1.0.3 this only mapped the in-memory key, which starts empty in every new process:
+    // after Android killed the app, Profile/Settings looked signed out although the key was stored.
+    override val hasApiKey: Flow<Boolean> = flow {
+        keyHolder.ensureLoaded()
+        emitAll(keyHolder.key.map { !it.isNullOrBlank() })
+    }.distinctUntilChanged()
 
-    suspend fun init() = keyHolder.ensureLoaded()
+    override suspend fun restoreSession() {
+        keyHolder.ensureLoaded()
+        // The key was definitively unusable and removed: drop the stale "linked as" name too.
+        if (keyHolder.isLoaded && keyHolder.key.value.isNullOrBlank()) {
+            if (prefs.preferences.first().linkedUserId != null) prefs.setLinkedUser(null, null)
+        }
+    }
 
     override suspend fun linkWithApiKey(apiKey: String): Outcome<User> {
         val key = apiKey.trim()
