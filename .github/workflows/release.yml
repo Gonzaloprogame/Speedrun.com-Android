@@ -66,16 +66,31 @@ jobs:
           KEY_ALIAS: ${{ secrets.UPLOAD_KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
         run: |
-          if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::error::Missing signing secrets (UPLOAD_KEYSTORE_BASE64...). See docs/RELEASING.md."; exit 1
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "::error::Missing signing secrets (UPLOAD_KEYSTORE_BASE64, UPLOAD_KEYSTORE_PASSWORD, UPLOAD_KEY_ALIAS, UPLOAD_KEY_PASSWORD). See docs/RELEASING.md."; exit 1
           fi
-          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+          # Text pasted from a phone often gains spaces or line breaks: base64 ignores neither, so strip them.
+          if ! printf '%s' "$KEYSTORE_BASE64" | tr -d ' \t\r\n' | base64 --decode > "$RUNNER_TEMP/upload.jks" 2> "$RUNNER_TEMP/b64.err"; then
+            echo "::error::UPLOAD_KEYSTORE_BASE64 is not valid base64 ($(cat "$RUNNER_TEMP/b64.err")). Paste the whole content of UPLOAD_KEYSTORE_BASE64.txt again."; exit 1
+          fi
+          echo "Keystore: $(wc -c < "$RUNNER_TEMP/upload.jks") bytes"
+          # Passwords/alias: drop a trailing line break added by copy & paste.
+          STORE_PASSWORD="${STORE_PASSWORD%$'\n'}"; STORE_PASSWORD="${STORE_PASSWORD%$'\r'}"
+          KEY_PASSWORD="${KEY_PASSWORD%$'\n'}"; KEY_PASSWORD="${KEY_PASSWORD%$'\r'}"
+          KEY_ALIAS="$(printf '%s' "$KEY_ALIAS" | tr -d ' \t\r\n')"
+          if ! keytool -list -keystore "$RUNNER_TEMP/upload.jks" -storepass "$STORE_PASSWORD" > /dev/null 2>&1; then
+            echo "::error::The keystore cannot be opened: UPLOAD_KEYSTORE_BASE64 is incomplete/corrupted or UPLOAD_KEYSTORE_PASSWORD is wrong."; exit 1
+          fi
+          if ! keytool -list -keystore "$RUNNER_TEMP/upload.jks" -storepass "$STORE_PASSWORD" -alias "$KEY_ALIAS" > /dev/null 2>&1; then
+            echo "::error::UPLOAD_KEY_ALIAS does not exist in the keystore (expected: upload)."; exit 1
+          fi
           {
             echo "storeFile=$RUNNER_TEMP/upload.jks"
             echo "storePassword=$STORE_PASSWORD"
             echo "keyAlias=$KEY_ALIAS"
             echo "keyPassword=$KEY_PASSWORD"
           } > keystore.properties
+          echo "Signing key restored and verified."
 
       - name: Tests and lint
         if: steps.version.outputs.skip == 'false'
