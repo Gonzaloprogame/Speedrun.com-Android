@@ -1,38 +1,65 @@
 name: Release APK
 
-# Publishes a signed APK to GitHub Releases when a version tag is pushed:
-#   git tag v1.0.1 && git push origin v1.0.1
+# Publishes a signed APK to GitHub Releases automatically:
+#  - on every push to main whose app versionName has no release yet (merging a PR that bumps
+#    versionName in app/build.gradle.kts publishes vX.Y.Z with docs/release-notes.md);
+#  - when a v* tag is pushed, or manually from Actions → Release APK → Run workflow.
 # Required repository secrets (Settings → Secrets and variables → Actions):
 #   UPLOAD_KEYSTORE_BASE64  the .jks file encoded in base64
 #   UPLOAD_KEYSTORE_PASSWORD, UPLOAD_KEY_ALIAS, UPLOAD_KEY_PASSWORD
 on:
   push:
+    branches: [main]
     tags: ['v*']
   workflow_dispatch:
     inputs:
       tag:
-        description: Existing tag to (re)build, e.g. v1.0.0
-        required: true
+        description: Existing tag to (re)build, e.g. v1.0.0. Empty = version of main.
+        required: false
 
 permissions:
   contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
 
 jobs:
   release:
     runs-on: ubuntu-latest
     env:
-      TAG: ${{ github.event.inputs.tag || github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ env.TAG }}
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - name: Work out the version to publish
+        id: version
+        run: |
+          NAME=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          if [ -n "${{ github.event.inputs.tag }}" ]; then TAG="${{ github.event.inputs.tag }}";
+          elif [ "${{ github.ref_type }}" = "tag" ]; then TAG="${{ github.ref_name }}";
+          else TAG="v$NAME"; fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "version=${TAG#v}" >> "$GITHUB_OUTPUT"
+          # A push to main only publishes a version that has no release yet.
+          if [ "${{ github.ref_type }}" = "branch" ] && [ -z "${{ github.event.inputs.tag }}" ] && gh release view "$TAG" > /dev/null 2>&1; then
+            echo "Release $TAG already exists: nothing to publish."; echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: actions/setup-java@v4
+        if: steps.version.outputs.skip == 'false'
         with:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
+        if: steps.version.outputs.skip == 'false'
 
       - name: Restore signing key
+        if: steps.version.outputs.skip == 'false'
         env:
           KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
           STORE_PASSWORD: ${{ secrets.UPLOAD_KEYSTORE_PASSWORD }}
@@ -40,7 +67,7 @@ jobs:
           KEY_PASSWORD: ${{ secrets.UPLOAD_KEY_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_BASE64" ]; then
-            echo "::error::Missing signing secrets. See docs/RELEASING.md."; exit 1
+            echo "::error::Missing signing secrets (UPLOAD_KEYSTORE_BASE64...). See docs/RELEASING.md."; exit 1
           fi
           echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.jks"
           {
@@ -51,25 +78,26 @@ jobs:
           } > keystore.properties
 
       - name: Tests and lint
+        if: steps.version.outputs.skip == 'false'
         run: ./gradlew test lintDebug
 
       - name: Signed release APK
+        if: steps.version.outputs.skip == 'false'
         run: |
+          V="${{ steps.version.outputs.version }}"
           ./gradlew :app:assembleRelease
-          VERSION="${TAG#v}"
-          cp app/build/outputs/apk/release/app-release.apk "SpeedrunMobile-$VERSION.apk"
-          sha256sum "SpeedrunMobile-$VERSION.apk" > "SpeedrunMobile-$VERSION.apk.sha256"
+          cp app/build/outputs/apk/release/app-release.apk "SpeedrunMobile-$V.apk"
+          sha256sum "SpeedrunMobile-$V.apk" > "SpeedrunMobile-$V.apk.sha256"
 
       - name: Publish GitHub release
-        env:
-          GH_TOKEN: ${{ github.token }}
+        if: steps.version.outputs.skip == 'false'
         run: |
-          VERSION="${TAG#v}"
+          TAG="${{ steps.version.outputs.tag }}"; V="${{ steps.version.outputs.version }}"
           if gh release view "$TAG" > /dev/null 2>&1; then
-            gh release upload "$TAG" "SpeedrunMobile-$VERSION.apk" "SpeedrunMobile-$VERSION.apk.sha256" --clobber
+            gh release upload "$TAG" "SpeedrunMobile-$V.apk" "SpeedrunMobile-$V.apk.sha256" --clobber
           else
-            gh release create "$TAG" "SpeedrunMobile-$VERSION.apk" "SpeedrunMobile-$VERSION.apk.sha256" \
-              --title "Speedrun Mobile $VERSION" --notes-file docs/release-notes.md
+            gh release create "$TAG" "SpeedrunMobile-$V.apk" "SpeedrunMobile-$V.apk.sha256" \
+              --target "${{ github.sha }}" --title "Speedrun Mobile $V" --notes-file docs/release-notes.md --latest
           fi
 
       - name: Remove signing key
