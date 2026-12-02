@@ -63,7 +63,7 @@ anuncios y sin seguimiento.
 - Buscador de **juegos y corredores**.
 - **Leaderboards** completos: subcategorías, filtros por plataforma, región, emulador, vídeo y fecha, **podio** del top 3 y comparación de dos corredores.
 - **Fichas de juego** con categorías, niveles, variables, reglas y récords.
-- **Runs** con tiempos, vídeo, splits, comentario y verificación.
+- **Runs** con tiempos, splits, comentario, verificación y **vídeos de YouTube dentro de la app** (reproductor oficial).
 - **Perfiles** con personal bests, historial y estadísticas.
 - **Modo sin conexión** con los últimos datos e indicador de lo recientes que son.
 

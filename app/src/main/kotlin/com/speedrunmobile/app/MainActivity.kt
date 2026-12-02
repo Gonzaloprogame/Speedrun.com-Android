@@ -10,6 +10,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.core.os.LocaleListCompat
@@ -18,6 +19,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.speedrunmobile.app.ui.SpeedrunAppUi
 import com.speedrunmobile.core.designsystem.theme.SpeedrunTheme
 import com.speedrunmobile.core.model.AppLanguage
+import com.speedrunmobile.core.ui.video.LocalInAppVideo
 import com.speedrunmobile.core.model.ThemeMode
 import com.speedrunmobile.feature.onboarding.OnboardingScreen
 import dagger.hilt.android.AndroidEntryPoint
@@ -46,7 +48,7 @@ class MainActivity : AppCompatActivity() {
                 when {
                     prefs == null -> Unit // splash screen still visible
                     !prefs.onboardingCompleted -> OnboardingScreen(onOpenUrl = ::openWebLink)
-                    else -> SpeedrunAppUi()
+                    else -> CompositionLocalProvider(LocalInAppVideo provides prefs.inAppVideo) { SpeedrunAppUi() }
                 }
             }
         }

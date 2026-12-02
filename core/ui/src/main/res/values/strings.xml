@@ -41,4 +41,14 @@
     <string name="ui_timing_realtime">RTA</string>
     <string name="ui_timing_realtime_noloads">Load-removed</string>
     <string name="ui_timing_ingame">In-game</string>
+    <string name="ui_video_play_here">Watch here</string>
+    <string name="ui_video_youtube">YouTube</string>
+    <string name="ui_video_youtube_from">YouTube · starts at %1$s</string>
+    <string name="ui_video_privacy_hint">Loads the official YouTube player</string>
+    <string name="ui_video_open_youtube">Open in YouTube</string>
+    <string name="ui_video_error_embed">The uploader doesn\'t allow this video to play outside YouTube.</string>
+    <string name="ui_video_error_unavailable">This video is unavailable or private.</string>
+    <string name="ui_video_error_offline">No connection: the video can\'t be loaded.</string>
+    <string name="ui_video_error_generic">The video couldn\'t be played.</string>
+    <string name="ui_video_error_hint">Use “Open in YouTube” below.</string>
 </resources>

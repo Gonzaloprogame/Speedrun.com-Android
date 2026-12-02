@@ -48,4 +48,7 @@
     <string name="set_api_docs">Documentación de la API de speedrun.com</string>
     <string name="set_show_intro">Ver la introducción de nuevo</string>
     <string name="set_privacy_policy">Política de privacidad</string>
+    <string name="set_videos">Vídeos</string>
+    <string name="set_in_app_video">Reproducir vídeos de YouTube en la app</string>
+    <string name="set_in_app_video_desc">Las runs con enlace de YouTube se ven aquí con el reproductor oficial de YouTube. Desactivado: se abren en YouTube o en el navegador.</string>
 </resources>

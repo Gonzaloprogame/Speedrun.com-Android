@@ -116,6 +116,7 @@ class PreferencesRepositoryImpl @Inject constructor(private val source: Preferen
     override suspend fun setTimerShowMillis(enabled: Boolean) { source.setTimerMillis(enabled) }
     override suspend fun setTimerKeepScreenOn(enabled: Boolean) { source.setKeepScreenOn(enabled) }
     override suspend fun setTimerHaptics(enabled: Boolean) { source.setHaptics(enabled) }
+    override suspend fun setInAppVideo(enabled: Boolean) { source.setInAppVideo(enabled) }
     override suspend fun setLinkedUser(id: String?, name: String?) { source.setLinkedUser(id, name) }
     override suspend fun setOnboardingCompleted(done: Boolean) { source.setOnboardingCompleted(done) }
 }

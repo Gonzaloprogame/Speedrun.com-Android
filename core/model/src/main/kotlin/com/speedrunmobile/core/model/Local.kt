@@ -59,6 +59,8 @@ data class UserPreferences(
     val timerKeepScreenOn: Boolean = true,
     val timerHaptics: Boolean = true,
     val wifiOnlySync: Boolean = false,
+    /** Play YouTube run videos inside the app (official embedded player) instead of opening them. */
+    val inAppVideo: Boolean = true,
     val linkedUserId: String? = null,
     val linkedUserName: String? = null,
     /** False until the first-launch introduction has been completed or skipped. */

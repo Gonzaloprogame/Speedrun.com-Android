@@ -2,7 +2,6 @@ package com.speedrunmobile.feature.runs
 
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.semantics.Role
-import com.speedrunmobile.core.designsystem.component.GradientButton
 import com.speedrunmobile.core.designsystem.component.HeroBackdrop
 import com.speedrunmobile.core.designsystem.component.Overline
 import com.speedrunmobile.core.designsystem.theme.Brand
@@ -24,7 +23,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.Timeline
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -52,6 +50,7 @@ import com.speedrunmobile.core.designsystem.component.RemoteImage
 import com.speedrunmobile.core.designsystem.component.SectionHeader
 import com.speedrunmobile.core.designsystem.component.SrCard
 import com.speedrunmobile.core.designsystem.component.FitText
+import com.speedrunmobile.core.ui.video.RunVideoLinks
 import com.speedrunmobile.core.designsystem.theme.TimerTextStyles
 import com.speedrunmobile.core.model.Player
 import com.speedrunmobile.core.model.RunDetail
@@ -184,16 +183,7 @@ private fun RunContent(d: RunDetail, freshness: com.speedrunmobile.core.ui.Fresh
                 if (run.videoLinks.isEmpty() && run.videoText.isNullOrBlank()) {
                     Text(stringResource(R.string.run_no_video), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                run.videoLinks.forEachIndexed { i, link ->
-                    if (i == 0) {
-                        GradientButton(stringResource(R.string.run_watch), { navigator.openExternal(link) }, Modifier.fillMaxWidth(), icon = Icons.Rounded.PlayCircle, brush = Brand.warmGradient)
-                    } else {
-                        OutlinedButton(onClick = { navigator.openExternal(link) }, modifier = Modifier.fillMaxWidth()) {
-                            Icon(Icons.Rounded.PlayCircle, null); Spacer(Modifier.width(8.dp))
-                            Text(link.removePrefix("https://").removePrefix("http://").removePrefix("www."), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
-                    }
-                }
+                RunVideoLinks(run.videoLinks, onOpenExternal = navigator::openExternal, externalLabel = { stringResource(R.string.run_watch) })
                 run.videoText?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                 run.splitsUrl?.let { url ->
                     TextButton(onClick = { navigator.openExternal(url) }) { Icon(Icons.Rounded.Timeline, null); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.run_splits)) }

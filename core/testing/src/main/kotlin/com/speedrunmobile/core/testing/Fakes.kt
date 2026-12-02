@@ -112,6 +112,7 @@ class FakePreferencesRepository(initial: UserPreferences = UserPreferences()) : 
     override suspend fun setTimerShowMillis(enabled: Boolean) = state.update { it.copy(timerShowMillis = enabled) }
     override suspend fun setTimerKeepScreenOn(enabled: Boolean) = state.update { it.copy(timerKeepScreenOn = enabled) }
     override suspend fun setTimerHaptics(enabled: Boolean) = state.update { it.copy(timerHaptics = enabled) }
+    override suspend fun setInAppVideo(enabled: Boolean) = state.update { it.copy(inAppVideo = enabled) }
     override suspend fun setLinkedUser(id: String?, name: String?) = state.update { it.copy(linkedUserId = id, linkedUserName = name) }
     override suspend fun setOnboardingCompleted(done: Boolean) = state.update { it.copy(onboardingCompleted = done) }
 }

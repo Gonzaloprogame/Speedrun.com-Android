@@ -1,6 +1,6 @@
 # Speedrun Mobile Privacy Policy
 
-Last updated: December 1, 2026
+Last updated: December 2, 2026
 
 Speedrun Mobile is an independent app to browse public speedrun.com data and practice speedruns with local tools. It is not affiliated with or endorsed by speedrun.com.
 
@@ -40,6 +40,10 @@ If Android backup is enabled, the system may include this local data (never the 
 ## External links
 
 Videos, speedrun.com pages and other links open in your browser or the corresponding app. What happens there depends on those services.
+
+## YouTube videos
+
+If you tap "Watch here" on a run with a YouTube link, the app loads the official YouTube player (youtube.com) inside the app. From that moment YouTube (Google) receives your IP address and whatever data its player needs, under Google's privacy policy. Nothing is loaded from YouTube until you tap the button, and in Settings > Videos you can turn this off to open videos outside the app.
 
 ## Use of speedrun.com data
 

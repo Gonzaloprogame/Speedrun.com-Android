@@ -48,4 +48,7 @@
     <string name="set_api_docs">speedrun.com API documentation</string>
     <string name="set_show_intro">Show the introduction again</string>
     <string name="set_privacy_policy">Privacy policy</string>
+    <string name="set_videos">Videos</string>
+    <string name="set_in_app_video">Play YouTube videos in the app</string>
+    <string name="set_in_app_video_desc">Runs with a YouTube link play here with the official YouTube player. Off: they open in YouTube or the browser.</string>
 </resources>

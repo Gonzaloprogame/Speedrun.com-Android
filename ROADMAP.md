@@ -28,6 +28,13 @@ comprobado contra la API real; lo que no se ha podido probar en un dispositivo s
 | 10 | Auditoría visual previa a publicación (31 pantallas × 5 configuraciones) y corrección de bugs de UI | ✅ 113 capturas revisadas; ver abajo |
 | 11 | Distribución: APK firmado en GitHub Releases (workflow por tag), política de privacidad en la app y en HTML, ficha y gráficos para una futura publicación en Play | ✅ APK 1.0.0 firmado; R8 conserva serializadores, Retrofit, Room y rutas (comprobado en el mapping) |
 
+## 1.0.1
+
+- Vídeos de YouTube dentro de la app (reproductor IFrame oficial en WebView, identificado con el
+  `Referer` `https://<applicationId>` como exige YouTube; sin elementos sobre el reproductor;
+  errores 100/101/150 con alternativa "Abrir en YouTube"). Ajuste para desactivarlo. Pendiente de
+  probar en dispositivo: reproducción real y pantalla completa (Robolectric no ejecuta WebView).
+
 ## Pruebas
 
 - `./gradlew test`: 203 tests (dominio, red con fixtures reales, caché, Room/Robolectric,
