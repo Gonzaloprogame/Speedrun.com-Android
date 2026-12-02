@@ -4,12 +4,14 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.KeyEvent
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.core.os.LocaleListCompat
@@ -18,6 +20,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.speedrunmobile.app.ui.SpeedrunAppUi
 import com.speedrunmobile.core.designsystem.theme.SpeedrunTheme
 import com.speedrunmobile.core.model.AppLanguage
+import com.speedrunmobile.core.ui.input.HardwareKeyDispatcher
+import com.speedrunmobile.core.ui.video.LocalInAppVideo
 import com.speedrunmobile.core.model.ThemeMode
 import com.speedrunmobile.feature.onboarding.OnboardingScreen
 import dagger.hilt.android.AndroidEntryPoint
@@ -46,11 +50,15 @@ class MainActivity : AppCompatActivity() {
                 when {
                     prefs == null -> Unit // splash screen still visible
                     !prefs.onboardingCompleted -> OnboardingScreen(onOpenUrl = ::openWebLink)
-                    else -> SpeedrunAppUi()
+                    else -> CompositionLocalProvider(LocalInAppVideo provides prefs.inAppVideo) { SpeedrunAppUi() }
                 }
             }
         }
     }
+
+    /** Physical buttons (volume, headset, Bluetooth remotes) can drive the timer while it is shown. */
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean =
+        HardwareKeyDispatcher.dispatch(event) || super.dispatchKeyEvent(event)
 
     /** Opens only https links in the browser (used by the introduction). */
     private fun openWebLink(url: String) {

@@ -28,6 +28,27 @@ comprobado contra la API real; lo que no se ha podido probar en un dispositivo s
 | 10 | Auditoría visual previa a publicación (31 pantallas × 5 configuraciones) y corrección de bugs de UI | ✅ 113 capturas revisadas; ver abajo |
 | 11 | Distribución: APK firmado en GitHub Releases (workflow por tag), política de privacidad en la app y en HTML, ficha y gráficos para una futura publicación en Play | ✅ APK 1.0.0 firmado; R8 conserva serializadores, Retrofit, Room y rutas (comprobado en el mapping) |
 
+## 1.0.2
+
+- **Botones físicos:** `HardwareKeyDispatcher` intercepta las teclas en `MainActivity`, solo con
+  el cronómetro en pantalla y el ajuste activado. Consume la tecla completa para que no cambie el
+  volumen e ignora las repeticiones por mantenerla pulsada.
+- **Reproductor flotante:** se arrastra por su barra superior y nada se dibuja encima del vídeo,
+  que mide como mínimo 200 px de alto.
+- **Tarjetas para compartir:** se dibujan con Canvas a 1080×1350 y se comparten mediante
+  FileProvider (`cache/shared`).
+- **Pendiente de probar en dispositivo:**
+  - los botones de auriculares y mandos Bluetooth reales;
+  - el reproductor flotante con vídeo real;
+  - el menú de compartir.
+
+## 1.0.1
+
+- Vídeos de YouTube dentro de la app (reproductor IFrame oficial en WebView, identificado con el
+  `Referer` `https://<applicationId>` como exige YouTube; sin elementos sobre el reproductor;
+  errores 100/101/150 con alternativa "Abrir en YouTube"). Ajuste para desactivarlo. Pendiente de
+  probar en dispositivo: reproducción real y pantalla completa (Robolectric no ejecuta WebView).
+
 ## Pruebas
 
 - `./gradlew test`: 203 tests (dominio, red con fixtures reales, caché, Room/Robolectric,

@@ -1,6 +1,6 @@
 # Speedrun Mobile Privacy Policy
 
-Last updated: December 1, 2026
+Last updated: December 2, 2026
 
 Speedrun Mobile is an independent app to browse public speedrun.com data and practice speedruns with local tools. It is not affiliated with or endorsed by speedrun.com.
 
@@ -29,6 +29,8 @@ You can link your account by pasting your personal speedrun.com API key. The app
 
 The app stores locally: your preferences (language, theme, timer), favorites and followed items, history of visited games, runs, runners and leaderboards, a cache of API responses for offline use, your split sets, attempts, local challenges and races, and the state of the running timer. This data is not sent to the developer.
 
+If you share a card of your PB or of a run, the image is generated on the device and only sent to the app you pick in the share sheet.
+
 If Android backup is enabled, the system may include this local data (never the API key) in your Google account backup, depending on your settings.
 
 ## Permissions
@@ -40,6 +42,10 @@ If Android backup is enabled, the system may include this local data (never the 
 ## External links
 
 Videos, speedrun.com pages and other links open in your browser or the corresponding app. What happens there depends on those services.
+
+## YouTube videos
+
+If you tap "Watch here" on a run with a YouTube link, the app loads the official YouTube player (youtube.com) inside the app. From that moment YouTube (Google) receives your IP address and whatever data its player needs, under Google's privacy policy. Nothing is loaded from YouTube until you tap the button, and in Settings > Videos you can turn this off to open videos outside the app.
 
 ## Use of speedrun.com data
 

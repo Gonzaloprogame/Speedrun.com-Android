@@ -69,6 +69,8 @@ class SettingsViewModel @Inject constructor(
     fun setTimerMillis(enabled: Boolean) = viewModelScope.launch { prefs.setTimerShowMillis(enabled) }
     fun setKeepScreenOn(enabled: Boolean) = viewModelScope.launch { prefs.setTimerKeepScreenOn(enabled) }
     fun setHaptics(enabled: Boolean) = viewModelScope.launch { prefs.setTimerHaptics(enabled) }
+    fun setInAppVideo(enabled: Boolean) = viewModelScope.launch { prefs.setInAppVideo(enabled) }
+    fun setHardwareKeys(enabled: Boolean) = viewModelScope.launch { prefs.setTimerHardwareKeys(enabled) }
 
     fun clearCache() = viewModelScope.launch { cache.clearCache(); refreshCacheCount() }
     fun clearHistory() = viewModelScope.launch { history.clear() }

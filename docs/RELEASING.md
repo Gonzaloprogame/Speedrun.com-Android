@@ -26,13 +26,22 @@ En el repositorio: *Settings → Secrets and variables → Actions → New repos
 
 ## Publicar una versión
 
-1. Sube `versionCode` (+1) y `versionName` en `app/build.gradle.kts` y actualiza
-   `docs/release-notes.md`.
-2. Crea y sube un tag: `git tag v1.0.1 && git push origin v1.0.1` (o crea la release desde la web
-   de GitHub con un tag nuevo `v1.0.1`).
-3. El workflow **Release APK** ejecuta tests y lint, compila el APK firmado con R8 y lo adjunta a
-   la release junto con su `.sha256`. También se puede relanzar a mano desde *Actions → Release APK
-   → Run workflow* indicando el tag.
+**Automático al fusionar en `main`.** El workflow **Release APK** se ejecuta en cada push a `main`
+y lee `versionName` de `app/build.gradle.kts`. Si todavía no existe la release `vX.Y.Z`:
+1. pasa los tests y lint;
+2. compila el APK firmado con R8;
+3. crea el tag y la release con `docs/release-notes.md`;
+4. adjunta `SpeedrunMobile-X.Y.Z.apk` y su `.sha256`.
+
+Si la versión ya está publicada, no hace nada. Para sacar una versión basta un PR que:
+- suba `versionCode` (+1) y `versionName`;
+- actualice `docs/release-notes.md` y `CHANGELOG.md`.
+
+Al fusionarlo, la versión se publica sola.
+
+Otras formas:
+- Subir un tag `vX.Y.Z`.
+- *Actions → Release APK → Run workflow*, indicando un tag para recompilar su APK.
 
 En local (con `keystore.properties` en la raíz): `./gradlew :app:assembleRelease` →
 `app/build/outputs/apk/release/app-release.apk`.

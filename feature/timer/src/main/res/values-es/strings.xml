@@ -65,4 +65,12 @@
     <string name="race_resume_all">Reanudar todo</string>
     <string name="race_reset_all">Reiniciar</string>
     <string name="race_local_note">Carrera local · resultado privado, no es un ranking oficial</string>
+    <string name="timer_reference_video">Vídeo de referencia…</string>
+    <string name="timer_hardware_keys">Botones físicos</string>
+    <string name="timer_keys_hint">🎮 Vol+ / Intro: split · Vol−: deshacer</string>
+    <string name="timer_reference_hint">Pega un enlace de YouTube (por ejemplo, el récord del mundo) para verlo flotando sobre el timer. Truco: en una run, pulsa «Practicar con este vídeo».</string>
+    <string name="timer_reference_link">Enlace de YouTube</string>
+    <string name="timer_reference_invalid">No es un enlace de vídeo de YouTube</string>
+    <string name="timer_reference_show">Mostrar</string>
+    <string name="timer_reference_remove">Quitar</string>
 </resources>

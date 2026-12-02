@@ -1,8 +1,14 @@
 package com.speedrunmobile.feature.runs
 
+import com.speedrunmobile.core.ui.share.ShareCardDialog
+import com.speedrunmobile.core.ui.share.ShareCard
+import com.speedrunmobile.core.model.RunStatusType
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.material.icons.rounded.Share
 import androidx.compose.foundation.clickable
 import androidx.compose.ui.semantics.Role
-import com.speedrunmobile.core.designsystem.component.GradientButton
 import com.speedrunmobile.core.designsystem.component.HeroBackdrop
 import com.speedrunmobile.core.designsystem.component.Overline
 import com.speedrunmobile.core.designsystem.theme.Brand
@@ -24,7 +30,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.Timeline
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -52,6 +57,7 @@ import com.speedrunmobile.core.designsystem.component.RemoteImage
 import com.speedrunmobile.core.designsystem.component.SectionHeader
 import com.speedrunmobile.core.designsystem.component.SrCard
 import com.speedrunmobile.core.designsystem.component.FitText
+import com.speedrunmobile.core.ui.video.RunVideoLinks
 import com.speedrunmobile.core.designsystem.theme.TimerTextStyles
 import com.speedrunmobile.core.model.Player
 import com.speedrunmobile.core.model.RunDetail
@@ -59,6 +65,7 @@ import com.speedrunmobile.core.model.TimingMethod
 import com.speedrunmobile.core.navigation.AppNavigator
 import com.speedrunmobile.core.navigation.GameDetailRoute
 import com.speedrunmobile.core.navigation.LeaderboardRoute
+import com.speedrunmobile.core.navigation.TimerRoute
 import com.speedrunmobile.core.navigation.UserRoute
 import com.speedrunmobile.core.ui.BackButton
 import com.speedrunmobile.core.ui.FavoriteIconButton
@@ -77,6 +84,7 @@ fun RunDetailScreen(navigator: AppNavigator, viewModel: RunDetailViewModel = hil
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
     val scrolled by listState.scrolledPastHero()
     val detail = (state as? com.speedrunmobile.core.ui.LoadState.Content)?.data
+    var shareCard by remember { mutableStateOf<ShareCard?>(null) }
     androidx.compose.material3.Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) { Box(Modifier.fillMaxSize()) {
         when (val s = state) {
             com.speedrunmobile.core.ui.LoadState.Loading -> com.speedrunmobile.core.designsystem.component.SkeletonList(loadingDescription = stringResource(UiR.string.ui_loading), modifier = Modifier.padding(top = 80.dp))
@@ -87,11 +95,28 @@ fun RunDetailScreen(navigator: AppNavigator, viewModel: RunDetailViewModel = hil
         }
         OverlayTopBar(detail?.game?.name ?: stringResource(R.string.run_title), scrolled, navigator::back) {
             FavoriteIconButton(isFavorite, viewModel::toggleFavorite)
+            detail?.let { d -> IconButton(onClick = { shareCard = d.toShareCard() }) { Icon(Icons.Rounded.Share, stringResource(UiR.string.share_action)) } }
             detail?.run?.weblink?.let { link ->
                 IconButton(onClick = { navigator.openExternal(link) }) { Icon(Icons.AutoMirrored.Rounded.OpenInNew, stringResource(R.string.run_open_original)) }
             }
         }
     } }
+    shareCard?.let { ShareCardDialog(it, onDismiss = { shareCard = null }) }
+}
+
+/** Official run → share card (status and data exactly as returned by the API). */
+private fun RunDetail.toShareCard(): ShareCard.OfficialRun {
+    val showMs = gameRuleset?.showMilliseconds ?: false
+    return ShareCard.OfficialRun(
+        gameName = game?.name ?: run.gameId,
+        categoryName = listOfNotNull(category?.name, level?.name).joinToString(" · "),
+        time = TimeFormat.formatMillis(run.times.primaryMillis, showMs || run.times.primaryMillis % 1000 != 0L),
+        runners = players.joinToString(", ") { p -> when (p) { is Player.Registered -> p.user.name; is Player.Guest -> p.name } },
+        verified = run.status.type == RunStatusType.VERIFIED,
+        date = run.date,
+        platform = platform?.name,
+        weblink = run.weblink,
+    )
 }
 
 @Composable
@@ -184,16 +209,10 @@ private fun RunContent(d: RunDetail, freshness: com.speedrunmobile.core.ui.Fresh
                 if (run.videoLinks.isEmpty() && run.videoText.isNullOrBlank()) {
                     Text(stringResource(R.string.run_no_video), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
-                run.videoLinks.forEachIndexed { i, link ->
-                    if (i == 0) {
-                        GradientButton(stringResource(R.string.run_watch), { navigator.openExternal(link) }, Modifier.fillMaxWidth(), icon = Icons.Rounded.PlayCircle, brush = Brand.warmGradient)
-                    } else {
-                        OutlinedButton(onClick = { navigator.openExternal(link) }, modifier = Modifier.fillMaxWidth()) {
-                            Icon(Icons.Rounded.PlayCircle, null); Spacer(Modifier.width(8.dp))
-                            Text(link.removePrefix("https://").removePrefix("http://").removePrefix("www."), maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        }
-                    }
-                }
+                RunVideoLinks(
+                    run.videoLinks, onOpenExternal = navigator::openExternal, externalLabel = { stringResource(R.string.run_watch) },
+                    onPractice = { navigator.navigate(TimerRoute(videoUrl = it)) },
+                )
                 run.videoText?.takeIf { it.isNotBlank() }?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                 run.splitsUrl?.let { url ->
                     TextButton(onClick = { navigator.openExternal(url) }) { Icon(Icons.Rounded.Timeline, null); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.run_splits)) }

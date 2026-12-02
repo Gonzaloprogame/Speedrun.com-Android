@@ -14,3 +14,4 @@ build/
 !debug.keystore
 keystore.properties
 /dist/
+__pycache__/

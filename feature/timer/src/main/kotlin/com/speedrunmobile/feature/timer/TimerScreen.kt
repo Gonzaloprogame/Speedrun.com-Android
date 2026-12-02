@@ -1,5 +1,19 @@
 package com.speedrunmobile.feature.timer
 
+import androidx.compose.material3.SnackbarResult
+import androidx.compose.material3.SnackbarDuration
+import com.speedrunmobile.core.ui.share.ShareCardDialog
+import com.speedrunmobile.core.ui.share.ShareCard
+import androidx.compose.material.icons.rounded.OndemandVideo
+import androidx.compose.material.icons.rounded.SportsEsports
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Switch
+import androidx.compose.runtime.rememberUpdatedState
+import com.speedrunmobile.core.common.YouTubeLink
+import com.speedrunmobile.core.ui.input.HardwareKeyDispatcher
+import com.speedrunmobile.core.ui.input.TimerKeyAction
+import com.speedrunmobile.core.ui.input.TimerKeyMap
+import com.speedrunmobile.core.ui.video.FloatingVideo
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -122,6 +136,29 @@ fun TimerScreen(navigator: AppNavigator, viewModel: TimerViewModel = hiltViewMod
         }
     }
 
+    // Physical buttons (volume, headset, Bluetooth remotes, keyboards) while this screen is shown.
+    val keysEnabled = prefs.timerHardwareKeys
+    val hapticsOn by rememberUpdatedState(prefs.timerHaptics)
+    DisposableEffect(keysEnabled) {
+        if (keysEnabled) {
+            HardwareKeyDispatcher.handler = { event ->
+                TimerKeyMap.handle(event) { action ->
+                    when (action) {
+                        TimerKeyAction.SPLIT -> {
+                            if (hapticsOn) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                            viewModel.primary()
+                        }
+                        TimerKeyAction.UNDO -> viewModel.undo()
+                        TimerKeyAction.PAUSE -> viewModel.togglePause()
+                    }
+                }
+            }
+        }
+        onDispose { HardwareKeyDispatcher.handler = null }
+    }
+    val referenceVideo by viewModel.referenceVideo.collectAsStateWithLifecycle()
+    var videoDialog by remember { mutableStateOf(false) }
+
     val view = LocalView.current
     val keepOn = prefs.timerKeepScreenOn && state.isActive
     DisposableEffect(keepOn) {
@@ -133,15 +170,20 @@ fun TimerScreen(navigator: AppNavigator, viewModel: TimerViewModel = hiltViewMod
     val savedGolds = saved?.let { pluralStringResource(R.plurals.timer_saved_golds, it.newGolds, it.newGolds) }
     val savedPlain = stringResource(R.string.timer_saved)
     val savedChallenges = saved?.let { pluralStringResource(R.plurals.timer_saved_challenge, it.challengesCompleted, it.challengesCompleted) }
+    val sharePbLabel = stringResource(com.speedrunmobile.core.ui.R.string.share_pb_action)
+    var shareCard by remember { mutableStateOf<ShareCard?>(null) }
     LaunchedEffect(saved) {
         val s = saved ?: return@LaunchedEffect
         val msg = buildString {
             append(if (s.isPersonalBest) savedPb else if (s.newGolds > 0) savedGolds else savedPlain)
             if (s.challengesCompleted > 0) append(" · ").append(savedChallenges)
         }
-        snackbar.showSnackbar(msg)
+        // New PB: offer the share card right away.
+        val result = snackbar.showSnackbar(msg, actionLabel = if (s.isPersonalBest) sharePbLabel else null, duration = SnackbarDuration.Long)
+        if (result == SnackbarResult.ActionPerformed) shareCard = viewModel.splitSet.value?.let(ShareCard::fromSplitSet)
         viewModel.dismissSaved()
     }
+    shareCard?.let { ShareCardDialog(it, onDismiss = { shareCard = null }) }
 
     val segments = viewModel.segments()
     val summary = SplitComparator.summarize(segments, state, now, comparison)
@@ -165,6 +207,17 @@ fun TimerScreen(navigator: AppNavigator, viewModel: TimerViewModel = hiltViewMod
                         sets.forEach { s -> DropdownMenuItem(text = { Text(s.name) }, onClick = { menu = false; viewModel.selectSplitSet(s.id) }) }
                         HorizontalDivider()
                         DropdownMenuItem(text = { Text(stringResource(R.string.timer_manage_splits)) }, onClick = { menu = false; navigator.navigate(SplitsListRoute) })
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.timer_reference_video)) },
+                            leadingIcon = { Icon(Icons.Rounded.OndemandVideo, null) },
+                            onClick = { menu = false; videoDialog = true },
+                        )
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.timer_hardware_keys)) },
+                            leadingIcon = { Icon(Icons.Rounded.SportsEsports, null) },
+                            trailingIcon = { Switch(checked = keysEnabled, onCheckedChange = null) },
+                            onClick = { viewModel.setHardwareKeys(!keysEnabled) },
+                        )
                     }
                 },
                 actions = {
@@ -187,6 +240,12 @@ fun TimerScreen(navigator: AppNavigator, viewModel: TimerViewModel = hiltViewMod
         val fontScale = LocalDensity.current.fontScale
         val compact = maxHeight < 620.dp || (fontScale > 1.25f && maxHeight < 900.dp)
         Column(Modifier.fillMaxSize()) {
+            if (keysEnabled) {
+                Text(
+                    stringResource(R.string.timer_keys_hint), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(horizontal = 16.dp, vertical = 2.dp),
+                )
+            }
             if (hasSplits) {
                 Text(
                     stringResource(if (comparison == Comparison.PERSONAL_BEST) R.string.timer_vs_pb else R.string.timer_vs_best),
@@ -281,7 +340,20 @@ fun TimerScreen(navigator: AppNavigator, viewModel: TimerViewModel = hiltViewMod
                 modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 6.dp),
             )
         }
+        referenceVideo?.let { url ->
+            YouTubeLink.parse(url)?.let { video ->
+                FloatingVideo(video, onClose = { viewModel.setReferenceVideo(null) }, onOpenExternal = { navigator.openExternal(url) })
+            }
+        }
       }
+    }
+
+    if (videoDialog) {
+        ReferenceVideoDialog(
+            current = referenceVideo,
+            onDismiss = { videoDialog = false },
+            onSave = { viewModel.setReferenceVideo(it); videoDialog = false },
+        )
     }
 
     if (confirmReset) {
@@ -388,4 +460,32 @@ private fun Controls(
             FilledTonalIconButton(onClick = onReset, enabled = phase != TimerPhase.NOT_STARTED) { Icon(Icons.Rounded.RestartAlt, stringResource(R.string.timer_reset)) }
         }
     }
+}
+
+
+/** Paste a YouTube link to keep it floating over the timer while practising. */
+@Composable
+private fun ReferenceVideoDialog(current: String?, onDismiss: () -> Unit, onSave: (String?) -> Unit) {
+    var text by remember { mutableStateOf(current.orEmpty()) }
+    val valid = YouTubeLink.parse(text) != null
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.timer_reference_video)) },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text(stringResource(R.string.timer_reference_hint), style = MaterialTheme.typography.bodyMedium)
+                OutlinedTextField(
+                    text, { text = it.take(300) }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                    label = { Text(stringResource(R.string.timer_reference_link)) },
+                    isError = text.isNotBlank() && !valid,
+                    supportingText = { if (text.isNotBlank() && !valid) Text(stringResource(R.string.timer_reference_invalid)) },
+                )
+            }
+        },
+        confirmButton = { TextButton(onClick = { onSave(text) }, enabled = valid) { Text(stringResource(R.string.timer_reference_show)) } },
+        dismissButton = {
+            if (current != null) TextButton(onClick = { onSave(null) }) { Text(stringResource(R.string.timer_reference_remove)) }
+            else TextButton(onClick = onDismiss) { Text(stringResource(com.speedrunmobile.core.ui.R.string.ui_cancel)) }
+        },
+    )
 }

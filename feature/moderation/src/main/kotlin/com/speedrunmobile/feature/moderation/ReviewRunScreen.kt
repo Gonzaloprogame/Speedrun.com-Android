@@ -27,7 +27,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.OpenInNew
 import androidx.compose.material.icons.rounded.Block
 import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material.icons.rounded.Timeline
 import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.material.icons.rounded.Warning
@@ -67,6 +66,7 @@ import com.speedrunmobile.core.common.AppError
 import com.speedrunmobile.core.common.TimeFormat
 import com.speedrunmobile.core.designsystem.component.ErrorState
 import com.speedrunmobile.core.designsystem.component.FitText
+import com.speedrunmobile.core.ui.video.RunVideoLinks
 import com.speedrunmobile.core.designsystem.component.GradientButton
 import com.speedrunmobile.core.designsystem.component.HeroBackdrop
 import com.speedrunmobile.core.designsystem.component.InfoRow
@@ -222,10 +222,7 @@ private fun ReviewContent(
         item { SectionHeader(stringResource(R.string.mod_videos)) }
         item {
             Column(Modifier.padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                run.videoLinks.forEachIndexed { i, link ->
-                    if (i == 0) GradientButton(stringResource(R.string.mod_watch, link.host()), { navigator.openExternal(link) }, Modifier.fillMaxWidth(), icon = Icons.Rounded.PlayCircle, brush = Brand.warmGradient)
-                    else OutlinedButton(onClick = { navigator.openExternal(link) }, modifier = Modifier.fillMaxWidth()) { Text(link.shortLink(), maxLines = 1, overflow = TextOverflow.Ellipsis) }
-                }
+                RunVideoLinks(run.videoLinks, onOpenExternal = navigator::openExternal, externalLabel = { stringResource(R.string.mod_watch, it.host()) })
                 if (run.videoLinks.isEmpty()) Banner(stringResource(R.string.mod_no_video), SpeedrunTheme.colors.behind, padded = false)
                 run.splitsUrl?.let { url -> TextButton(onClick = { navigator.openExternal(url) }) { Icon(Icons.Rounded.Timeline, null); Spacer(Modifier.width(6.dp)); Text(stringResource(R.string.mod_splits)) } }
             }

@@ -63,7 +63,7 @@ anuncios y sin seguimiento.
 - Buscador de **juegos y corredores**.
 - **Leaderboards** completos: subcategorías, filtros por plataforma, región, emulador, vídeo y fecha, **podio** del top 3 y comparación de dos corredores.
 - **Fichas de juego** con categorías, niveles, variables, reglas y récords.
-- **Runs** con tiempos, vídeo, splits, comentario y verificación.
+- **Runs** con tiempos, splits, comentario, verificación y **vídeos de YouTube dentro de la app** (reproductor oficial).
 - **Perfiles** con personal bests, historial y estadísticas.
 - **Modo sin conexión** con los últimos datos e indicador de lo recientes que son.
 
@@ -74,6 +74,9 @@ anuncios y sin seguimiento.
 - Cronómetro de **alta precisión**: no se desvía al bloquear la pantalla y recupera el tiempo si se cierra la app.
 - Comparación con tu **PB** o tus **mejores segmentos**, deltas en directo, *golds*, suma de mejores y mejor tiempo posible.
 - Editor de splits e importación/exportación **LiveSplit (`.lss`)**.
+- **Split con botones físicos:** volumen, auriculares, mandos Bluetooth y teclado.
+- **Vídeo de referencia flotante** (por ejemplo, el WR) mientras practicas.
+- **Tarjetas para compartir** tu PB o una run, en imagen.
 
 </td>
 </tr>

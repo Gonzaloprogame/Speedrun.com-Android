@@ -18,8 +18,8 @@ android {
 
     defaultConfig {
         applicationId = "com.speedrunmobile.app"
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 3
+        versionName = "1.0.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables.useSupportLibrary = true
     }

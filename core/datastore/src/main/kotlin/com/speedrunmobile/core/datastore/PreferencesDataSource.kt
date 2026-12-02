@@ -31,6 +31,8 @@ class PreferencesDataSource @Inject constructor(
         val timerMillis = booleanPreferencesKey("timer_show_millis")
         val keepScreenOn = booleanPreferencesKey("timer_keep_screen_on")
         val haptics = booleanPreferencesKey("timer_haptics")
+        val inAppVideo = booleanPreferencesKey("in_app_video")
+        val hardwareKeys = booleanPreferencesKey("timer_hardware_keys")
         val linkedUserId = stringPreferencesKey("linked_user_id")
         val linkedUserName = stringPreferencesKey("linked_user_name")
         val onboardingDone = booleanPreferencesKey("onboarding_completed")
@@ -49,6 +51,8 @@ class PreferencesDataSource @Inject constructor(
                 timerKeepScreenOn = p[Keys.keepScreenOn] ?: defaults.timerKeepScreenOn,
                 timerHaptics = p[Keys.haptics] ?: defaults.timerHaptics,
                 wifiOnlySync = p[Keys.wifiOnly] ?: defaults.wifiOnlySync,
+                inAppVideo = p[Keys.inAppVideo] ?: defaults.inAppVideo,
+                timerHardwareKeys = p[Keys.hardwareKeys] ?: defaults.timerHardwareKeys,
                 linkedUserId = p[Keys.linkedUserId],
                 linkedUserName = p[Keys.linkedUserName],
                 onboardingCompleted = p[Keys.onboardingDone] ?: defaults.onboardingCompleted,
@@ -60,6 +64,8 @@ class PreferencesDataSource @Inject constructor(
     suspend fun setNotifications(enabled: Boolean) = dataStore.edit { it[Keys.notifications] = enabled }
     suspend fun setInterval(hours: Int) = dataStore.edit { it[Keys.interval] = hours.coerceIn(1, 24) }
     suspend fun setWifiOnly(enabled: Boolean) = dataStore.edit { it[Keys.wifiOnly] = enabled }
+    suspend fun setInAppVideo(enabled: Boolean) = dataStore.edit { it[Keys.inAppVideo] = enabled }
+    suspend fun setHardwareKeys(enabled: Boolean) = dataStore.edit { it[Keys.hardwareKeys] = enabled }
     suspend fun setTimerMillis(enabled: Boolean) = dataStore.edit { it[Keys.timerMillis] = enabled }
     suspend fun setKeepScreenOn(enabled: Boolean) = dataStore.edit { it[Keys.keepScreenOn] = enabled }
     suspend fun setHaptics(enabled: Boolean) = dataStore.edit { it[Keys.haptics] = enabled }

@@ -55,6 +55,21 @@ ni permisos por categoría.
 | Comentarios de terceros en runs | No expuestos | Se muestra el comentario del corredor (`comment`) |
 | Asignación de runs a moderadores | No existe: una run pendiente solo trae `"status": {"status": "new"}`; `examiner` aparece tras revisarla | Reparto sugerido determinista en el dispositivo (`ReviewAssignment`, rendezvous hashing) + quién revisó cada run (dato oficial) |
 
+## Vídeos de YouTube (1.0.1)
+
+Los enlaces de vídeo de las runs (`videos.links[].uri`) se reconocen con `YouTubeLink`
+(`core:common`) y se reproducen con el **reproductor IFrame oficial** de YouTube en un WebView.
+Siguiendo los
+[requisitos mínimos de YouTube](https://developers.google.com/youtube/terms/required-minimum-functionality):
+- el reproductor se identifica con el `Referer` `https://<applicationId>`, fijado con
+  `loadDataWithBaseURL`, y con el mismo valor en `origin` y `widget_referrer`;
+- no hay nada dibujado encima del reproductor;
+- el reproductor mide 16:9 a ancho completo (más de 200×200 px);
+- la reproducción automática solo empieza tras pulsar «Ver aquí», con el reproductor visible.
+
+Los errores 100 (no disponible o privado) y 101/150 (el autor no permite incrustarlo) muestran un
+aviso; «Abrir en YouTube» está siempre disponible. Otros dominios, como Twitch, se abren fuera.
+
 ## Modelos y particularidades
 
 - **Embeds**: al embeber, un campo pasa de ID (`"game": "o1y9wo6q"`) a `{"data": {...}}`; las

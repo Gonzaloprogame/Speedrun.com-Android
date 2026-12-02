@@ -1,16 +1,41 @@
-## Speedrun Mobile 1.0.0
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Gonzaloprogame/Speedrun.com-Android/main/docs/play-store/graphics/feature-graphic-es.png" alt="Speedrun Mobile" width="100%">
+</p>
 
-**Español** · Primera versión: leaderboards, runs y corredores de speedrun.com, timer con splits e importación/exportación LiveSplit (.lss), estadísticas de práctica, carreras locales de 2 a 4 jugadores, retos, seguimiento con avisos y herramientas para moderadores. Español e inglés, tema oscuro y claro, móvil y tablet.
+## 🎮 Speedrun Mobile 1.0.2: practica como un pro
 
-**English** · First release: speedrun.com leaderboards, runs and runners, split timer with LiveSplit (.lss) import/export, practice statistics, local races for 2–4 players, challenges, follow alerts and moderator tools. English and Spanish, dark and light themes, phones and tablets.
+### Novedades
+- **🎮 Haz split sin tocar la pantalla.**
+  - **Split:** subir volumen, el botón de los auriculares, un mando Bluetooth, un clicker o Intro.
+  - **Deshacer:** bajar volumen.
+  - Actívalo en *Ajustes → Timer → Botones físicos* o desde el menú del cronómetro. El volumen no cambia mientras cronometras.
+- **🎬 El récord del mundo flotando sobre tu cronómetro.**
+  - En cualquier run, pulsa **«Practicar con este vídeo»** y aparecerá en un reproductor que puedes arrastrar, agrandar o cerrar.
+  - También puedes pegar cualquier enlace de YouTube desde el menú del cronómetro.
+- **📸 Tarjetas para compartir.**
+  - Al conseguir un PB, pulsa **«Compartir PB»**.
+  - También puedes compartir cualquier run de speedrun.com desde su detalle.
+  - Las tarjetas de PB indican que son un resultado local, no un récord oficial.
 
-### Instalar / Install
+### 📲 Instalar o actualizar
+Descarga **`SpeedrunMobile-1.0.2.apk`** (abajo, en *Assets*) e instálalo encima de la versión anterior: tus datos se conservan. Requiere Android 8.0 o superior.
 
-1. Descarga `SpeedrunMobile-1.0.0.apk` en tu Android (8.0 o superior). · Download the APK on your Android device (8.0+).
-2. Ábrelo y permite *Instalar apps desconocidas* para tu navegador o gestor de archivos cuando Android lo pida. · Open it and allow *Install unknown apps* for your browser or file manager when asked.
-3. Para actualizar, instala el APK de la nueva versión encima: tus datos se conservan. · To update, install the new APK over the old one: your data is kept.
+<details>
+<summary>🔏 Verificar el APK</summary>
 
-Certificado de firma / Signing certificate (SHA-256):
+Certificado de firma (SHA-256), igual en todas las versiones:
 `55:CD:4D:75:E4:7F:43:37:34:69:F0:D1:92:7A:1E:80:9B:F4:DD:3E:4D:71:25:F8:96:BE:1E:65:1B:8B:5C:2B`
+</details>
 
-Speedrun Mobile es una app independiente, no afiliada a speedrun.com. Datos de speedrun.com bajo CC BY-NC 4.0. · Independent app, not affiliated with speedrun.com. speedrun.com data under CC BY-NC 4.0.
+<details>
+<summary>🇬🇧 English</summary>
+
+**Speedrun Mobile 1.0.2**
+- **Split with physical buttons:** volume up, headset button, Bluetooth remotes, clickers or Enter. Volume down undoes the last split. Turn it on in *Settings → Timer → Physical buttons*.
+- **Floating reference video:** on any run, tap **"Practise with this video"** to keep it, for example the world record, floating over the timer.
+- **Share cards:** share your new PB, or any speedrun.com run. PB cards are labelled as local results.
+</details>
+
+---
+
+<sub>Speedrun Mobile es una app independiente, no afiliada ni respaldada por speedrun.com. Datos de speedrun.com bajo CC BY-NC 4.0.</sub>
