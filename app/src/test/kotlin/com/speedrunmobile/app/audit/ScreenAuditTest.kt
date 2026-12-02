@@ -154,6 +154,7 @@ val AUDIT_CONFIGS = linkedMapOf(
     "store_tablet_es" to AuditConfig("es-w960dp-h600dp-land-xhdpi", dark = true, fontScale = 1f, onlyScreens = STORE_TABLET, store = true),
     "store_tablet_en" to AuditConfig("en-w960dp-h600dp-land-xhdpi", dark = true, fontScale = 1f, onlyScreens = STORE_TABLET, store = true),
     "video_timer_es" to AuditConfig("es-w360dp-h720dp-xxhdpi", dark = true, fontScale = 1f, onlyScreens = VIDEO_TIMER, store = true),
+    "video_extra_es" to AuditConfig("es-w360dp-h720dp-xxhdpi", dark = true, fontScale = 1f, onlyScreens = setOf("moderation_review", "run_detail"), store = true),
     "video_light_es" to AuditConfig("es-w360dp-h720dp-xxhdpi", dark = false, fontScale = 1f, onlyScreens = setOf("home", "leaderboard", "timer_finished"), store = true),
 )
 

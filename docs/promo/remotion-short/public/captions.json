@@ -1,0 +1,563 @@
+[
+ {
+  "text": "Haz",
+  "startMs": 31,
+  "endMs": 91,
+  "timestampMs": 58,
+  "confidence": null
+ },
+ {
+  "text": " un",
+  "startMs": 140,
+  "endMs": 250,
+  "timestampMs": 195,
+  "confidence": null
+ },
+ {
+  "text": " split",
+  "startMs": 250,
+  "endMs": 530,
+  "timestampMs": 390,
+  "confidence": null
+ },
+ {
+  "text": " con",
+  "startMs": 530,
+  "endMs": 760,
+  "timestampMs": 645,
+  "confidence": null
+ },
+ {
+  "text": " el",
+  "startMs": 760,
+  "endMs": 820,
+  "timestampMs": 785,
+  "confidence": null
+ },
+ {
+  "text": " botón",
+  "startMs": 810,
+  "endMs": 1150,
+  "timestampMs": 980,
+  "confidence": null
+ },
+ {
+  "text": " del",
+  "startMs": 1150,
+  "endMs": 1320,
+  "timestampMs": 1235,
+  "confidence": null
+ },
+ {
+  "text": " volumen.",
+  "startMs": 1320,
+  "endMs": 1930,
+  "timestampMs": 1625,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "Y",
+  "startMs": 3180,
+  "endMs": 3240,
+  "timestampMs": 3195,
+  "confidence": null
+ },
+ {
+  "text": " el",
+  "startMs": 3211,
+  "endMs": 3305,
+  "timestampMs": 3258,
+  "confidence": null
+ },
+ {
+  "text": " récord",
+  "startMs": 3400,
+  "endMs": 3810,
+  "timestampMs": 3605,
+  "confidence": null
+ },
+ {
+  "text": " del",
+  "startMs": 3810,
+  "endMs": 3990,
+  "timestampMs": 3900,
+  "confidence": null
+ },
+ {
+  "text": " mundo",
+  "startMs": 3990,
+  "endMs": 4290,
+  "timestampMs": 4140,
+  "confidence": null
+ },
+ {
+  "text": " flotando",
+  "startMs": 4290,
+  "endMs": 4800,
+  "timestampMs": 4545,
+  "confidence": null
+ },
+ {
+  "text": " encima,",
+  "startMs": 4800,
+  "endMs": 5150,
+  "timestampMs": 4975,
+  "confidence": null
+ },
+ {
+  "text": " para",
+  "startMs": 5150,
+  "endMs": 5400,
+  "timestampMs": 5275,
+  "confidence": null
+ },
+ {
+  "text": " copiarle",
+  "startMs": 5400,
+  "endMs": 5900,
+  "timestampMs": 5650,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 5900,
+  "endMs": 6010,
+  "timestampMs": 5955,
+  "confidence": null
+ },
+ {
+  "text": " ruta.",
+  "startMs": 6010,
+  "endMs": 6350,
+  "timestampMs": 6180,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "Con",
+  "startMs": 7180,
+  "endMs": 7360,
+  "timestampMs": 7270,
+  "confidence": null
+ },
+ {
+  "text": " cada",
+  "startMs": 7360,
+  "endMs": 7690,
+  "timestampMs": 7525,
+  "confidence": null
+ },
+ {
+  "text": " split",
+  "startMs": 7690,
+  "endMs": 8080,
+  "timestampMs": 7885,
+  "confidence": null
+ },
+ {
+  "text": " sabes",
+  "startMs": 8080,
+  "endMs": 8320,
+  "timestampMs": 8200,
+  "confidence": null
+ },
+ {
+  "text": " si",
+  "startMs": 8320,
+  "endMs": 8460,
+  "timestampMs": 8390,
+  "confidence": null
+ },
+ {
+  "text": " vas",
+  "startMs": 8460,
+  "endMs": 8670,
+  "timestampMs": 8565,
+  "confidence": null
+ },
+ {
+  "text": " por",
+  "startMs": 8670,
+  "endMs": 8880,
+  "timestampMs": 8775,
+  "confidence": null
+ },
+ {
+  "text": " delante.",
+  "startMs": 8880,
+  "endMs": 9420,
+  "timestampMs": 9150,
+  "confidence": null
+ },
+ {
+  "text": " Y",
+  "startMs": 9420,
+  "endMs": 9480,
+  "timestampMs": 9435,
+  "confidence": null
+ },
+ {
+  "text": " tus",
+  "startMs": 9450,
+  "endMs": 9640,
+  "timestampMs": 9545,
+  "confidence": null
+ },
+ {
+  "text": " mejores",
+  "startMs": 9640,
+  "endMs": 10130,
+  "timestampMs": 9885,
+  "confidence": null
+ },
+ {
+  "text": " tramos",
+  "startMs": 10130,
+  "endMs": 10450,
+  "timestampMs": 10290,
+  "confidence": null
+ },
+ {
+  "text": " brillan",
+  "startMs": 10450,
+  "endMs": 10880,
+  "timestampMs": 10665,
+  "confidence": null
+ },
+ {
+  "text": " en",
+  "startMs": 10880,
+  "endMs": 11000,
+  "timestampMs": 10940,
+  "confidence": null
+ },
+ {
+  "text": " oro.",
+  "startMs": 11000,
+  "endMs": 11270,
+  "timestampMs": 11135,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "¿Récord",
+  "startMs": 12400,
+  "endMs": 12680,
+  "timestampMs": 12540,
+  "confidence": null
+ },
+ {
+  "text": " nuevo?",
+  "startMs": 12680,
+  "endMs": 13170,
+  "timestampMs": 12925,
+  "confidence": null
+ },
+ {
+  "text": " Te",
+  "startMs": 13170,
+  "endMs": 13250,
+  "timestampMs": 13210,
+  "confidence": null
+ },
+ {
+  "text": " hace",
+  "startMs": 13250,
+  "endMs": 13390,
+  "timestampMs": 13320,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 13390,
+  "endMs": 13500,
+  "timestampMs": 13445,
+  "confidence": null
+ },
+ {
+  "text": " tarjeta",
+  "startMs": 13500,
+  "endMs": 13870,
+  "timestampMs": 13685,
+  "confidence": null
+ },
+ {
+  "text": " para",
+  "startMs": 13870,
+  "endMs": 14110,
+  "timestampMs": 13990,
+  "confidence": null
+ },
+ {
+  "text": " presumir.",
+  "startMs": 14110,
+  "endMs": 14750,
+  "timestampMs": 14430,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "Además:",
+  "startMs": 15960,
+  "endMs": 16580,
+  "timestampMs": 16270,
+  "confidence": null
+ },
+ {
+  "text": " clasificaciones",
+  "startMs": 16581,
+  "endMs": 17095,
+  "timestampMs": 16838,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 17096,
+  "endMs": 17610,
+  "timestampMs": 17353,
+  "confidence": null
+ },
+ {
+  "text": " speedrun.com,",
+  "startMs": 17611,
+  "endMs": 18125,
+  "timestampMs": 17868,
+  "confidence": null
+ },
+ {
+  "text": " vídeos",
+  "startMs": 18640,
+  "endMs": 19010,
+  "timestampMs": 18825,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 19010,
+  "endMs": 19130,
+  "timestampMs": 19070,
+  "confidence": null
+ },
+ {
+  "text": " las",
+  "startMs": 19130,
+  "endMs": 19310,
+  "timestampMs": 19220,
+  "confidence": null
+ },
+ {
+  "text": " runs",
+  "startMs": 19310,
+  "endMs": 19550,
+  "timestampMs": 19430,
+  "confidence": null
+ },
+ {
+  "text": " dentro",
+  "startMs": 19550,
+  "endMs": 19910,
+  "timestampMs": 19730,
+  "confidence": null
+ },
+ {
+  "text": " de",
+  "startMs": 19910,
+  "endMs": 20030,
+  "timestampMs": 19970,
+  "confidence": null
+ },
+ {
+  "text": " la",
+  "startMs": 20030,
+  "endMs": 20350,
+  "timestampMs": 20190,
+  "confidence": null
+ },
+ {
+  "text": " app",
+  "startMs": 20350,
+  "endMs": 20410,
+  "timestampMs": 20380,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 20410,
+  "endMs": 20470,
+  "timestampMs": 20415,
+  "confidence": null
+ },
+ {
+  "text": " carreras",
+  "startMs": 20420,
+  "endMs": 20950,
+  "timestampMs": 20685,
+  "confidence": null
+ },
+ {
+  "text": " con",
+  "startMs": 20950,
+  "endMs": 21070,
+  "timestampMs": 21010,
+  "confidence": null
+ },
+ {
+  "text": " amigos.",
+  "startMs": 21071,
+  "endMs": 21360,
+  "timestampMs": 21216,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "Es",
+  "startMs": 22570,
+  "endMs": 22750,
+  "timestampMs": 22660,
+  "confidence": null
+ },
+ {
+  "text": " totalmente",
+  "startMs": 22750,
+  "endMs": 23400,
+  "timestampMs": 23075,
+  "confidence": null
+ },
+ {
+  "text": " gratis,",
+  "startMs": 23400,
+  "endMs": 23840,
+  "timestampMs": 23620,
+  "confidence": null
+ },
+ {
+  "text": " y",
+  "startMs": 23840,
+  "endMs": 23900,
+  "timestampMs": 23865,
+  "confidence": null
+ },
+ {
+  "text": " sin",
+  "startMs": 23890,
+  "endMs": 24100,
+  "timestampMs": 23995,
+  "confidence": null
+ },
+ {
+  "text": " anuncios.",
+  "startMs": 24100,
+  "endMs": 24750,
+  "timestampMs": 24425,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "Se",
+  "startMs": 25780,
+  "endMs": 25870,
+  "timestampMs": 25825,
+  "confidence": null
+ },
+ {
+  "text": " llama",
+  "startMs": 25870,
+  "endMs": 26260,
+  "timestampMs": 26065,
+  "confidence": null
+ },
+ {
+  "text": " Speedrun",
+  "startMs": 26260,
+  "endMs": 26700,
+  "timestampMs": 26480,
+  "confidence": null
+ },
+ {
+  "text": " Mobile.",
+  "startMs": 26700,
+  "endMs": 27220,
+  "timestampMs": 26960,
+  "confidence": null
+ },
+ {
+  "text": " Enlace",
+  "startMs": 27220,
+  "endMs": 27560,
+  "timestampMs": 27390,
+  "confidence": null
+ },
+ {
+  "text": " en",
+  "startMs": 27560,
+  "endMs": 27680,
+  "timestampMs": 27620,
+  "confidence": null
+ },
+ {
+  "text": " el",
+  "startMs": 27680,
+  "endMs": 27780,
+  "timestampMs": 27730,
+  "confidence": null
+ },
+ {
+  "text": " comentario",
+  "startMs": 27780,
+  "endMs": 28360,
+  "timestampMs": 28070,
+  "confidence": null
+ },
+ {
+  "text": " fijado.",
+  "startMs": 28360,
+  "endMs": 28810,
+  "timestampMs": 28585,
+  "confidence": null,
+  "pageBreakAfter": true
+ },
+ {
+  "text": "Ahora",
+  "startMs": 29980,
+  "endMs": 30360,
+  "timestampMs": 30170,
+  "confidence": null
+ },
+ {
+  "text": " te",
+  "startMs": 30360,
+  "endMs": 30510,
+  "timestampMs": 30435,
+  "confidence": null
+ },
+ {
+  "text": " toca:",
+  "startMs": 30510,
+  "endMs": 31010,
+  "timestampMs": 30760,
+  "confidence": null
+ },
+ {
+  "text": " dale",
+  "startMs": 31010,
+  "endMs": 31230,
+  "timestampMs": 31120,
+  "confidence": null
+ },
+ {
+  "text": " al",
+  "startMs": 31230,
+  "endMs": 31380,
+  "timestampMs": 31305,
+  "confidence": null
+ },
+ {
+  "text": " volumen.",
+  "startMs": 31380,
+  "endMs": 31990,
+  "timestampMs": 31685,
+  "confidence": null,
+  "pageBreakAfter": true
+ }
+]

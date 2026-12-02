@@ -1,0 +1,173 @@
+{
+ "fps": 30,
+ "width": 1080,
+ "height": 1920,
+ "durationInFrames": 981,
+ "scenes": [
+  {
+   "id": "hook",
+   "from": 0,
+   "durationInFrames": 90,
+   "voFrom": 1,
+   "voDurationInFrames": 60,
+   "headline": "SPLIT CON EL VOLUMEN",
+   "caption": "Haz un split con el botón del volumen.",
+   "wordFrames": {
+    "volumen": 40,
+    "del": 34,
+    "boton": 24,
+    "el": 23,
+    "con": 16,
+    "split": 8,
+    "un": 4,
+    "haz": 1
+   }
+  },
+  {
+   "id": "wr",
+   "from": 90,
+   "durationInFrames": 120,
+   "voFrom": 4,
+   "voDurationInFrames": 99,
+   "headline": "EL WR, FLOTANDO ENCIMA",
+   "caption": "Y el récord del mundo flotando encima, para copiarle la ruta.",
+   "wordFrames": {
+    "ruta": 90,
+    "la": 87,
+    "copiarle": 72,
+    "para": 64,
+    "encima": 54,
+    "flotando": 39,
+    "mundo": 30,
+    "del": 24,
+    "record": 12,
+    "el": 6,
+    "y": 5
+   }
+  },
+  {
+   "id": "deltas",
+   "from": 210,
+   "durationInFrames": 156,
+   "voFrom": 4,
+   "voDurationInFrames": 130,
+   "headline": "¿VAS POR DELANTE?",
+   "caption": "Con cada split sabes si vas por delante. Y tus mejores tramos brillan en oro.",
+   "wordFrames": {
+    "oro": 120,
+    "en": 116,
+    "brillan": 104,
+    "tramos": 94,
+    "mejores": 79,
+    "tus": 74,
+    "y": 73,
+    "delante": 56,
+    "por": 50,
+    "vas": 44,
+    "si": 40,
+    "sabes": 32,
+    "split": 21,
+    "cada": 11,
+    "con": 5
+   }
+  },
+  {
+   "id": "card",
+   "from": 366,
+   "durationInFrames": 108,
+   "voFrom": 4,
+   "voDurationInFrames": 78,
+   "headline": "TU PB, LISTO PARA PRESUMIR",
+   "caption": "¿Récord nuevo? Te hace la tarjeta para presumir.",
+   "wordFrames": {
+    "presumir": 57,
+    "para": 50,
+    "tarjeta": 39,
+    "la": 36,
+    "hace": 32,
+    "te": 29,
+    "nuevo": 14,
+    "record": 6
+   }
+  },
+  {
+   "id": "more",
+   "from": 474,
+   "durationInFrames": 198,
+   "voFrom": 4,
+   "voDurationInFrames": 172,
+   "headline": "Y MUCHO MÁS",
+   "caption": "Además: clasificaciones de speedrun.com, vídeos de las runs dentro de la app y carreras con amigos.",
+   "wordFrames": {
+    "amigos": 158,
+    "con": 154,
+    "carreras": 139,
+    "y": 138,
+    "app": 136,
+    "la": 127,
+    "de": 39,
+    "dentro": 112,
+    "runs": 105,
+    "las": 100,
+    "videos": 85,
+    "speedruncom": 54,
+    "clasificaciones": 23,
+    "ademas": 5
+   }
+  },
+  {
+   "id": "free",
+   "from": 672,
+   "durationInFrames": 96,
+   "voFrom": 4,
+   "voDurationInFrames": 70,
+   "headline": "GRATIS · SIN ANUNCIOS",
+   "caption": "Es totalmente gratis, y sin anuncios.",
+   "wordFrames": {
+    "anuncios": 51,
+    "sin": 45,
+    "y": 43,
+    "gratis": 30,
+    "totalmente": 10,
+    "es": 5
+   }
+  },
+  {
+   "id": "cta",
+   "from": 768,
+   "durationInFrames": 126,
+   "voFrom": 4,
+   "voDurationInFrames": 94,
+   "headline": "ENLACE EN EL COMENTARIO FIJADO",
+   "caption": "Se llama Speedrun Mobile. Enlace en el comentario fijado.",
+   "wordFrames": {
+    "fijado": 83,
+    "comentario": 65,
+    "el": 62,
+    "en": 59,
+    "enlace": 49,
+    "mobile": 33,
+    "speedrun": 20,
+    "llama": 8,
+    "se": 5
+   }
+  },
+  {
+   "id": "loop",
+   "from": 894,
+   "durationInFrames": 87,
+   "voFrom": 4,
+   "voDurationInFrames": 70,
+   "headline": "SPLIT CON EL VOLUMEN",
+   "caption": "Ahora te toca: dale al volumen.",
+   "wordFrames": {
+    "volumen": 47,
+    "al": 43,
+    "dale": 36,
+    "toca": 21,
+    "te": 17,
+    "ahora": 5
+   }
+  }
+ ]
+}

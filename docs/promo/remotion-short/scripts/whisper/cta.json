@@ -1,0 +1,107 @@
+[
+ {
+  "text": "Se",
+  "startMs": 30,
+  "endMs": 120,
+  "timestampMs": 100,
+  "confidence": 0.942516
+ },
+ {
+  "text": " llama",
+  "startMs": 120,
+  "endMs": 510,
+  "timestampMs": 300,
+  "confidence": 0.966988
+ },
+ {
+  "text": " Speed",
+  "startMs": 510,
+  "endMs": 760,
+  "timestampMs": 580,
+  "confidence": 0.347039
+ },
+ {
+  "text": "run",
+  "startMs": 760,
+  "endMs": 950,
+  "timestampMs": 760,
+  "confidence": 0.366291
+ },
+ {
+  "text": " Mobile",
+  "startMs": 950,
+  "endMs": 1370,
+  "timestampMs": 980,
+  "confidence": 0.814819
+ },
+ {
+  "text": ",",
+  "startMs": 1370,
+  "endMs": 1470,
+  "timestampMs": 1320,
+  "confidence": 0.485785
+ },
+ {
+  "text": " en",
+  "startMs": 1470,
+  "endMs": 1580,
+  "timestampMs": 1480,
+  "confidence": 0.959447
+ },
+ {
+  "text": "lace",
+  "startMs": 1580,
+  "endMs": 1810,
+  "timestampMs": 1620,
+  "confidence": 0.955347
+ },
+ {
+  "text": " en",
+  "startMs": 1810,
+  "endMs": 1930,
+  "timestampMs": 1800,
+  "confidence": 0.986231
+ },
+ {
+  "text": " el",
+  "startMs": 1930,
+  "endMs": 2030,
+  "timestampMs": 1900,
+  "confidence": 0.992261
+ },
+ {
+  "text": " coment",
+  "startMs": 2030,
+  "endMs": 2380,
+  "timestampMs": 2100,
+  "confidence": 0.976971
+ },
+ {
+  "text": "ario",
+  "startMs": 2380,
+  "endMs": 2610,
+  "timestampMs": 2440,
+  "confidence": 0.997546
+ },
+ {
+  "text": " fij",
+  "startMs": 2610,
+  "endMs": 2780,
+  "timestampMs": 2660,
+  "confidence": 0.960768
+ },
+ {
+  "text": "ado",
+  "startMs": 2780,
+  "endMs": 3060,
+  "timestampMs": 2920,
+  "confidence": 0.997649
+ },
+ {
+  "text": ".",
+  "startMs": 3060,
+  "endMs": 3060,
+  "timestampMs": 3040,
+  "confidence": 0.883017
+ }
+]

@@ -1,0 +1,65 @@
+[
+ {
+  "text": "Ahora",
+  "startMs": 30,
+  "endMs": 410,
+  "timestampMs": 240,
+  "confidence": 0.58784
+ },
+ {
+  "text": " te",
+  "startMs": 410,
+  "endMs": 560,
+  "timestampMs": 480,
+  "confidence": 0.987485
+ },
+ {
+  "text": " toca",
+  "startMs": 560,
+  "endMs": 830,
+  "timestampMs": 760,
+  "confidence": 0.992068
+ },
+ {
+  "text": ",",
+  "startMs": 830,
+  "endMs": 1060,
+  "timestampMs": 1060,
+  "confidence": 0.38341
+ },
+ {
+  "text": " dale",
+  "startMs": 1060,
+  "endMs": 1280,
+  "timestampMs": 1240,
+  "confidence": 0.97299
+ },
+ {
+  "text": " al",
+  "startMs": 1280,
+  "endMs": 1430,
+  "timestampMs": 1480,
+  "confidence": 0.98177
+ },
+ {
+  "text": " vol",
+  "startMs": 1430,
+  "endMs": 1660,
+  "timestampMs": 1640,
+  "confidence": 0.965871
+ },
+ {
+  "text": "umen",
+  "startMs": 1660,
+  "endMs": 2040,
+  "timestampMs": 1900,
+  "confidence": 0.987061
+ },
+ {
+  "text": ".",
+  "startMs": 2040,
+  "endMs": 2040,
+  "timestampMs": 2020,
+  "confidence": 0.774949
+ }
+]

@@ -1,0 +1,54 @@
+{
+ "title": "Haz split con el botón de volumen (Speedrun Mobile)",
+ "hookArchetype": "in media res + promesa concreta",
+ "lines": [
+  {
+   "id": "hook",
+   "headline": "SPLIT CON EL VOLUMEN",
+   "caption": "Haz un split con el botón del volumen.",
+   "spoken": "Haz un esplit, con el botón del volumen."
+  },
+  {
+   "id": "wr",
+   "headline": "EL WR, FLOTANDO ENCIMA",
+   "caption": "Y el récord del mundo flotando encima, para copiarle la ruta.",
+   "spoken": "Y el récord del mundo flotando encima, para copiarle la ruta."
+  },
+  {
+   "id": "deltas",
+   "headline": "¿VAS POR DELANTE?",
+   "caption": "Con cada split sabes si vas por delante. Y tus mejores tramos brillan en oro.",
+   "spoken": "Con cada esplit, sabes si vas por delante. Y tus mejores tramos, brillan en oro."
+  },
+  {
+   "id": "card",
+   "headline": "TU PB, LISTO PARA PRESUMIR",
+   "caption": "¿Récord nuevo? Te hace la tarjeta para presumir.",
+   "spoken": "¿Récord nuevo? Te hace la tarjeta para presumir."
+  },
+  {
+   "id": "more",
+   "headline": "Y MUCHO MÁS",
+   "caption": "Además: clasificaciones de speedrun.com, vídeos de las runs dentro de la app y carreras con amigos.",
+   "spoken": "Además: clasificaciones de spídran punto com, vídeos de las rans dentro de la app, y carreras con amigos."
+  },
+  {
+   "id": "free",
+   "headline": "GRATIS · SIN ANUNCIOS",
+   "caption": "Es totalmente gratis, y sin anuncios.",
+   "spoken": "Es totalmente gratis, y sin anuncios."
+  },
+  {
+   "id": "cta",
+   "headline": "ENLACE EN EL COMENTARIO FIJADO",
+   "caption": "Se llama Speedrun Mobile. Enlace en el comentario fijado.",
+   "spoken": "Se llama Spídran Móbail. Enlace en el comentario fijado."
+  },
+  {
+   "id": "loop",
+   "headline": "SPLIT CON EL VOLUMEN",
+   "caption": "Ahora te toca: dale al volumen.",
+   "spoken": "Ahora te toca: dale al volumen."
+  }
+ ]
+}

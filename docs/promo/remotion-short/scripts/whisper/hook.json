@@ -1,0 +1,79 @@
+[
+ {
+  "text": "Ad",
+  "startMs": 10,
+  "endMs": 110,
+  "timestampMs": 100,
+  "confidence": 0.438157
+ },
+ {
+  "text": " un",
+  "startMs": 110,
+  "endMs": 220,
+  "timestampMs": 220,
+  "confidence": 0.530441
+ },
+ {
+  "text": " split",
+  "startMs": 220,
+  "endMs": 500,
+  "timestampMs": 500,
+  "confidence": 0.578802
+ },
+ {
+  "text": " con",
+  "startMs": 500,
+  "endMs": 730,
+  "timestampMs": 820,
+  "confidence": 0.981107
+ },
+ {
+  "text": " el",
+  "startMs": 730,
+  "endMs": 780,
+  "timestampMs": 940,
+  "confidence": 0.995146
+ },
+ {
+  "text": " bot",
+  "startMs": 780,
+  "endMs": 960,
+  "timestampMs": 1080,
+  "confidence": 0.997153
+ },
+ {
+  "text": "ón",
+  "startMs": 960,
+  "endMs": 1120,
+  "timestampMs": 1200,
+  "confidence": 0.987927
+ },
+ {
+  "text": " del",
+  "startMs": 1120,
+  "endMs": 1290,
+  "timestampMs": 1340,
+  "confidence": 0.979294
+ },
+ {
+  "text": " vol",
+  "startMs": 1290,
+  "endMs": 1460,
+  "timestampMs": 1500,
+  "confidence": 0.963576
+ },
+ {
+  "text": "umen",
+  "startMs": 1460,
+  "endMs": 1680,
+  "timestampMs": 1700,
+  "confidence": 0.9855
+ },
+ {
+  "text": ".",
+  "startMs": 1680,
+  "endMs": 1900,
+  "timestampMs": 1880,
+  "confidence": 0.870458
+ }
+]

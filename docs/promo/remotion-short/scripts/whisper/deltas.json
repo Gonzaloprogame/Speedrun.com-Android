@@ -1,0 +1,135 @@
+[
+ {
+  "text": "con",
+  "startMs": 30,
+  "endMs": 210,
+  "timestampMs": 120,
+  "confidence": 0.479545
+ },
+ {
+  "text": " cada",
+  "startMs": 210,
+  "endMs": 540,
+  "timestampMs": 360,
+  "confidence": 0.992509
+ },
+ {
+  "text": " split",
+  "startMs": 540,
+  "endMs": 930,
+  "timestampMs": 620,
+  "confidence": 0.850363
+ },
+ {
+  "text": " sabes",
+  "startMs": 930,
+  "endMs": 1170,
+  "timestampMs": 1100,
+  "confidence": 0.790944
+ },
+ {
+  "text": " si",
+  "startMs": 1170,
+  "endMs": 1310,
+  "timestampMs": 1300,
+  "confidence": 0.94827
+ },
+ {
+  "text": " vas",
+  "startMs": 1310,
+  "endMs": 1520,
+  "timestampMs": 1440,
+  "confidence": 0.994192
+ },
+ {
+  "text": " por",
+  "startMs": 1520,
+  "endMs": 1730,
+  "timestampMs": 1580,
+  "confidence": 0.99537
+ },
+ {
+  "text": " del",
+  "startMs": 1730,
+  "endMs": 1940,
+  "timestampMs": 1760,
+  "confidence": 0.971652
+ },
+ {
+  "text": "ante",
+  "startMs": 1940,
+  "endMs": 2270,
+  "timestampMs": 2000,
+  "confidence": 0.998028
+ },
+ {
+  "text": " y",
+  "startMs": 2270,
+  "endMs": 2300,
+  "timestampMs": 2340,
+  "confidence": 0.560794
+ },
+ {
+  "text": " tus",
+  "startMs": 2300,
+  "endMs": 2490,
+  "timestampMs": 2480,
+  "confidence": 0.983528
+ },
+ {
+  "text": " mejores",
+  "startMs": 2490,
+  "endMs": 2980,
+  "timestampMs": 2820,
+  "confidence": 0.995902
+ },
+ {
+  "text": " tr",
+  "startMs": 2980,
+  "endMs": 3050,
+  "timestampMs": 3080,
+  "confidence": 0.902397
+ },
+ {
+  "text": "amos",
+  "startMs": 3050,
+  "endMs": 3300,
+  "timestampMs": 3220,
+  "confidence": 0.987733
+ },
+ {
+  "text": " brill",
+  "startMs": 3300,
+  "endMs": 3630,
+  "timestampMs": 3580,
+  "confidence": 0.896614
+ },
+ {
+  "text": "an",
+  "startMs": 3630,
+  "endMs": 3730,
+  "timestampMs": 3760,
+  "confidence": 0.997409
+ },
+ {
+  "text": " en",
+  "startMs": 3730,
+  "endMs": 3850,
+  "timestampMs": 3860,
+  "confidence": 0.993909
+ },
+ {
+  "text": " oro",
+  "startMs": 3850,
+  "endMs": 4120,
+  "timestampMs": 4020,
+  "confidence": 0.992185
+ },
+ {
+  "text": ".",
+  "startMs": 4120,
+  "endMs": 4120,
+  "timestampMs": 4100,
+  "confidence": 0.820929
+ }
+]

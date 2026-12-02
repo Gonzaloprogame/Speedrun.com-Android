@@ -1,0 +1,177 @@
+[
+ {
+  "text": "Además",
+  "startMs": 10,
+  "endMs": 560,
+  "timestampMs": 280,
+  "confidence": 0.681737
+ },
+ {
+  "text": ",",
+  "startMs": 560,
+  "endMs": 630,
+  "timestampMs": 620,
+  "confidence": 0.636624
+ },
+ {
+  "text": " cl",
+  "startMs": 630,
+  "endMs": 680,
+  "timestampMs": 680,
+  "confidence": 0.974402
+ },
+ {
+  "text": "as",
+  "startMs": 680,
+  "endMs": 800,
+  "timestampMs": 740,
+  "confidence": 0.996942
+ },
+ {
+  "text": "ific",
+  "startMs": 800,
+  "endMs": 1050,
+  "timestampMs": 940,
+  "confidence": 0.979475
+ },
+ {
+  "text": "aciones",
+  "startMs": 1050,
+  "endMs": 1550,
+  "timestampMs": 1280,
+  "confidence": 0.998525
+ },
+ {
+  "text": "d",
+  "startMs": 1550,
+  "endMs": 1550,
+  "timestampMs": 1440,
+  "confidence": 0.162334
+ },
+ {
+  "text": "est",
+  "startMs": 1550,
+  "endMs": 1740,
+  "timestampMs": 1560,
+  "confidence": 0.451788
+ },
+ {
+  "text": "rid",
+  "startMs": 1740,
+  "endMs": 1930,
+  "timestampMs": 1640,
+  "confidence": 0.737742
+ },
+ {
+  "text": "ran",
+  "startMs": 1930,
+  "endMs": 2120,
+  "timestampMs": 1820,
+  "confidence": 0.43592
+ },
+ {
+  "text": ".",
+  "startMs": 2120,
+  "endMs": 2310,
+  "timestampMs": 2020,
+  "confidence": 0.99574
+ },
+ {
+  "text": "com",
+  "startMs": 2310,
+  "endMs": 2640,
+  "timestampMs": 2400,
+  "confidence": 0.999577
+ },
+ {
+  "text": ",",
+  "startMs": 2640,
+  "endMs": 2690,
+  "timestampMs": 2700,
+  "confidence": 0.898148
+ },
+ {
+  "text": " vídeos",
+  "startMs": 2690,
+  "endMs": 3060,
+  "timestampMs": 2880,
+  "confidence": 0.586384
+ },
+ {
+  "text": " de",
+  "startMs": 3060,
+  "endMs": 3180,
+  "timestampMs": 3060,
+  "confidence": 0.980804
+ },
+ {
+  "text": " las",
+  "startMs": 3180,
+  "endMs": 3360,
+  "timestampMs": 3200,
+  "confidence": 0.83121
+ },
+ {
+  "text": " runs",
+  "startMs": 3360,
+  "endMs": 3600,
+  "timestampMs": 3380,
+  "confidence": 0.369179
+ },
+ {
+  "text": " dentro",
+  "startMs": 3600,
+  "endMs": 3960,
+  "timestampMs": 3680,
+  "confidence": 0.868358
+ },
+ {
+  "text": " de",
+  "startMs": 3960,
+  "endMs": 4080,
+  "timestampMs": 3920,
+  "confidence": 0.971223
+ },
+ {
+  "text": " la",
+  "startMs": 4080,
+  "endMs": 4400,
+  "timestampMs": 4040,
+  "confidence": 0.854537
+ },
+ {
+  "text": " app",
+  "startMs": 4400,
+  "endMs": 4460,
+  "timestampMs": 4220,
+  "confidence": 0.407219
+ },
+ {
+  "text": " y",
+  "startMs": 4460,
+  "endMs": 4470,
+  "timestampMs": 4540,
+  "confidence": 0.698187
+ },
+ {
+  "text": " carr",
+  "startMs": 4470,
+  "endMs": 4700,
+  "timestampMs": 4740,
+  "confidence": 0.953815
+ },
+ {
+  "text": "eras",
+  "startMs": 4700,
+  "endMs": 5000,
+  "timestampMs": 4880,
+  "confidence": 0.99818
+ },
+ {
+  "text": " con",
+  "startMs": 5000,
+  "endMs": 5120,
+  "timestampMs": 5100,
+  "confidence": 0.969374
+ }
+]

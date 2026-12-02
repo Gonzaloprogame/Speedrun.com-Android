@@ -1,0 +1,19 @@
+node_modules
+dist
+.DS_Store
+.env
+
+# Ignore the output video from Git but not videos you import into src/.
+out
+
+# Generated or downloaded (see README: scripts/prepare.sh, tts.py, build.py, transcribe.mjs)
+whisper.cpp/
+out/
+tmp.json
+scripts/variants/
+scripts/whisper/*.wav
+public/vo/
+public/audio/
+public/screens/
+public/fonts/
+public/icon.png

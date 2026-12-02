@@ -1,0 +1,135 @@
+[
+ {
+  "text": "y",
+  "startMs": 30,
+  "endMs": 60,
+  "timestampMs": 100,
+  "confidence": 0.910142
+ },
+ {
+  "text": " del",
+  "startMs": 60,
+  "endMs": 250,
+  "timestampMs": 220,
+  "confidence": 0.815398
+ },
+ {
+  "text": " ré",
+  "startMs": 250,
+  "endMs": 450,
+  "timestampMs": 400,
+  "confidence": 0.708455
+ },
+ {
+  "text": "c",
+  "startMs": 450,
+  "endMs": 480,
+  "timestampMs": 440,
+  "confidence": 0.988546
+ },
+ {
+  "text": "ord",
+  "startMs": 480,
+  "endMs": 660,
+  "timestampMs": 560,
+  "confidence": 0.995241
+ },
+ {
+  "text": " del",
+  "startMs": 660,
+  "endMs": 840,
+  "timestampMs": 720,
+  "confidence": 0.991885
+ },
+ {
+  "text": " mundo",
+  "startMs": 840,
+  "endMs": 1140,
+  "timestampMs": 900,
+  "confidence": 0.987411
+ },
+ {
+  "text": " fl",
+  "startMs": 1140,
+  "endMs": 1260,
+  "timestampMs": 1140,
+  "confidence": 0.980237
+ },
+ {
+  "text": "ot",
+  "startMs": 1260,
+  "endMs": 1380,
+  "timestampMs": 1240,
+  "confidence": 0.999485
+ },
+ {
+  "text": "ando",
+  "startMs": 1380,
+  "endMs": 1650,
+  "timestampMs": 1440,
+  "confidence": 0.999445
+ },
+ {
+  "text": " encima",
+  "startMs": 1650,
+  "endMs": 2000,
+  "timestampMs": 1760,
+  "confidence": 0.983406
+ },
+ {
+  "text": " para",
+  "startMs": 2000,
+  "endMs": 2250,
+  "timestampMs": 2080,
+  "confidence": 0.748356
+ },
+ {
+  "text": " cop",
+  "startMs": 2250,
+  "endMs": 2440,
+  "timestampMs": 2320,
+  "confidence": 0.978812
+ },
+ {
+  "text": "iar",
+  "startMs": 2440,
+  "endMs": 2630,
+  "timestampMs": 2480,
+  "confidence": 0.998367
+ },
+ {
+  "text": "le",
+  "startMs": 2630,
+  "endMs": 2750,
+  "timestampMs": 2660,
+  "confidence": 0.98944
+ },
+ {
+  "text": " la",
+  "startMs": 2750,
+  "endMs": 2860,
+  "timestampMs": 2800,
+  "confidence": 0.993653
+ },
+ {
+  "text": " r",
+  "startMs": 2860,
+  "endMs": 2930,
+  "timestampMs": 2940,
+  "confidence": 0.977747
+ },
+ {
+  "text": "uta",
+  "startMs": 2930,
+  "endMs": 3200,
+  "timestampMs": 3040,
+  "confidence": 0.99931
+ },
+ {
+  "text": ".",
+  "startMs": 3200,
+  "endMs": 3200,
+  "timestampMs": 3180,
+  "confidence": 0.912381
+ }
+]

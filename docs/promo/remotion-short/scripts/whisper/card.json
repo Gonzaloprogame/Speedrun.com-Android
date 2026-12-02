@@ -1,0 +1,93 @@
+[
+ {
+  "text": "record",
+  "startMs": 50,
+  "endMs": 330,
+  "timestampMs": 300,
+  "confidence": 0.0957947
+ },
+ {
+  "text": " nuevo",
+  "startMs": 330,
+  "endMs": 600,
+  "timestampMs": 600,
+  "confidence": 0.998492
+ },
+ {
+  "text": ",",
+  "startMs": 600,
+  "endMs": 820,
+  "timestampMs": 940,
+  "confidence": 0.627143
+ },
+ {
+  "text": " te",
+  "startMs": 820,
+  "endMs": 900,
+  "timestampMs": 960,
+  "confidence": 0.961401
+ },
+ {
+  "text": " hace",
+  "startMs": 900,
+  "endMs": 1040,
+  "timestampMs": 1120,
+  "confidence": 0.986705
+ },
+ {
+  "text": " la",
+  "startMs": 1040,
+  "endMs": 1150,
+  "timestampMs": 1260,
+  "confidence": 0.992846
+ },
+ {
+  "text": " tar",
+  "startMs": 1150,
+  "endMs": 1320,
+  "timestampMs": 1420,
+  "confidence": 0.99093
+ },
+ {
+  "text": "jet",
+  "startMs": 1320,
+  "endMs": 1470,
+  "timestampMs": 1540,
+  "confidence": 0.994063
+ },
+ {
+  "text": "a",
+  "startMs": 1470,
+  "endMs": 1520,
+  "timestampMs": 1680,
+  "confidence": 0.999653
+ },
+ {
+  "text": " para",
+  "startMs": 1520,
+  "endMs": 1760,
+  "timestampMs": 1860,
+  "confidence": 0.991422
+ },
+ {
+  "text": " presum",
+  "startMs": 1760,
+  "endMs": 2060,
+  "timestampMs": 2160,
+  "confidence": 0.975941
+ },
+ {
+  "text": "ir",
+  "startMs": 2060,
+  "endMs": 2170,
+  "timestampMs": 2380,
+  "confidence": 0.999365
+ },
+ {
+  "text": ".",
+  "startMs": 2170,
+  "endMs": 2400,
+  "timestampMs": 2380,
+  "confidence": 0.890822
+ }
+]

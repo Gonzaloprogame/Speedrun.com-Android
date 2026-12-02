@@ -1,0 +1,65 @@
+[
+ {
+  "text": "es",
+  "startMs": 20,
+  "endMs": 200,
+  "timestampMs": 180,
+  "confidence": 0.845725
+ },
+ {
+  "text": " totalmente",
+  "startMs": 200,
+  "endMs": 850,
+  "timestampMs": 500,
+  "confidence": 0.998801
+ },
+ {
+  "text": " grat",
+  "startMs": 850,
+  "endMs": 1120,
+  "timestampMs": 920,
+  "confidence": 0.998938
+ },
+ {
+  "text": "is",
+  "startMs": 1120,
+  "endMs": 1290,
+  "timestampMs": 1180,
+  "confidence": 0.999903
+ },
+ {
+  "text": " y",
+  "startMs": 1290,
+  "endMs": 1340,
+  "timestampMs": 1380,
+  "confidence": 0.975818
+ },
+ {
+  "text": " sin",
+  "startMs": 1340,
+  "endMs": 1550,
+  "timestampMs": 1560,
+  "confidence": 0.996723
+ },
+ {
+  "text": " anunci",
+  "startMs": 1550,
+  "endMs": 1950,
+  "timestampMs": 1840,
+  "confidence": 0.825296
+ },
+ {
+  "text": "os",
+  "startMs": 1950,
+  "endMs": 2200,
+  "timestampMs": 2120,
+  "confidence": 0.999924
+ },
+ {
+  "text": ".",
+  "startMs": 2200,
+  "endMs": 2200,
+  "timestampMs": 2180,
+  "confidence": 0.92996
+ }
+]
