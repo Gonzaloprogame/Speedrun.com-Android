@@ -9,6 +9,7 @@ import com.speedrunmobile.core.data.repository.ApiKeyHolder
 import com.speedrunmobile.core.data.repository.ModerationRepositoryImpl
 import com.speedrunmobile.core.database.entity.CachedResponseEntity
 import com.speedrunmobile.core.datastore.SecureApiKeyStore
+import com.speedrunmobile.core.datastore.StoredApiKey
 import com.speedrunmobile.core.network.ApiHeaders
 import com.speedrunmobile.core.network.NetworkJson
 import com.speedrunmobile.core.network.SpeedrunApi
@@ -38,7 +39,7 @@ class ModerationRepositoryTest {
 
     @Before fun setUp() = runTest {
         server = MockWebServer().apply { start() }
-        val store = mockk<SecureApiKeyStore>(relaxed = true) { coEvery { read() } returns "modkey12345" }
+        val store = mockk<SecureApiKeyStore>(relaxed = true) { coEvery { load() } returns StoredApiKey.Present("modkey12345") }
         val holder = ApiKeyHolder(store).also { it.ensureLoaded() }
         val client = OkHttpClient.Builder()
             .addInterceptor(RetryInterceptor(sleeper = { sleeps += it }))

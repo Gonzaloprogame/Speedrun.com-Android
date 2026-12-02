@@ -2,23 +2,18 @@
   <img src="https://raw.githubusercontent.com/Gonzaloprogame/Speedrun.com-Android/main/docs/play-store/graphics/feature-graphic-es.png" alt="Speedrun Mobile" width="100%">
 </p>
 
-## 🎮 Speedrun Mobile 1.0.2: practica como un pro
+## 🔐 Speedrun Mobile 1.0.3: tu sesión se queda iniciada
 
-### Novedades
-- **🎮 Haz split sin tocar la pantalla.**
-  - **Split:** subir volumen, el botón de los auriculares, un mando Bluetooth, un clicker o Intro.
-  - **Deshacer:** bajar volumen.
-  - Actívalo en *Ajustes → Timer → Botones físicos* o desde el menú del cronómetro. El volumen no cambia mientras cronometras.
-- **🎬 El récord del mundo flotando sobre tu cronómetro.**
-  - En cualquier run, pulsa **«Practicar con este vídeo»** y aparecerá en un reproductor que puedes arrastrar, agrandar o cerrar.
-  - También puedes pegar cualquier enlace de YouTube desde el menú del cronómetro.
-- **📸 Tarjetas para compartir.**
-  - Al conseguir un PB, pulsa **«Compartir PB»**.
-  - También puedes compartir cualquier run de speedrun.com desde su detalle.
-  - Las tarjetas de PB indican que son un resultado local, no un récord oficial.
+### Arreglado
+- **La cuenta de speedrun.com ya no se desvincula sola.** Tras cerrar la app o dejarla un rato en segundo plano, Perfil y Ajustes aparecían sin vincular, aunque tu API Key seguía guardada. Ahora la app la carga al arrancar y mantiene la sesión.
+- **Tu API Key está más protegida.** Si el almacén seguro de Android falla un momento (por ejemplo, justo tras encender el móvil), la app lo reintenta en vez de borrar la clave.
+
+Si en la versión anterior tu cuenta ya aparecía desvinculada, normalmente al actualizar volverá a aparecer vinculada sin hacer nada. Si no, vuelve a pegar tu API Key en *Ajustes*.
+
+Incluye todo lo de la 1.0.2: split con botones físicos, vídeo de referencia flotante y tarjetas para compartir.
 
 ### 📲 Instalar o actualizar
-Descarga **`SpeedrunMobile-1.0.2.apk`** (abajo, en *Assets*) e instálalo encima de la versión anterior: tus datos se conservan. Requiere Android 8.0 o superior.
+Descarga **`SpeedrunMobile-1.0.3.apk`** (abajo, en *Assets*) e instálalo encima de la versión anterior: tus datos se conservan. Requiere Android 8.0 o superior.
 
 <details>
 <summary>🔏 Verificar el APK</summary>
@@ -30,10 +25,11 @@ Certificado de firma (SHA-256), igual en todas las versiones:
 <details>
 <summary>🇬🇧 English</summary>
 
-**Speedrun Mobile 1.0.2**
-- **Split with physical buttons:** volume up, headset button, Bluetooth remotes, clickers or Enter. Volume down undoes the last split. Turn it on in *Settings → Timer → Physical buttons*.
-- **Floating reference video:** on any run, tap **"Practise with this video"** to keep it, for example the world record, floating over the timer.
-- **Share cards:** share your new PB, or any speedrun.com run. PB cards are labelled as local results.
+**Speedrun Mobile 1.0.3.**
+- **Your speedrun.com account no longer gets unlinked on its own.** After the app was closed or left in the background for a while, Profile and Settings looked signed out although the API key was still stored. The key is now loaded at start-up.
+- **Your API key is better protected.** A temporary Android Keystore failure is retried instead of deleting the key.
+
+Install the APK over the previous version: your data is kept.
 </details>
 
 ---
